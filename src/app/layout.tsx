@@ -6,8 +6,9 @@ import { CartProvider } from "../app/components/CartContext";
 import { WishListProvider } from "../app/components/WishList";
 
 export const metadata: Metadata = {
-  title: "Nike Store",
-  description: "Nike E-Commerce Website",
+  title: "Nike Store — Just Do It",
+  description:
+    "Shop the latest Nike shoes, clothing and collections. Air Max, Jordan, running essentials and more.",
 };
 
 export default function RootLayout({

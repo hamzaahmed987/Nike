@@ -1,273 +1,305 @@
-"use client"
-import Image from "next/image"
-import { useState, useEffect } from "react";
+"use client";
+
+import Image from "next/image";
 import Link from "next/link";
-import { client } from '@/sanity/lib/client';
+import { useEffect, useMemo, useRef, useState } from "react";
+import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { client } from "@/sanity/lib/client";
+import { useCart } from "./CartContext";
+import { useWishList } from "./WishList";
 
+type SearchProduct = {
+  _id: string;
+  name: string;
+  category?: string;
+  price?: number;
+  imageUrl?: string;
+};
 
+const NAV_LINKS = [
+  { label: "New & Featured", href: "/Products" },
+  { label: "Men", href: "/mens" },
+  { label: "Women", href: "/womens" },
+  { label: "Kids", href: "/kids" },
+  { label: "Sale", href: "/sale" },
+  { label: "SNKRS", href: "/SNKRS" },
+];
+
+const UTILITY_LINKS = [
+  { label: "Find a Store", href: "/Stores" },
+  { label: "Help", href: "/Help" },
+  { label: "Join Us", href: "/JoinUs" },
+  { label: "Sign In", href: "/SignIn" },
+];
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
-  const [searchQuery, setSearchQuery] = useState('');
-  const [products, setProducts] = useState<any[]>([]);
-  const [filteredProducts, setFilteredProducts] = useState<any[]>([]);
+  const [isSearchOpen, setIsSearchOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [products, setProducts] = useState<SearchProduct[]>([]);
+  const searchRef = useRef<HTMLDivElement>(null);
 
-    // Fetch products from Sanity
-    useEffect(() => {
-      const fetchProducts = async () => {
-        const data = await client.fetch(`*[_type == "product"]{
+  const { cart } = useCart();
+  const { wishList } = useWishList();
+  const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 8);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    let cancelled = false;
+    client
+      .fetch<SearchProduct[]>(
+        `*[_type == "product"]{
           _id,
-          productName,
+          "name": coalesce(productName, name),
           category,
           price,
-          image,
-          description,
-        }`);
-        setProducts(data);
-        setFilteredProducts(data); // Initialize with all products
-      };
-  
-      fetchProducts();
-    }, []);
-    
-      const handleSearch = (event: React.ChangeEvent<HTMLInputElement>) => {
-      const query = event.target.value.toLowerCase();
-      setSearchQuery(query);
-  
-    
-      const filtered = products.filter((product) =>
-        product.productName.toLowerCase().includes(query)
-      );
-      setFilteredProducts(filtered);
+          "imageUrl": image.asset->url
+        }`,
+      )
+      .then((data) => {
+        if (!cancelled) setProducts(data ?? []);
+      })
+      .catch(() => {
+        if (!cancelled) setProducts([]);
+      });
+    return () => {
+      cancelled = true;
     };
+  }, []);
 
-  return (
-    <>
-      <header className="body-font bg-[#F5F5F5] h-[36px] pt-1">
-        <div className="container mx-auto flex flex-wrap items-center justify-between px-6">
-          {/* Logo and Icon Section */}
-          <div className="flex items-center">
-            <Link href={"/"}>
-              <Image
-                // className="w-[34px] h-[20px]"
-                width={20}
-                height={25}
-                src={"/assets/Vector.png"}
-                alt={"Icon"}
-              />
-            </Link>
+  useEffect(() => {
+    const onClickOutside = (event: MouseEvent) => {
+      if (searchRef.current && !searchRef.current.contains(event.target as Node)) {
+        setSearchQuery("");
+      }
+    };
+    document.addEventListener("mousedown", onClickOutside);
+    return () => document.removeEventListener("mousedown", onClickOutside);
+  }, []);
 
-          </div>
+  const results = useMemo(() => {
+    const query = searchQuery.trim().toLowerCase();
+    if (!query) return [];
+    return products
+      .filter((product) => product.name?.toLowerCase().includes(query))
+      .slice(0, 6);
+  }, [products, searchQuery]);
 
-          {/* Navigation Section */}
-          <nav className="flex flex-wrap items-center mt-1 text-sm text-[#111111] font-helvetica space-x-2 md:space-x-6 ">
-            <Link href={"/Stores"} className="hover:text-gray-800">
-              Find a Store
-            </Link>
-            <div className="w-[1px] h-[14px] bg-[#111111]"></div>
-            <Link href={"/Help"} className="hover:text-gray-800">
-              Help
-            </Link>
-            <div className="w-[1px] h-[14px] bg-[#111111]"></div>
-            <Link href={"/JoinUs"} className="hover:text-gray-800">
-              Join Us
-            </Link>
-            <div className="w-[1px] h-[14px] bg-[#111111] "></div>
-            <Link href={"/SignIn"} className="hover:text-gray-800">
-              Sign In
-            </Link>
-          </nav>
-        </div>
-      </header>
+  const closeAll = () => {
+    setIsMenuOpen(false);
+    setIsSearchOpen(false);
+    setSearchQuery("");
+  };
 
-
-      <header className="w-full h-[60px] flex justify-between items-center px-4 font-helvetica bg-[#FFFFFF]">
-      {/* Left Side - Logo */}
-      <div className="flex items-center">
-        <Link href={"/"}>
-        <Image
-          src="/Vector.png"
-          alt="Nike Logo"
-          width={60}
-          height={20}
-          // className="w-[50px] h-[50px]"
+  const searchBox = (autoFocus = false) => (
+    <div ref={searchRef} className="relative w-full">
+      <div className="flex items-center gap-2 rounded-full bg-[#f5f5f5] px-4 py-2.5 ring-black/0 transition focus-within:bg-white focus-within:ring-2 focus-within:ring-black">
+        <Search className="h-5 w-5 shrink-0 text-neutral-700" aria-hidden />
+        <input
+          type="search"
+          autoFocus={autoFocus}
+          placeholder="Search shoes, collections…"
+          value={searchQuery}
+          onChange={(event) => setSearchQuery(event.target.value)}
+          className="w-full bg-transparent text-sm text-black outline-none placeholder:text-neutral-500"
+          aria-label="Search products"
         />
-        </Link>
-      </div>
-
-      {/* Middle - Navigation Links */}
-      <nav className="hidden md:flex ml-44 space-x-8 text-[15px]">
-        <Link href="/" className="hover:text-gray-600">
-          New & Featured
-        </Link>
-        <Link href="/mens" className="hover:text-gray-600">
-          Men
-        </Link>
-        <Link href="/womens" className="hover:text-gray-600">
-          Women
-        </Link>
-        <Link href="/kids" className="hover:text-gray-600">
-          Kids
-        </Link>
-        <Link href="/sale" className="hover:text-gray-600">
-          Sale
-        </Link>
-        <Link href="/SNKRS" className="hover:text-gray-600">
-          SNKRS
-        </Link>
-      </nav>
-
-      {/* Right Side - Search and Wishlist */}
-      <div className="hidden md:flex space-x-4 items-center">
-        {/* Search Bar */}
-   <div className="relative">
-  <div className="flex items-center gap-[10px] px-[15px] py-[5px] border border-gray-300 rounded-2xl">
-    <input
-      type="text"
-      placeholder="Search..."
-      value={searchQuery}
-      onChange={handleSearch}
-      className="bg-transparent outline-none text-black text-[14px] placeholder:text-gray-500 w-full"
-    />
-    {/* <IoSearch className="text-black w-[20px] h-[20px]" /> */}
-    <Image src={"/search.svg"} alt={"Search"} width={20} height={20} className={"w-[20px] h-[20px]"}/>
-  </div>
-
-  {/* Dropdown for filtered products */}
-  {searchQuery && filteredProducts.length > 0 && (
-    <div className="absolute bg-white w-full border border-gray-300 rounded-md shadow-lg mt-2 z-10">
-      <ul>
-        {filteredProducts.map((product: any) => (
-          <li
-            key={product._id}
-            className="px-4 py-2 text-black hover:bg-gray-200 cursor-pointer"
+        {searchQuery && (
+          <button
+            type="button"
+            onClick={() => setSearchQuery("")}
+            className="rounded-full p-0.5 text-neutral-500 transition hover:bg-neutral-200 hover:text-black"
+            aria-label="Clear search"
           >
-            <Link href={`/Products/${product._id}`}>
-              {product.productName}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )}
-</div>
-
-        {/* Wishlist Icon */}
-        <div className="flex items-center gap-x-4">
-          <Link href={"/WishList"}>
-          <img
-            src="/wishlist.svg"
-            alt="Wishlist Icon"
-            className="w-[20px] h-[20px]"
-          />
-          </Link>
-          <Link href={"/Bag"}>
-            <img
-            src="/cart.svg"
-            alt="Wishlist Icon"
-            className="w-[20px] h-[20px]"
-          />
-          </Link>
-        </div>
+            <X className="h-4 w-4" />
+          </button>
+        )}
       </div>
 
-      {/* Right Side - Menu Icon (Small Screens) */}
-      <div className="md:hidden flex items-center">
-        <button onClick={() => setIsMenuOpen(!isMenuOpen)}>
-          {isMenuOpen ? (
-            // Close Icon
-            <div className="w-[24px] h-[24px] flex items-center justify-center bg-gray-800 text-white rounded">
-              ✖
-            </div>
+      {searchQuery.trim() && (
+        <div className="menu-in absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
+          {results.length > 0 ? (
+            <ul className="max-h-80 overflow-y-auto py-2">
+              {results.map((product) => (
+                <li key={product._id}>
+                  <Link
+                    href={`/Products/${product._id}`}
+                    onClick={closeAll}
+                    className="flex items-center gap-3 px-4 py-2.5 transition hover:bg-[#f5f5f5]"
+                  >
+                    {product.imageUrl ? (
+                      <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-[#f5f5f5]">
+                        <Image
+                          src={product.imageUrl}
+                          alt=""
+                          fill
+                          sizes="44px"
+                          className="object-contain p-1"
+                        />
+                      </span>
+                    ) : (
+                      <span className="h-11 w-11 shrink-0 rounded-lg bg-[#f5f5f5]" />
+                    )}
+                    <span className="min-w-0 flex-1">
+                      <span className="block truncate text-sm font-medium text-black">
+                        {product.name}
+                      </span>
+                      {product.category && (
+                        <span className="block truncate text-xs capitalize text-neutral-500">
+                          {product.category}
+                        </span>
+                      )}
+                    </span>
+                    {typeof product.price === "number" && (
+                      <span className="text-sm font-medium text-black">
+                        ₹ {product.price.toLocaleString("en-IN")}
+                      </span>
+                    )}
+                  </Link>
+                </li>
+              ))}
+            </ul>
           ) : (
-            // Menu Icon
-            <div className="w-[24px] h-[24px] flex flex-col justify-between bg-gray-800 text-white p-[2px] rounded">
-              <span className="block h-[2px] bg-white"></span>
-              <span className="block h-[2px] bg-white"></span>
-              <span className="block h-[2px] bg-white"></span>
-            </div>
+            <p className="px-4 py-5 text-sm text-neutral-500">
+              No matches for “{searchQuery.trim()}”. Try “Air Max”.
+            </p>
           )}
-        </button>
-      </div>
-
-      {/* Navigation Links - Dropdown Menu */}
-      {isMenuOpen && (
-        <div className="absolute top-[80px] left-0 w-full bg-white shadow-md md:hidden">
-          <nav className="flex flex-col items-center space-y-4 p-4">
-            <Link href="/" className="hover:text-gray-600">
-              New & Featured
-            </Link>
-            <Link href="/mens" className="hover:text-gray-600">
-              Men
-            </Link>
-            <Link href="/womens" className="hover:text-gray-600">
-              Women
-            </Link>
-            <Link href="/kids" className="hover:text-gray-600">
-              Kids
-            </Link>
-            <Link href="/sale" className="hover:text-gray-600">
-              Sale
-            </Link>
-            <Link href="/SNKRS" className="hover:text-gray-600">
-              SNKRS
-            </Link>
-            {/* Center - Search and Wishlist for Small Screens */}
-            <div className="flex flex-col items-center space-y-2 mt-4">
-              {/* Search Bar */}
-              <div className="relative">
-  <div className="flex items-center gap-[10px] px-[15px] py-[5px] border border-gray-300 rounded-2xl">
-    <input
-      type="text"
-      placeholder="Search..."
-      value={searchQuery}
-      onChange={handleSearch}
-      className="bg-transparent outline-none text-black text-[14px] placeholder:text-gray-500 w-full"
-    />
- <Image src={"/search.svg"} alt={"Search"} width={20} height={20} className={"w-[20px] h-[20px]"}/>
-  </div>
-
-  {/* Dropdown for filtered products */}
-  {searchQuery && filteredProducts.length > 0 && (
-    <div className="absolute bg-white w-full border border-gray-300 rounded-md shadow-lg mt-2 z-10">
-      <ul>
-        {filteredProducts.map((product: any) => (
-          <li
-            key={product._id}
-            className="px-4 py-2 text-black hover:bg-gray-200 cursor-pointer"
-          >
-            <Link href={`/Products/${product._id}`}>
-              {product.productName}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </div>
-  )}
-</div>
-              {/* Wishlist Icon */}
-              <div className="flex items-center">
-              <Link href={"/WishList"}>
-          <img
-            src="/assets/Heart.png"
-            alt="Wishlist Icon"
-            className="w-[36px] h-[36px]"
-          />
-          </Link>
-          <Link href={"/Bag"}>
-            <img
-            src="/assets/Bag.png"
-            alt="Wishlist Icon"
-            className="w-[36px] h-[36px]"
-          />
-          </Link>
-        </div>
-            </div>
-          </nav>
         </div>
       )}
-    </header>
-    </>
+    </div>
+  );
 
-  )
+  const iconButton =
+    "relative grid h-10 w-10 place-items-center rounded-full text-black transition hover:bg-[#f5f5f5] active:scale-95";
+
+  const badge = (count: number) =>
+    count > 0 ? (
+      <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-black px-1 text-[11px] font-bold text-[#d9ff3d]">
+        {count}
+      </span>
+    ) : null;
+
+  return (
+    <header className="sticky top-0 z-50">
+      {/* Utility bar */}
+      <div className="hidden bg-[#f5f5f5] sm:block">
+        <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-between px-6 lg:px-12">
+          <Link href="/" aria-label="Nike home" className="transition hover:opacity-60">
+            <Image src="/assets/Vector.png" alt="" width={20} height={20} />
+          </Link>
+          <nav className="flex items-center text-xs font-medium text-black" aria-label="Utility">
+            {UTILITY_LINKS.map((link, index) => (
+              <span key={link.href} className="flex items-center">
+                {index > 0 && <span className="mx-3 h-3 w-px bg-black/70" aria-hidden />}
+                <Link href={link.href} className="transition hover:text-neutral-500">
+                  {link.label}
+                </Link>
+              </span>
+            ))}
+          </nav>
+        </div>
+      </div>
+
+      {/* Main bar */}
+      <div
+        className={`border-b bg-white/90 backdrop-blur-xl transition-shadow duration-300 ${
+          scrolled ? "border-black/10 shadow-[0_12px_40px_rgba(0,0,0,0.08)]" : "border-transparent"
+        }`}
+      >
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-4 px-4 sm:px-6 lg:px-12">
+          <Link href="/" aria-label="Nike home" className="shrink-0 transition hover:opacity-60">
+            <Image src="/Vector.png" alt="Nike" width={64} height={24} priority />
+          </Link>
+
+          <nav
+            className="mx-auto hidden items-center gap-7 text-[15px] font-medium text-black lg:flex"
+            aria-label="Main"
+          >
+            {NAV_LINKS.map((link) => (
+              <Link key={link.href} href={link.href} className="nav-link whitespace-nowrap">
+                {link.label}
+              </Link>
+            ))}
+          </nav>
+
+          <div className="ml-auto flex items-center gap-1 lg:ml-0">
+            <div className="hidden w-44 transition-all duration-300 focus-within:w-64 xl:block">
+              {searchBox()}
+            </div>
+            <button
+              type="button"
+              onClick={() => {
+                setIsSearchOpen((open) => !open);
+                setIsMenuOpen(false);
+              }}
+              className={`${iconButton} xl:hidden`}
+              aria-label="Toggle search"
+              aria-expanded={isSearchOpen}
+            >
+              <Search className="h-5 w-5" />
+            </button>
+            <Link href="/WishList" className={iconButton} aria-label="Wishlist">
+              <Heart className="h-5 w-5" />
+              {badge(wishList.length)}
+            </Link>
+            <Link href="/Bag" className={iconButton} aria-label="Shopping bag">
+              <ShoppingBag className="h-5 w-5" />
+              {badge(cartCount)}
+            </Link>
+            <button
+              type="button"
+              onClick={() => {
+                setIsMenuOpen((open) => !open);
+                setIsSearchOpen(false);
+              }}
+              className={`${iconButton} lg:hidden`}
+              aria-label="Toggle menu"
+              aria-expanded={isMenuOpen}
+            >
+              {isMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile search */}
+        {isSearchOpen && (
+          <div className="menu-in border-t border-black/5 px-4 pb-4 pt-3 xl:hidden">
+            {searchBox(true)}
+          </div>
+        )}
+
+        {/* Mobile menu */}
+        {isMenuOpen && (
+          <nav className="menu-in border-t border-black/5 bg-white px-6 pb-6 pt-2 lg:hidden" aria-label="Mobile">
+            {NAV_LINKS.map((link, index) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                onClick={closeAll}
+                className="rise-in flex items-center justify-between border-b border-black/5 py-4 text-2xl font-medium tracking-tight text-black last:border-0"
+                style={{ "--rise-delay": `${index * 55}ms` } as React.CSSProperties}
+              >
+                {link.label}
+                <span aria-hidden className="text-neutral-300">→</span>
+              </Link>
+            ))}
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-neutral-500">
+              {UTILITY_LINKS.map((link) => (
+                <Link key={link.href} href={link.href} onClick={closeAll} className="hover:text-black">
+                  {link.label}
+                </Link>
+              ))}
+            </div>
+          </nav>
+        )}
+      </div>
+    </header>
+  );
 }
