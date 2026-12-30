@@ -177,7 +177,7 @@ export default function Header() {
   );
 
   const iconButton =
-    "relative grid h-10 w-10 place-items-center rounded-full text-black transition hover:bg-[#f5f5f5] active:scale-95";
+    "relative grid h-9 w-9 place-items-center sm:h-10 sm:w-10 rounded-full text-black transition hover:bg-[#f5f5f5] active:scale-95";
 
   const badge = (count: number) =>
     count > 0 ? (
@@ -213,9 +213,9 @@ export default function Header() {
           scrolled ? "border-black/10 shadow-[0_12px_40px_rgba(0,0,0,0.08)]" : "border-transparent"
         }`}
       >
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-4 px-4 sm:px-6 lg:px-12">
+        <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-3 px-3 sm:h-16 sm:gap-4 sm:px-6 lg:px-12">
           <Link href="/" aria-label="Nike home" className="shrink-0 transition hover:opacity-60">
-            <Image src="/Vector.png" alt="Nike" width={64} height={24} priority />
+            <Image src="/Vector.png" alt="Nike" width={56} height={21} priority className="sm:w-16" />
           </Link>
 
           <nav
@@ -277,13 +277,13 @@ export default function Header() {
 
         {/* Mobile menu */}
         {isMenuOpen && (
-          <nav className="menu-in border-t border-black/5 bg-white px-6 pb-6 pt-2 lg:hidden" aria-label="Mobile">
+          <nav className="menu-in border-t border-black/5 bg-white px-5 pb-5 pt-1 lg:hidden" aria-label="Mobile">
             {NAV_LINKS.map((link, index) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={closeAll}
-                className="rise-in flex items-center justify-between border-b border-black/5 py-4 text-2xl font-medium tracking-tight text-black last:border-0"
+                className="rise-in flex items-center justify-between border-b border-black/5 py-3 text-xl font-medium tracking-tight text-black last:border-0"
                 style={{ "--rise-delay": `${index * 55}ms` } as React.CSSProperties}
               >
                 {link.label}

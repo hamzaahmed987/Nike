@@ -48,19 +48,19 @@ export default function Footer() {
     <footer className="overflow-hidden bg-black text-neutral-400">
       {/* Member CTA */}
       <div className="border-b border-white/10">
-        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-6 px-5 py-12 sm:px-8 lg:flex-row lg:items-center lg:px-12">
+        <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-5 px-4 py-10 sm:gap-6 sm:px-8 sm:py-12 lg:flex-row lg:items-center lg:px-12">
           <div>
-            <p className="display-type text-4xl text-white sm:text-5xl">
+            <p className="display-type text-3xl text-white sm:text-5xl">
               Just Do It<span className="text-[#d9ff3d]">.</span>
             </p>
-            <p className="mt-3 max-w-md text-sm leading-relaxed text-neutral-400">
+            <p className="mt-2 max-w-md text-[13px] leading-relaxed sm:mt-3 sm:text-sm text-neutral-400">
               Join Nike Membership for early access to drops, member-only
               products and free delivery on every order.
             </p>
           </div>
           <Link
             href="/JoinUs"
-            className="btn-shine group inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-7 py-3.5 text-sm font-semibold text-black transition hover:bg-[#d9ff3d] active:scale-95"
+            className="btn-shine group inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-black sm:px-7 sm:py-3.5 transition hover:bg-[#d9ff3d] active:scale-95"
           >
             Become a Member
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
@@ -68,21 +68,21 @@ export default function Footer() {
         </div>
       </div>
 
-      <div className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 lg:px-12">
-        <div className="grid grid-cols-2 gap-x-6 gap-y-12 md:grid-cols-4">
+      <div className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 sm:py-14 lg:px-12">
+        <div className="grid grid-cols-2 gap-x-5 gap-y-9 sm:gap-x-6 sm:gap-y-12 md:grid-cols-4">
           {COLUMNS.map((column, columnIndex) => (
             <div key={column.title ?? `column-${columnIndex}`}>
               {column.title && (
-                <h3 className="mb-5 text-sm font-semibold tracking-wide text-white">
+                <h3 className="mb-3.5 text-[13px] font-semibold tracking-wide text-white sm:mb-5 sm:text-sm">
                   {column.title}
                 </h3>
               )}
-              <ul className="space-y-3.5">
+              <ul className="space-y-2.5 sm:space-y-3.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
                     <Link
                       href={link.href}
-                      className={`text-sm transition hover:text-white ${
+                      className={`text-[13px] transition hover:text-white sm:text-sm ${
                         link.strong ? "font-semibold tracking-wide text-white" : ""
                       }`}
                     >
@@ -95,7 +95,7 @@ export default function Footer() {
           ))}
 
           <div>
-            <h3 className="mb-5 text-sm font-semibold tracking-wide text-white">FOLLOW NIKE</h3>
+            <h3 className="mb-3.5 text-[13px] font-semibold tracking-wide text-white sm:mb-5 sm:text-sm">FOLLOW NIKE</h3>
             <div className="flex gap-3">
               {SOCIALS.map((social) => (
                 <Link
@@ -119,7 +119,7 @@ export default function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col gap-5 border-t border-white/10 pt-8 text-sm sm:flex-row sm:items-center sm:justify-between">
+        <div className="mt-10 flex flex-col gap-4 border-t border-white/10 pt-6 text-[13px] sm:mt-14 sm:gap-5 sm:pt-8 sm:text-sm sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="flex items-center gap-2 text-white">
               <span aria-hidden>🌍</span> India

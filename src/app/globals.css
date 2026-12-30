@@ -260,7 +260,13 @@ body {
 }
 
 .ess-ul li {
-  padding-block: 0.4rem;
+  padding-block: 0.3rem;
+}
+
+@media (max-width: 639px) {
+  .reveal {
+    transform: translateY(18px);
+  }
 }
 
 @layer utilities {

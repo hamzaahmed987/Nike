@@ -95,19 +95,19 @@ export default function ProductRail({
   };
 
   return (
-    <section className="mx-auto max-w-[1440px] px-5 py-14 sm:px-8 lg:px-12 lg:py-20" aria-label={title}>
+    <section className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 sm:py-14 lg:px-12 lg:py-20" aria-label={title}>
       <Reveal>
-        <div className="mb-8 flex items-end justify-between gap-6">
+        <div className="mb-5 flex items-end justify-between gap-4 sm:mb-8 sm:gap-6">
           <div>
             {eyebrow && (
-              <p className="mb-2 text-xs font-bold uppercase tracking-[0.22em] text-neutral-500">
+              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.22em] text-neutral-500 sm:mb-2 sm:text-xs">
                 {eyebrow}
               </p>
             )}
-            <h2 className="display-type text-4xl text-black sm:text-5xl">{title}</h2>
+            <h2 className="display-type text-[28px] text-black sm:text-5xl">{title}</h2>
           </div>
 
-          <div className="flex shrink-0 items-center gap-3">
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
               href={shopHref}
               className="nav-link hidden text-sm font-semibold text-black sm:block"
@@ -118,7 +118,7 @@ export default function ProductRail({
               type="button"
               onClick={() => scrollRail(-1)}
               disabled={progress <= 0.01}
-              className="grid h-11 w-11 place-items-center rounded-full bg-[#f5f5f5] text-black transition hover:bg-black hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#f5f5f5] disabled:hover:text-black"
+              className="grid h-10 w-10 place-items-center rounded-full bg-[#f5f5f5] sm:h-11 sm:w-11 text-black transition hover:bg-black hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#f5f5f5] disabled:hover:text-black"
               aria-label={`Scroll ${title} backwards`}
             >
               <ArrowLeft className="h-5 w-5" />
@@ -127,7 +127,7 @@ export default function ProductRail({
               type="button"
               onClick={() => scrollRail(1)}
               disabled={progress >= 0.99}
-              className="grid h-11 w-11 place-items-center rounded-full bg-[#f5f5f5] text-black transition hover:bg-black hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#f5f5f5] disabled:hover:text-black"
+              className="grid h-10 w-10 place-items-center rounded-full bg-[#f5f5f5] sm:h-11 sm:w-11 text-black transition hover:bg-black hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#f5f5f5] disabled:hover:text-black"
               aria-label={`Scroll ${title} forwards`}
             >
               <ArrowRight className="h-5 w-5" />
@@ -137,10 +137,10 @@ export default function ProductRail({
       </Reveal>
 
       {loading ? (
-        <div className="grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6" aria-label="Loading products">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-6" aria-label="Loading products">
           {Array.from({ length: 4 }).map((_, index) => (
             <div key={index}>
-              <div className="skeleton aspect-square rounded-3xl" />
+              <div className="skeleton aspect-square rounded-2xl sm:rounded-3xl" />
               <div className="skeleton mt-4 h-4 w-3/4 rounded-full" />
               <div className="skeleton mt-2 h-4 w-1/3 rounded-full" />
             </div>
@@ -162,16 +162,16 @@ export default function ProductRail({
           <div
             ref={railRef}
             onScroll={updateProgress}
-            className="no-scrollbar -mx-5 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-2 sm:-mx-8 sm:px-8 lg:-mx-12 lg:gap-6 lg:px-12"
+            className="no-scrollbar -mx-4 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 pb-2 sm:-mx-8 sm:gap-4 sm:px-8 lg:-mx-12 lg:gap-6 lg:px-12"
           >
             {products.map((product, index) => {
               const wished = wishList.some((item) => item.id === product._id);
               return (
                 <article
                   key={product._id}
-                  className="product-card group w-[72vw] max-w-[320px] shrink-0 snap-start sm:w-[300px] lg:w-[calc((100%-4.5rem)/4)] lg:max-w-none"
+                  className="product-card group w-[58vw] max-w-[240px] shrink-0 snap-start sm:w-[300px] sm:max-w-[320px] lg:w-[calc((100%-4.5rem)/4)] lg:max-w-none"
                 >
-                  <div className="product-media relative aspect-square overflow-hidden rounded-3xl bg-[#f5f5f5]">
+                  <div className="product-media relative aspect-square overflow-hidden rounded-2xl bg-[#f5f5f5] sm:rounded-3xl">
                     <Link href={`/Products/${product._id}`} aria-label={`View ${product.name}`}>
                       {product.imageUrl ? (
                         <Image
@@ -179,7 +179,7 @@ export default function ProductRail({
                           alt={product.name}
                           fill
                           sizes="(max-width: 640px) 72vw, (max-width: 1024px) 300px, 25vw"
-                          className="object-contain p-6"
+                          className="object-contain p-4 sm:p-6"
                         />
                       ) : (
                         <span className="grid h-full place-items-center text-sm text-neutral-400">
@@ -189,7 +189,7 @@ export default function ProductRail({
                     </Link>
 
                     {(index === 0 || product.status) && (
-                      <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-black backdrop-blur">
+                      <span className="absolute left-3 top-3 rounded-full bg-white/90 px-2.5 py-1 text-[10px] sm:left-4 sm:top-4 sm:px-3 sm:text-[11px] font-bold uppercase tracking-wider text-black backdrop-blur">
                         {product.status || "Just In"}
                       </span>
                     )}
@@ -199,7 +199,7 @@ export default function ProductRail({
                       onClick={() => toggleWishList(product)}
                       aria-label={wished ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`}
                       aria-pressed={wished}
-                      className={`absolute right-4 top-4 z-10 grid h-10 w-10 place-items-center rounded-full backdrop-blur transition active:scale-90 ${
+                      className={`absolute right-3 top-3 z-10 grid h-9 w-9 sm:right-4 sm:top-4 sm:h-10 sm:w-10 place-items-center rounded-full backdrop-blur transition active:scale-90 ${
                         wished
                           ? "bg-black text-[#d9ff3d]"
                           : "bg-white/90 text-black hover:bg-black hover:text-white"
@@ -208,26 +208,26 @@ export default function ProductRail({
                       <Heart className={`h-5 w-5 ${wished ? "fill-current" : ""}`} />
                     </button>
 
-                    <span className="quick-view pointer-events-none absolute inset-x-4 bottom-4 rounded-full bg-black/90 py-2.5 text-center text-sm font-semibold text-white backdrop-blur">
+                    <span className="quick-view pointer-events-none absolute inset-x-3 bottom-3 rounded-full bg-black/90 py-2 text-center text-[13px] sm:inset-x-4 sm:bottom-4 sm:py-2.5 sm:text-sm font-semibold text-white backdrop-blur">
                       Quick View
                     </span>
                   </div>
 
-                  <div className="px-1 pt-4">
+                  <div className="px-0.5 pt-3 sm:px-1 sm:pt-4">
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="font-medium leading-snug text-black">
+                      <h3 className="line-clamp-1 text-sm font-medium leading-snug text-black sm:line-clamp-none sm:text-base">
                         <Link href={`/Products/${product._id}`} className="hover:underline underline-offset-4">
                           {product.name}
                         </Link>
                       </h3>
                       {typeof product.price === "number" && (
-                        <p className="shrink-0 font-medium text-black">
+                        <p className="shrink-0 text-sm font-medium text-black sm:text-base">
                           ₹ {product.price.toLocaleString("en-IN")}
                         </p>
                       )}
                     </div>
                     {product.category && (
-                      <p className="mt-1 text-sm capitalize text-neutral-500">{product.category}</p>
+                      <p className="mt-0.5 line-clamp-1 text-xs capitalize text-neutral-500 sm:mt-1 sm:text-sm">{product.category}</p>
                     )}
                   </div>
                 </article>
@@ -236,7 +236,7 @@ export default function ProductRail({
           </div>
 
           {/* Scroll progress */}
-          <div className="mt-6 h-1 overflow-hidden rounded-full bg-black/10" aria-hidden>
+          <div className="mt-4 h-1 overflow-hidden rounded-full bg-black/10 sm:mt-6" aria-hidden>
             <div
               className="h-full rounded-full bg-black transition-[width] duration-200 ease-out"
               style={{ width: `${Math.max(12, progress * 100)}%` }}

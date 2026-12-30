@@ -50,8 +50,8 @@ export default function Products() {
       {error}
     </div>
     ):
-    <main className="w-full lg:w-3/4 p-6">
-    <div className="flex justify-between items-center mb-4">
+    <main className="w-full p-4 sm:p-6 lg:w-3/4">
+    <div className="mb-4 flex items-center justify-between gap-3">
     {!isSidebarOpen && (
     <button
       className="lg:hidden top-4 left-4 z-50 bg-gray-800 text-white p-2 rounded-full"
@@ -59,23 +59,23 @@ export default function Products() {
     >
     </button>
   )}
-      <h2 className="text-xl font-semibold">Sort By</h2>
-      <button className="text-gray-600">Hide Filters</button>
+      <h2 className="text-base font-semibold sm:text-xl">Sort By</h2>
+      <button className="text-sm text-gray-600 sm:text-base">Hide Filters</button>
     </div>
 
-    <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6">
+    <div className="grid grid-cols-2 gap-3 sm:gap-5 md:grid-cols-3 lg:grid-cols-4 lg:gap-6">
       {/* Map through the products array */}
       {products.map((product: Product) => (
         <Link href={`/Products/${product._id}`} key={product._id}>
-        <div className="border p-4">
+        <div className="group rounded-2xl bg-[#f5f5f5] p-3 transition hover:-translate-y-1 sm:rounded-3xl sm:p-4">
           <img
             src={product.imageUrl}
             alt={product.productName}
-            className="w-full mb-4"
+            className="mb-3 aspect-square w-full rounded-xl object-contain transition duration-500 group-hover:scale-105 sm:mb-4"
           />
-          <h3 className="text-lg font-medium">{product.productName}</h3>
-          <p className="text-gray-500">{product.colors}</p>
-          <p className="text-gray-900">MRP: {product.price}</p>
+          <h3 className="line-clamp-2 text-sm font-medium leading-snug sm:text-lg">{product.productName}</h3>
+          <p className="mt-0.5 line-clamp-1 text-xs text-gray-500 sm:text-sm">{product.colors}</p>
+          <p className="mt-1 text-sm font-medium text-gray-900 sm:text-base">MRP: ₹ {product.price?.toLocaleString("en-IN")}</p>
         </div>
         </Link>
       ))}
