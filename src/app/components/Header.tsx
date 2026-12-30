@@ -100,22 +100,22 @@ export default function Header() {
 
   const searchBox = (autoFocus = false) => (
     <div ref={searchRef} className="relative w-full">
-      <div className="flex items-center gap-2 rounded-full bg-[#f5f5f5] px-4 py-2.5 ring-black/0 transition focus-within:bg-white focus-within:ring-2 focus-within:ring-black">
-        <Search className="h-5 w-5 shrink-0 text-neutral-700" aria-hidden />
+      <div className="flex items-center gap-2 rounded-full bg-[#e9f2ee] px-4 py-2.5 ring-[#0b5a49]/0 transition focus-within:bg-white focus-within:ring-2 focus-within:ring-[#0b5a49]/30">
+        <Search className="h-5 w-5 shrink-0 text-[#3d5550]" aria-hidden />
         <input
           type="search"
           autoFocus={autoFocus}
           placeholder="Search shoes, collections…"
           value={searchQuery}
           onChange={(event) => setSearchQuery(event.target.value)}
-          className="w-full bg-transparent text-sm text-black outline-none placeholder:text-neutral-500"
+          className="w-full bg-transparent text-sm text-[#0f2422] outline-none placeholder:text-[#5f716e]"
           aria-label="Search products"
         />
         {searchQuery && (
           <button
             type="button"
             onClick={() => setSearchQuery("")}
-            className="rounded-full p-0.5 text-neutral-500 transition hover:bg-neutral-200 hover:text-black"
+            className="rounded-full p-0.5 text-[#5f716e] transition hover:bg-[#e9f2ee] hover:text-[#0f2422]"
             aria-label="Clear search"
           >
             <X className="h-4 w-4" />
@@ -124,7 +124,7 @@ export default function Header() {
       </div>
 
       {searchQuery.trim() && (
-        <div className="menu-in absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-black/10 bg-white shadow-2xl shadow-black/10">
+        <div className="menu-in absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-[#0f2422]/10 bg-white shadow-2xl shadow-[#0f2422]/10">
           {results.length > 0 ? (
             <ul className="max-h-80 overflow-y-auto py-2">
               {results.map((product) => (
@@ -132,10 +132,10 @@ export default function Header() {
                   <Link
                     href={`/Products/${product._id}`}
                     onClick={closeAll}
-                    className="flex items-center gap-3 px-4 py-2.5 transition hover:bg-[#f5f5f5]"
+                    className="flex items-center gap-3 px-4 py-2.5 transition hover:bg-[#e9f2ee]"
                   >
                     {product.imageUrl ? (
-                      <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-[#f5f5f5]">
+                      <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-[#e9f2ee]">
                         <Image
                           src={product.imageUrl}
                           alt=""
@@ -145,20 +145,20 @@ export default function Header() {
                         />
                       </span>
                     ) : (
-                      <span className="h-11 w-11 shrink-0 rounded-lg bg-[#f5f5f5]" />
+                      <span className="h-11 w-11 shrink-0 rounded-lg bg-[#e9f2ee]" />
                     )}
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium text-black">
+                      <span className="block truncate text-sm font-medium text-[#0f2422]">
                         {product.name}
                       </span>
                       {product.category && (
-                        <span className="block truncate text-xs capitalize text-neutral-500">
+                        <span className="block truncate text-xs capitalize text-[#5f716e]">
                           {product.category}
                         </span>
                       )}
                     </span>
                     {typeof product.price === "number" && (
-                      <span className="text-sm font-medium text-black">
+                      <span className="text-sm font-medium text-[#0f2422]">
                         ₹ {product.price.toLocaleString("en-IN")}
                       </span>
                     )}
@@ -167,7 +167,7 @@ export default function Header() {
               ))}
             </ul>
           ) : (
-            <p className="px-4 py-5 text-sm text-neutral-500">
+            <p className="px-4 py-5 text-sm text-[#5f716e]">
               No matches for “{searchQuery.trim()}”. Try “Air Max”.
             </p>
           )}
@@ -177,11 +177,11 @@ export default function Header() {
   );
 
   const iconButton =
-    "relative grid h-9 w-9 place-items-center sm:h-10 sm:w-10 rounded-full text-black transition hover:bg-[#f5f5f5] active:scale-95";
+    "relative grid h-9 w-9 place-items-center sm:h-10 sm:w-10 rounded-full text-[#0f2422] transition hover:bg-[#e9f2ee] active:scale-95";
 
   const badge = (count: number) =>
     count > 0 ? (
-      <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-black px-1 text-[11px] font-bold text-[#d9ff3d]">
+      <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#083f34] px-1 text-[11px] font-bold text-[#6ee6a3]">
         {count}
       </span>
     ) : null;
@@ -189,16 +189,16 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50">
       {/* Utility bar */}
-      <div className="hidden bg-[#f5f5f5] sm:block">
+      <div className="hidden bg-[#e6f5f1] sm:block">
         <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-between px-6 lg:px-12">
           <Link href="/" aria-label="Nike home" className="transition hover:opacity-60">
             <Image src="/assets/Vector.png" alt="" width={20} height={20} />
           </Link>
-          <nav className="flex items-center text-xs font-medium text-black" aria-label="Utility">
+          <nav className="flex items-center text-xs font-medium text-[#0f2422]" aria-label="Utility">
             {UTILITY_LINKS.map((link, index) => (
               <span key={link.href} className="flex items-center">
-                {index > 0 && <span className="mx-3 h-3 w-px bg-black/70" aria-hidden />}
-                <Link href={link.href} className="transition hover:text-neutral-500">
+                {index > 0 && <span className="mx-3 h-3 w-px bg-[#0b5a49]/70" aria-hidden />}
+                <Link href={link.href} className="transition hover:text-[#5f716e]">
                   {link.label}
                 </Link>
               </span>
@@ -210,7 +210,7 @@ export default function Header() {
       {/* Main bar */}
       <div
         className={`border-b bg-white/90 backdrop-blur-xl transition-shadow duration-300 ${
-          scrolled ? "border-black/10 shadow-[0_12px_40px_rgba(0,0,0,0.08)]" : "border-transparent"
+          scrolled ? "border-[#0f2422]/10 shadow-[0_12px_40px_rgba(0,0,0,0.08)]" : "border-transparent"
         }`}
       >
         <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-3 px-3 sm:h-16 sm:gap-4 sm:px-6 lg:px-12">
@@ -219,7 +219,7 @@ export default function Header() {
           </Link>
 
           <nav
-            className="mx-auto hidden items-center gap-7 text-[15px] font-medium text-black lg:flex"
+            className="mx-auto hidden items-center gap-7 text-[15px] font-medium text-[#0f2422] lg:flex"
             aria-label="Main"
           >
             {NAV_LINKS.map((link) => (
@@ -270,29 +270,29 @@ export default function Header() {
 
         {/* Mobile search */}
         {isSearchOpen && (
-          <div className="menu-in border-t border-black/5 px-4 pb-4 pt-3 xl:hidden">
+          <div className="menu-in border-t border-[#0f2422]/5 px-4 pb-4 pt-3 xl:hidden">
             {searchBox(true)}
           </div>
         )}
 
         {/* Mobile menu */}
         {isMenuOpen && (
-          <nav className="menu-in border-t border-black/5 bg-white px-5 pb-5 pt-1 lg:hidden" aria-label="Mobile">
+          <nav className="menu-in border-t border-[#0f2422]/5 bg-white px-5 pb-5 pt-1 lg:hidden" aria-label="Mobile">
             {NAV_LINKS.map((link, index) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={closeAll}
-                className="rise-in flex items-center justify-between border-b border-black/5 py-3 text-xl font-medium tracking-tight text-black last:border-0"
+                className="rise-in flex items-center justify-between border-b border-[#0f2422]/5 py-3 text-xl font-medium tracking-tight text-[#0f2422] last:border-0"
                 style={{ "--rise-delay": `${index * 55}ms` } as React.CSSProperties}
               >
                 {link.label}
-                <span aria-hidden className="text-neutral-300">→</span>
+                <span aria-hidden className="text-[#b9d8d1]">→</span>
               </Link>
             ))}
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-neutral-500">
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#5f716e]">
               {UTILITY_LINKS.map((link) => (
-                <Link key={link.href} href={link.href} onClick={closeAll} className="hover:text-black">
+                <Link key={link.href} href={link.href} onClick={closeAll} className="hover:text-[#0f2422]">
                   {link.label}
                 </Link>
               ))}

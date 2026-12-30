@@ -3,9 +3,12 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #111111;
-  --volt: #d9ff3d;
+  --background: #f4f8f7;
+  --foreground: #0f2422;
+  --volt: #6ee6a3;
+  --teal: #0b5a49;
+  --teal-dark: #083f34;
+  --amber: #e8a23a;
 }
 
 html {
@@ -23,25 +26,25 @@ body {
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-figtree), "Helvetica Neue", Helvetica, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: #111111;
+  background: var(--teal-dark);
   color: var(--volt);
 }
 
 .font-helvetica {
-  font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-family: var(--font-figtree), "Helvetica Neue", Helvetica, Arial, sans-serif;
 }
 
 .display-type {
-  font-weight: 900;
-  letter-spacing: -0.045em;
-  line-height: 0.92;
-  text-transform: uppercase;
+  font-family: var(--font-bricolage), var(--font-figtree), sans-serif;
+  font-weight: 800;
+  letter-spacing: -0.035em;
+  line-height: 1.02;
 }
 
 /* Animated underline used by the main navigation */
@@ -57,7 +60,7 @@ body {
   right: 0;
   bottom: 0;
   height: 2px;
-  background: #111111;
+  background: var(--teal);
   transform: scaleX(0);
   transform-origin: right;
   transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
@@ -232,7 +235,7 @@ body {
 }
 
 .skeleton {
-  background: linear-gradient(100deg, #eeeeee 40%, #f7f7f7 50%, #eeeeee 60%);
+  background: linear-gradient(100deg, #e3ede8 40%, #f2f7f4 50%, #e3ede8 60%);
   background-size: 200% 100%;
   animation: shimmer 1.4s linear infinite;
 }

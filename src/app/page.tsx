@@ -7,7 +7,7 @@ import Stan from "./components/Stan";
 
 export default function Home() {
   return (
-    <main>
+    <main className="bg-[#f4f8f7]">
       <HeroSection />
       <Card />
       <Featured />

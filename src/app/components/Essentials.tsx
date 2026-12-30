@@ -55,10 +55,10 @@ export default function Essentials() {
     <section className="mx-auto max-w-[1440px] px-4 py-10 sm:px-8 sm:py-14 lg:px-12 lg:py-20" aria-label="The essentials">
       <Reveal>
         <div className="mb-5 sm:mb-8">
-          <p className="mb-1.5 text-[11px] font-bold sm:mb-2 sm:text-xs uppercase tracking-[0.22em] text-neutral-500">
+          <p className="mb-1.5 text-[11px] font-bold sm:mb-2 sm:text-xs uppercase tracking-[0.18em] text-[#0b5a49]">
             Shop by Collection
           </p>
-          <h2 className="display-type text-[28px] text-black sm:text-5xl">The Essentials</h2>
+          <h2 className="display-type text-[28px] text-[#0f2422] sm:text-5xl">The essentials</h2>
         </div>
       </Reveal>
 
@@ -67,7 +67,7 @@ export default function Essentials() {
           <Reveal key={collection.label} delay={index * 120} className={index === 2 ? "col-span-2 sm:col-span-1" : ""}>
             <Link
               href={collection.href}
-              className="zoom-card group relative block overflow-hidden rounded-3xl sm:rounded-[1.75rem] bg-[#f5f5f5] focus:outline-none focus-visible:ring-4 focus-visible:ring-black/40"
+              className="zoom-card group relative block overflow-hidden rounded-3xl sm:rounded-[1.75rem] bg-[#e9f2ee] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#0b5a49]/40"
             >
               <div className={`relative w-full ${index === 2 ? "aspect-[16/9] sm:aspect-[4/5]" : "aspect-[3/4] sm:aspect-[4/5]"}`}>
                 <Image
@@ -78,11 +78,11 @@ export default function Essentials() {
                   className="object-cover object-center"
                 />
                 <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-transparent" />
-                <span className="zoom-arrow absolute right-3 top-3 grid h-9 w-9 sm:right-4 sm:top-4 sm:h-11 sm:w-11 place-items-center rounded-full bg-white text-black">
+                <span className="zoom-arrow absolute right-3 top-3 grid h-9 w-9 sm:right-4 sm:top-4 sm:h-11 sm:w-11 place-items-center rounded-full bg-white text-[#0f2422]">
                   <ArrowUpRight className="h-5 w-5" aria-hidden />
                 </span>
                 <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
-                  <span className="inline-block rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-black sm:px-4 sm:py-2 sm:text-sm">
+                  <span className="inline-block rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-[#0f2422] sm:px-4 sm:py-2 sm:text-sm">
                     {collection.label}
                   </span>
                   <p className="mt-2 line-clamp-1 text-xs font-medium text-white/90 sm:mt-3 sm:text-sm">{collection.caption}</p>
@@ -94,16 +94,16 @@ export default function Essentials() {
       </div>
 
       <Reveal delay={150}>
-        <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 border-t border-black/10 pt-8 sm:mt-16 sm:gap-x-6 sm:gap-y-10 sm:pt-12 md:grid-cols-4 lg:mt-20">
+        <div className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 border-t border-[#0f2422]/10 pt-8 sm:mt-16 sm:gap-x-6 sm:gap-y-10 sm:pt-12 md:grid-cols-4 lg:mt-20">
           {LINK_GROUPS.map((group) => (
             <div key={group.title}>
-              <h3 className="mb-3 text-sm font-semibold text-black sm:mb-4 sm:text-base">{group.title}</h3>
+              <h3 className="mb-3 text-sm font-semibold text-[#0f2422] sm:mb-4 sm:text-base">{group.title}</h3>
               <ul className="ess-ul">
                 {group.links.map((link) => (
                   <li key={link}>
                     <Link
                       href={group.href}
-                      className="text-sm text-neutral-500 sm:text-[15px] transition hover:translate-x-0.5 hover:text-black"
+                      className="text-sm text-[#5f716e] sm:text-[15px] transition hover:translate-x-0.5 hover:text-[#0f2422]"
                     >
                       {link}
                     </Link>

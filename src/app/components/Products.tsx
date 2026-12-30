@@ -67,7 +67,7 @@ export default function Products() {
       {/* Map through the products array */}
       {products.map((product: Product) => (
         <Link href={`/Products/${product._id}`} key={product._id}>
-        <div className="group rounded-2xl bg-[#f5f5f5] p-3 transition hover:-translate-y-1 sm:rounded-3xl sm:p-4">
+        <div className="group rounded-2xl bg-white p-3 shadow-[0_12px_32px_-18px_rgba(15,36,34,0.25)] ring-1 ring-[#0f2422]/5 transition hover:-translate-y-1 sm:rounded-3xl sm:p-4">
           <img
             src={product.imageUrl}
             alt={product.productName}
