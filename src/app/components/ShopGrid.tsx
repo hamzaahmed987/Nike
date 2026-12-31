@@ -190,7 +190,7 @@ export default function ShopGrid({
                 {[
                   { label: "All prices", value: null },
                   { label: "Under $90", value: 90 },
-                  { label: "Under $120", value: 10000 },
+                  { label: "Under $120", value: 120 },
                   { label: "Under $180", value: 180 },
                 ].map((option) => (
                   <button
