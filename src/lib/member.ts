@@ -222,3 +222,73 @@ export async function signInMemberAsync(
   saveMember(member);
   return member;
 }
+
+// --- Account settings -----------------------------------------------------
+
+export async function changePassword(currentPassword: string, newPassword: string) {
+  const member = signedInMember();
+  const token = memberAccessToken();
+  if (!member || !token || !supabaseAuthConfigured()) {
+    throw new Error("Sign in again to change your password.");
+  }
+  // Verify the current password first so a borrowed session cannot lock
+  // the owner out.
+  await authFetch("/auth/v1/token?grant_type=password", {
+    email: member.email,
+    password: currentPassword,
+  }).catch(() => {
+    throw new Error("Current password is wrong.");
+  });
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!.replace(/\/$/, "");
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+  const response = await fetch(`${url}/auth/v1/user`, {
+    method: "PUT",
+    headers: {
+      apikey: anonKey,
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify({ password: newPassword }),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(data.msg || data.message || "Could not change the password.");
+  }
+}
+
+export async function updateMemberDetails(input: {
+  firstName: string;
+  lastName: string;
+  country?: string;
+}): Promise<Member> {
+  const member = signedInMember();
+  const token = memberAccessToken();
+  if (!member) throw new Error("Sign in first.");
+  const updated: Member = {
+    ...member,
+    firstName: input.firstName.trim(),
+    lastName: input.lastName.trim(),
+    country: input.country?.trim() || member.country,
+  };
+  if (token && supabaseAuthConfigured()) {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL!.replace(/\/$/, "");
+    const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+    // RLS lets a member update only their own profile row.
+    const response = await fetch(`${url}/rest/v1/profiles?email=eq.${encodeURIComponent(member.email)}`, {
+      method: "PATCH",
+      headers: {
+        apikey: anonKey,
+        Authorization: `Bearer ${token}`,
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        first_name: updated.firstName,
+        last_name: updated.lastName,
+        country: updated.country ?? null,
+      }),
+    });
+    if (!response.ok) throw new Error("Could not save your details. Try again.");
+  }
+  saveMember(updated);
+  return updated;
+}

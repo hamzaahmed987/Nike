@@ -8,6 +8,7 @@ import { fetchProducts } from "@/lib/products";
 import { useCart } from "./CartContext";
 import { useWishList } from "./WishList";
 import { signedInMember, signOutMember, type Member } from "@/lib/member";
+import AccountMenu, { AccountSummary } from "./AccountMenu";
 
 type SearchProduct = {
   _id: string;
@@ -52,7 +53,6 @@ export default function Header() {
         member.role === "seller"
           ? { label: "Seller Centre", href: "/seller" }
           : { label: "My Orders", href: "/account" },
-        { label: `Hi, ${member.firstName}`, href: member.role === "seller" ? "/seller" : "/account" },
       ]
     : [
         ...UTILITY_LINKS,
@@ -213,6 +213,12 @@ export default function Header() {
                 </Link>
               </span>
             ))}
+            {member && (
+              <span className="flex items-center">
+                <span className="mx-3 h-3 w-px bg-[#0b5a49]/70" aria-hidden />
+                <AccountMenu member={member} />
+              </span>
+            )}
           </nav>
         </div>
       </div>
@@ -300,6 +306,19 @@ export default function Header() {
                 <span aria-hidden className="text-[#b9d8d1]">→</span>
               </Link>
             ))}
+            {member && (
+              <div className="mt-5 rounded-3xl bg-[#f4f8f7] p-4">
+                <AccountSummary member={member} />
+                <div className="mt-4 flex flex-wrap gap-2 text-[13px] font-bold">
+                  <Link href="/account" onClick={closeAll} className="rounded-full bg-white px-4 py-2 ring-1 ring-[#0f2422]/10">My Orders</Link>
+                  {member.role === "seller" && (
+                    <Link href="/seller" onClick={closeAll} className="rounded-full bg-white px-4 py-2 ring-1 ring-[#0f2422]/10">Seller Centre</Link>
+                  )}
+                  <Link href="/account/settings" onClick={closeAll} className="rounded-full bg-white px-4 py-2 ring-1 ring-[#0f2422]/10">Account Settings</Link>
+                  <Link href="/account/settings#password" onClick={closeAll} className="rounded-full bg-white px-4 py-2 ring-1 ring-[#0f2422]/10">Change Password</Link>
+                </div>
+              </div>
+            )}
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#5f716e]">
               {utilityLinks.map((link) => (
                 <Link key={link.href} href={link.href} onClick={closeAll} className="hover:text-[#0f2422]">

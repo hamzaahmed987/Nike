@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { Heart, Package, ShoppingBag } from "lucide-react";
+import { Heart, Package, Settings, ShoppingBag } from "lucide-react";
 import { memberAccessToken, signedInMember, type Member } from "@/lib/member";
 
 type BuyerOrder = {
@@ -90,6 +90,9 @@ export default function Account() {
           </Link>
           <Link href="/WishList" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-[#0f2422] ring-1 ring-[#0f2422]/10 transition hover:bg-[#eef5f1]">
             <Heart className="h-4 w-4 text-[#d64545]" aria-hidden /> Favourites
+          </Link>
+          <Link href="/account/settings" className="inline-flex items-center gap-2 rounded-full bg-white px-5 py-3 text-sm font-bold text-[#0f2422] ring-1 ring-[#0f2422]/10 transition hover:bg-[#eef5f1]">
+            <Settings className="h-4 w-4 text-[#0b5a49]" aria-hidden /> Account Settings
           </Link>
           {member.role === "seller" && (
             <Link href="/seller" className="inline-flex items-center gap-2 rounded-full bg-[#083f34] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#0b5a49]">
