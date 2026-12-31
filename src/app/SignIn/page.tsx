@@ -7,6 +7,7 @@ import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 import AuthShell, { authInputClass } from "../components/AuthShell";
 import { signInMemberAsync, signedInMember, signOutMember, type MemberRole } from "@/lib/member";
 import RoleTabs from "../components/RoleTabs";
+import JoinForm from "../components/JoinForm";
 
 export default function SignIn() {
   const router = useRouter();
@@ -16,8 +17,10 @@ export default function SignIn() {
   const [error, setError] = useState("");
   const [current, setCurrent] = useState<string | null>(null);
   const [role, setRole] = useState<MemberRole>("buyer");
+  const [mode, setMode] = useState<"signin" | "join">("signin");
 
   useEffect(() => {
+    if (new URLSearchParams(window.location.search).get("mode") === "join") setMode("join");
     const member = signedInMember();
     if (member) setCurrent(`${member.firstName} ${member.lastName}`);
   }, []);
@@ -74,6 +77,10 @@ export default function SignIn() {
         </div>
       </AuthShell>
     );
+  }
+
+  if (mode === "join") {
+    return <JoinForm onSwitch={() => setMode("signin")} />;
   }
 
   return (
@@ -139,9 +146,9 @@ export default function SignIn() {
         </button>
         <p className="mt-5 text-center text-sm text-[#5f716e]">
           Not a member?{" "}
-          <Link href="/JoinUs" className="font-bold text-[#0b5a49] hover:underline">
-            Join Us
-          </Link>
+          <button type="button" onClick={() => setMode("join")} className="font-bold text-[#0b5a49] hover:underline">
+            Create account
+          </button>
         </p>
       </form>
     </AuthShell>

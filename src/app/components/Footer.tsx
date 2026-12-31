@@ -7,8 +7,8 @@ const COLUMNS = [
     title: null,
     links: [
       { label: "FIND A STORE", href: "/Stores", strong: true },
-      { label: "BECOME A MEMBER", href: "/JoinUs", strong: true },
-      { label: "SIGN UP FOR EMAIL", href: "/JoinUs", strong: true },
+      { label: "BECOME A MEMBER", href: "/SignIn?mode=join", strong: true },
+      { label: "SIGN UP FOR EMAIL", href: "/SignIn?mode=join", strong: true },
       { label: "Send Us Feedback", href: "/Help", strong: false },
       { label: "STUDENT DISCOUNTS", href: "/sale", strong: true },
     ],
@@ -27,7 +27,7 @@ const COLUMNS = [
     title: "ABOUT NIKE",
     links: [
       { label: "News", href: "/Products", strong: false },
-      { label: "Careers", href: "/JoinUs", strong: false },
+      { label: "Careers", href: "/SignIn?mode=join", strong: false },
       { label: "Investors", href: "/Help", strong: false },
       { label: "Sustainability", href: "/Help", strong: false },
     ],
@@ -59,7 +59,7 @@ export default function Footer() {
             </p>
           </div>
           <Link
-            href="/JoinUs"
+            href="/SignIn?mode=join"
             className="btn-shine group inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0f2422] sm:px-7 sm:py-3.5 transition hover:bg-[#6ee6a3] active:scale-95"
           >
             Become a Member

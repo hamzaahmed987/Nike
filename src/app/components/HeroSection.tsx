@@ -72,7 +72,7 @@ export default function HeroSection() {
               <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
             </Link>
             <Link
-              href="/JoinUs"
+              href="/SignIn?mode=join"
               className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#0f2422] shadow-sm ring-1 ring-[#0f2422]/10 transition hover:-translate-y-0.5 hover:ring-[#0b5a49]/40 active:scale-95 sm:px-7 sm:py-3.5"
             >
               <Bell className="h-4 w-4 text-[#0b5a49]" aria-hidden />
