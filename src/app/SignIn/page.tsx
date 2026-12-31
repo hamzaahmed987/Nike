@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import AuthShell, { authInputClass } from "../components/AuthShell";
-import { signInMemberAsync, signedInMember, signOutMember } from "@/lib/member";
+import { signInMemberAsync, signedInMember, signOutMember, type MemberRole } from "@/lib/member";
+import RoleTabs from "../components/RoleTabs";
 
 export default function SignIn() {
   const router = useRouter();
@@ -14,6 +15,7 @@ export default function SignIn() {
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
   const [current, setCurrent] = useState<string | null>(null);
+  const [role, setRole] = useState<MemberRole>("buyer");
 
   useEffect(() => {
     const member = signedInMember();
@@ -24,8 +26,16 @@ export default function SignIn() {
     event.preventDefault();
     setError("");
     try {
-      await signInMemberAsync(email, password);
-      router.push("/Products");
+      const member = await signInMemberAsync(email, password);
+      if ((member.role ?? "buyer") !== role) {
+        setError(
+          role === "seller"
+            ? "This is a buyer account. Switch to I'm a Buyer, or create a seller account."
+            : "This is a seller account. Switch to I'm a Seller to open Seller Centre.",
+        );
+        return;
+      }
+      router.push(role === "seller" ? "/seller" : "/Products");
     } catch (err) {
       setError(err instanceof Error ? err.message : "Sign in failed. Try again.");
     }
@@ -72,7 +82,10 @@ export default function SignIn() {
       title="Welcome back"
       description="Sign in with the email you joined with on this device."
     >
-      <form onSubmit={submit} className="mt-7">
+      <div className="mt-7">
+        <RoleTabs role={role} onChange={setRole} />
+      </div>
+      <form onSubmit={submit} className="mt-5">
         <label htmlFor="signin-email" className="text-sm font-bold text-[#0f2422]">Email</label>
         <input
           id="signin-email"
@@ -118,7 +131,7 @@ export default function SignIn() {
           type="submit"
           className="btn-shine mt-6 w-full rounded-full bg-[#0f2422] py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#083f34] active:scale-[0.99]"
         >
-          Sign In
+          {role === "seller" ? "Open Seller Centre" : "Sign In"}
         </button>
         <p className="mt-5 text-center text-sm text-[#5f716e]">
           Not a member?{" "}

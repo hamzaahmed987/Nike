@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { Check, Heart, Minus, Plus, RotateCcw, ShoppingBag, Truck } from "lucide-react";
-import { client } from "@/sanity/lib/client";
+import { fetchProducts } from "@/lib/products";
 import { useCart } from "./CartContext";
 import { useWishList } from "./WishList";
 
@@ -18,6 +18,7 @@ export interface DetailProduct {
   category?: string;
   inventory?: number;
   status?: string;
+  sellerName?: string;
 }
 
 const SIZES = ["UK 6", "UK 7", "UK 8", "UK 9", "UK 10", "UK 11", "UK 12"];
@@ -38,15 +39,8 @@ export default function ProductDetailClient({ product }: { product: DetailProduc
 
   useEffect(() => {
     let cancelled = false;
-    client
-      .fetch<DetailProduct[]>(
-        `*[_type == "product" && _id != $id && category == $category][0...4] {
-          _id, productName, category, price, inventory, status,
-          "imageUrl": image.asset->url
-        }`,
-        { id: product._id, category: product.category ?? "" },
-      )
-      .then((data) => !cancelled && setRelated(data ?? []))
+    fetchProducts()
+      .then((data) => !cancelled && setRelated(data.filter((p) => p._id !== product._id && p.category === product.category).slice(0, 4)))
       .catch(() => {});
     return () => {
       cancelled = true;
@@ -110,6 +104,11 @@ export default function ProductDetailClient({ product }: { product: DetailProduc
             <h1 className="display-type mt-1.5 text-3xl text-[#0f2422] sm:text-4xl">
               {product.productName}
             </h1>
+            {product.sellerName && (
+              <p className="mt-1.5 text-sm font-semibold text-[#5f716e]">
+                Sold by <span className="font-bold text-[#0b5a49]">{product.sellerName}</span>
+              </p>
+            )}
             <p className="mt-3 text-2xl font-extrabold text-[#0f2422]">
               ₹ {product.price.toLocaleString("en-IN")}
               <span className="ml-2 align-middle text-sm font-semibold text-[#5f716e]">incl. taxes</span>

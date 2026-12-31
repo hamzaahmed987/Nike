@@ -3,11 +3,15 @@
 // Local member profile (no auth backend on this store yet). Join Us saves
 // the profile on this device; Sign In matches against it. The password is
 // never stored — only name/email/country for a personal touch.
+export type MemberRole = "buyer" | "seller";
+
 export type Member = {
   firstName: string;
   lastName: string;
   email: string;
   country?: string;
+  role?: MemberRole;
+  shopName?: string;
   joinedAt: string;
 };
 
@@ -49,8 +53,17 @@ export function signedInMember(): Member | null {
   }
 }
 
+export function memberAccessToken(): string | null {
+  try {
+    return localStorage.getItem("nike-member-token");
+  } catch {
+    return null;
+  }
+}
+
 export function signOutMember() {
   localStorage.removeItem(SESSION_KEY);
+  localStorage.removeItem("nike-member-token");
   window.dispatchEvent(new Event("nike-member-change"));
 }
 
@@ -93,6 +106,8 @@ export async function joinMember(input: {
   email: string;
   password: string;
   country?: string;
+  role?: MemberRole;
+  shopName?: string;
 }): Promise<Member> {
   if (!supabaseAuthConfigured()) {
     const member: Member = {
@@ -100,6 +115,8 @@ export async function joinMember(input: {
       lastName: input.lastName,
       email: input.email,
       country: input.country,
+      role: input.role ?? "buyer",
+      shopName: input.shopName,
       joinedAt: new Date().toISOString(),
     };
     saveMember(member);
@@ -108,7 +125,7 @@ export async function joinMember(input: {
   const data = await authFetch("/auth/v1/signup", {
     email: input.email,
     password: input.password,
-    data: { first_name: input.firstName, last_name: input.lastName },
+    data: { first_name: input.firstName, last_name: input.lastName, role: input.role ?? "buyer", shop_name: input.shopName ?? null },
   });
   const userId = data.user?.id ?? data.id;
   const accessToken = data.access_token as string | undefined;
@@ -128,6 +145,8 @@ export async function joinMember(input: {
         last_name: input.lastName,
         email: input.email,
         country: input.country ?? null,
+        role: input.role ?? "buyer",
+        shop_name: input.shopName ?? null,
       }),
     }).catch(() => {});
   }
@@ -136,8 +155,11 @@ export async function joinMember(input: {
     lastName: input.lastName,
     email: input.email,
     country: input.country,
+    role: input.role ?? "buyer",
+    shopName: input.shopName,
     joinedAt: new Date().toISOString(),
   };
+  if (accessToken) localStorage.setItem("nike-member-token", accessToken);
   saveMember(member);
   return member;
 }
@@ -187,10 +209,16 @@ export async function signInMemberAsync(
         lastName: profile.last_name || member.lastName,
         email: profile.email || email,
         country: profile.country ?? undefined,
+        role: profile.role ?? "buyer",
+        shopName: profile.shop_name ?? undefined,
         joinedAt: profile.created_at ?? member.joinedAt,
       };
     }
   } catch {}
+  if (data.access_token) localStorage.setItem("nike-member-token", data.access_token);
+  if (!member.role) member.role = meta.role ?? "buyer";
+  if (data.access_token) localStorage.setItem("nike-member-token", data.access_token);
+  if (!member.role) member.role = meta.role ?? "buyer";
   saveMember(member);
   return member;
 }

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { ArrowLeft, ArrowRight, Heart } from "lucide-react";
-import { client } from "../../sanity/lib/client";
+import { fetchProducts } from "@/lib/products";
 import Reveal from "./Reveal";
 import { useWishList } from "./WishList";
 
@@ -25,15 +25,6 @@ type ProductRailProps = {
   shopHref?: string;
 };
 
-const QUERY = `*[_type == "product"] | order(_createdAt asc) {
-  _id,
-  "name": coalesce(productName, name),
-  category,
-  price,
-  status,
-  "imageUrl": image.asset->url
-}`;
-
 export default function ProductRail({
   title,
   eyebrow,
@@ -49,8 +40,8 @@ export default function ProductRail({
 
   useEffect(() => {
     let cancelled = false;
-    client
-      .fetch<RailProduct[]>(QUERY)
+    fetchProducts()
+      .then((data) => data.map((p) => ({ _id: p._id, name: p.productName, category: p.category, price: p.price, status: p.status, imageUrl: p.imageUrl })))
       .then((data) => {
         if (cancelled) return;
         const all = (data ?? []).filter((product) => product.name);

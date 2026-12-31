@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { client } from "@/sanity/lib/client";
+import { fetchProduct } from "@/lib/products";
 import ProductDetailClient, { type DetailProduct } from "../../components/ProductDetailClient";
 
 interface ProductDetailProps {
@@ -9,15 +9,7 @@ interface ProductDetailProps {
 export default async function ProductDetail({ params }: ProductDetailProps) {
   const { id } = await params;
 
-  const product = await client
-    .fetch<DetailProduct | null>(
-      `*[_type == "product" && _id == $id][0] {
-        _id, productName, category, price, inventory, status, colors, description,
-        "imageUrl": image.asset->url
-      }`,
-      { id },
-    )
-    .catch(() => null);
+  const product = await fetchProduct(id).catch(() => null);
 
   if (!product) {
     return (

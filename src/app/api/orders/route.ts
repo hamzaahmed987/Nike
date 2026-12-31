@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { appendOrder, type Order } from "../../../lib/admin/orders";
+import { verifyMember } from "../../../lib/server-auth";
 
 // Checkout posts the completed order here so it lands in the admin panel.
 // The order total is recomputed server-side from the submitted items.
@@ -51,7 +52,8 @@ export async function POST(request: Request) {
   order.total = subtotal + order.deliveryFee;
 
   try {
-    const stored = await appendOrder(order);
+    const member = await verifyMember(request).catch(() => null);
+    const stored = await appendOrder(order, member?.id);
     return NextResponse.json({ ok: true, stored, orderId: order.orderId });
   } catch {
     // Checkout must never fail because order storage hiccuped.

@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useState } from "react";
 import { Heart, Search, ShoppingBag, SlidersHorizontal, X } from "lucide-react";
-import { client } from "@/sanity/lib/client";
+import { fetchProducts } from "@/lib/products";
 import { useCart } from "./CartContext";
 import { useWishList } from "./WishList";
 
@@ -17,6 +17,7 @@ export type ShopProduct = {
   status?: string;
   colors?: string[];
   imageUrl?: string;
+  sellerName?: string;
 };
 
 export type ShopPreset = "all" | "mens" | "womens" | "kids" | "sale" | "snkrs";
@@ -67,14 +68,8 @@ export default function ShopGrid({
 
   useEffect(() => {
     let cancelled = false;
-    client
-      .fetch<ShopProduct[]>(
-        `*[_type == "product"] | order(productName asc) {
-          _id, productName, category, price, inventory, status, colors,
-          "imageUrl": image.asset->url
-        }`,
-      )
-      .then((data) => !cancelled && setProducts(data ?? []))
+    fetchProducts()
+      .then((data) => !cancelled && setProducts(data))
       .catch(() => !cancelled && setError(true));
     return () => {
       cancelled = true;
@@ -339,7 +334,7 @@ export default function ShopGrid({
                       </Link>
                       <p className="mt-0.5 line-clamp-1 text-xs text-[#5f716e]">
                         {product.category}
-                        {product.colors?.length ? ` · ${product.colors.join(", ")}` : ""}
+                        {product.sellerName ? ` · Sold by ${product.sellerName}` : ""}
                       </p>
                       <div className="mt-2 flex items-center justify-between gap-2">
                         <p className="text-sm font-extrabold text-[#0f2422]">

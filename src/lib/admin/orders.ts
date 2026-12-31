@@ -109,7 +109,7 @@ async function readOrdersFromSupabase(): Promise<Order[]> {
   return rows.map(rowToOrder);
 }
 
-async function appendOrderToSupabase(order: Order): Promise<void> {
+async function appendOrderToSupabase(order: Order, userId?: string): Promise<void> {
   const subtotal = order.items.reduce((s, i) => s + i.price * i.quantity, 0);
   const response = await supabaseFetch("orders", {
     method: "POST",
@@ -125,9 +125,23 @@ async function appendOrderToSupabase(order: Order): Promise<void> {
       delivery_fee: order.deliveryFee ?? 0,
       total: order.total,
       status: order.status,
+      user_id: userId ?? null,
     }),
   });
   const [created] = (await response.json()) as Array<{ id: string }>;
+
+  // Attach seller info and decrement stock for catalogue products.
+  const sellerByProduct = new Map<string, { seller_id: string | null; seller_name: string; inventory: number }>();
+  try {
+    const ids = order.items.map((i) => i.id).filter((id) => /^[0-9a-f-]{36}$/i.test(id));
+    if (ids.length) {
+      const res = await supabaseFetch(
+        `products?id=in.(${ids.join(",")})&select=id,seller_id,seller_name,inventory`,
+      );
+      for (const row of await res.json()) sellerByProduct.set(row.id, row);
+    }
+  } catch {}
+
   await supabaseFetch("order_items", {
     method: "POST",
     body: JSON.stringify(
@@ -137,9 +151,23 @@ async function appendOrderToSupabase(order: Order): Promise<void> {
         product_name: i.name,
         price: i.price,
         quantity: i.quantity,
+        seller_id: sellerByProduct.get(i.id)?.seller_id ?? null,
+        seller_name: sellerByProduct.get(i.id)?.seller_name ?? "Nike Store",
       })),
     ),
   });
+
+  for (const item of order.items) {
+    const product = sellerByProduct.get(item.id);
+    if (!product) continue;
+    await supabaseFetch(`products?id=eq.${item.id}`, {
+      method: "PATCH",
+      body: JSON.stringify({
+        inventory: Math.max(0, product.inventory - item.quantity),
+        updated_at: new Date().toISOString(),
+      }),
+    }).catch(() => {});
+  }
 }
 
 async function readOrdersFromBlob(): Promise<Order[]> {
@@ -166,9 +194,9 @@ export async function readOrders(): Promise<Order[]> {
   return readOrdersFromBlob();
 }
 
-export async function appendOrder(order: Order): Promise<boolean> {
+export async function appendOrder(order: Order, userId?: string): Promise<boolean> {
   if (supabaseConfig()) {
-    await appendOrderToSupabase(order);
+    await appendOrderToSupabase(order, userId);
     return true;
   }
   if (!process.env.BLOB_READ_WRITE_TOKEN) return false;

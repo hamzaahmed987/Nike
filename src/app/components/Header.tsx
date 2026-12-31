@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
-import { client } from "@/sanity/lib/client";
+import { fetchProducts } from "@/lib/products";
 import { useCart } from "./CartContext";
 import { useWishList } from "./WishList";
 import { signedInMember, signOutMember, type Member } from "@/lib/member";
@@ -47,7 +47,13 @@ export default function Header() {
     return () => window.removeEventListener("nike-member-change", sync);
   }, []);
   const utilityLinks = member
-    ? [...UTILITY_LINKS, { label: `Hi, ${member.firstName}`, href: "/WishList" }]
+    ? [
+        ...UTILITY_LINKS,
+        member.role === "seller"
+          ? { label: "Seller Centre", href: "/seller" }
+          : { label: "My Orders", href: "/account" },
+        { label: `Hi, ${member.firstName}`, href: member.role === "seller" ? "/seller" : "/account" },
+      ]
     : [
         ...UTILITY_LINKS,
         { label: "Join Us", href: "/JoinUs" },
@@ -66,18 +72,10 @@ export default function Header() {
 
   useEffect(() => {
     let cancelled = false;
-    client
-      .fetch<SearchProduct[]>(
-        `*[_type == "product"]{
-          _id,
-          "name": coalesce(productName, name),
-          category,
-          price,
-          "imageUrl": image.asset->url
-        }`,
-      )
+    fetchProducts()
       .then((data) => {
-        if (!cancelled) setProducts(data ?? []);
+        if (!cancelled)
+          setProducts(data.map((p) => ({ _id: p._id, name: p.productName, category: p.category, price: p.price, imageUrl: p.imageUrl })));
       })
       .catch(() => {
         if (!cancelled) setProducts([]);

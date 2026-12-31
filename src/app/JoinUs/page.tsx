@@ -5,7 +5,8 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { CheckCircle2, Eye, EyeOff } from "lucide-react";
 import AuthShell, { authInputClass } from "../components/AuthShell";
-import { joinMember } from "@/lib/member";
+import { joinMember, type MemberRole } from "@/lib/member";
+import RoleTabs from "../components/RoleTabs";
 
 export default function JoinUs() {
   const router = useRouter();
@@ -17,10 +18,12 @@ export default function JoinUs() {
     country: "Pakistan",
     gender: "",
     emails: true,
+    shopName: "",
   });
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
+  const [role, setRole] = useState<MemberRole>("buyer");
 
   async function submit(event: React.FormEvent) {
     event.preventDefault();
@@ -31,6 +34,10 @@ export default function JoinUs() {
     }
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
       setError("Enter a valid email address.");
+      return;
+    }
+    if (role === "seller" && !form.shopName.trim()) {
+      setError("Sellers need a shop name — it shows on your products.");
       return;
     }
     if (form.password.length < 8) {
@@ -44,13 +51,15 @@ export default function JoinUs() {
         email: form.email.trim(),
         password: form.password,
         country: form.country,
+        role,
+        shopName: role === "seller" ? form.shopName.trim() : undefined,
       });
     } catch (err) {
       setError(err instanceof Error ? err.message : "Could not create your account.");
       return;
     }
     setDone(true);
-    setTimeout(() => router.push("/Products"), 1400);
+    setTimeout(() => router.push(role === "seller" ? "/seller" : "/Products"), 1400);
   }
 
   if (done) {
@@ -96,12 +105,28 @@ export default function JoinUs() {
       title="Become a member"
       description="First access to drops, faster checkout, and favourites that stay saved."
     >
-      <form onSubmit={submit} className="mt-7">
+      <div className="mt-7">
+        <RoleTabs role={role} onChange={setRole} />
+      </div>
+      <form onSubmit={submit} className="mt-5">
         <div className="grid gap-4 sm:grid-cols-2">
           {field("firstName", "First name", "Hamza", "text", "given-name")}
           {field("lastName", "Last name", "Ahmed", "text", "family-name")}
         </div>
         <div className="mt-4">{field("email", "Email", "you@example.com", "email", "email")}</div>
+        {role === "seller" && (
+          <div className="mt-4">
+            <label htmlFor="join-shop" className="text-sm font-bold text-[#0f2422]">Shop name</label>
+            <input
+              id="join-shop"
+              placeholder="e.g. Hamza Sports"
+              value={form.shopName}
+              onChange={(e) => setForm({ ...form, shopName: e.target.value })}
+              className={authInputClass}
+            />
+            <p className="mt-1.5 text-xs text-[#5f716e]">Shown on every product you list, like a marketplace seller.</p>
+          </div>
+        )}
 
         <label htmlFor="join-password" className="mt-4 block text-sm font-bold text-[#0f2422]">
           Password
@@ -179,7 +204,7 @@ export default function JoinUs() {
           type="submit"
           className="btn-shine mt-6 w-full rounded-full bg-[#0f2422] py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#083f34] active:scale-[0.99]"
         >
-          Join Us
+          {role === "seller" ? "Create seller account" : "Join Us"}
         </button>
         <p className="mt-5 text-center text-sm text-[#5f716e]">
           Already a member?{" "}

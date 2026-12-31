@@ -6,7 +6,7 @@ import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { CheckCircle2, Lock, ShoppingBag } from "lucide-react";
 import { useCart } from "../components/CartContext";
-import { signedInMember } from "@/lib/member";
+import { memberAccessToken, signedInMember } from "@/lib/member";
 
 const FREE_DELIVERY_MIN = 10000;
 const DELIVERY_FEE = 499;
@@ -91,7 +91,12 @@ export default function CheckOut() {
     try {
       await fetch("/api/orders", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
+        headers: {
+          "Content-Type": "application/json",
+          ...(memberAccessToken()
+            ? { Authorization: `Bearer ${memberAccessToken()}` }
+            : {}),
+        },
         body: JSON.stringify({
           orderId: generatedOrderId,
           customer: {
