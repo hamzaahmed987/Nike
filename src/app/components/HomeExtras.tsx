@@ -10,7 +10,7 @@ const CATEGORIES = [
 ];
 
 const BENEFITS = [
-  { icon: Truck, title: "Free delivery ₹10,000+", text: "Orders over ₹10,000 ship free. Below that, a flat ₹499." },
+  { icon: Truck, title: "Free delivery $120+", text: "Orders over $120 ship free. Below that, a flat $6." },
   { icon: RotateCcw, title: "30-day easy returns", text: "Changed your mind? Send it back within 30 days." },
   { icon: ShieldCheck, title: "Authentic, always", text: "Every pair verified before it leaves the store." },
 ];

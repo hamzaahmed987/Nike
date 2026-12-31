@@ -11,7 +11,7 @@ const FAQS = [
   },
   {
     q: "How much is delivery?",
-    a: "Delivery is free on orders of ₹10,000 or more. Below that it is a flat ₹499, shown clearly in your bag and at checkout before you place the order.",
+    a: "Delivery is free on orders of $120 or more. Below that it is a flat $6, shown clearly in your bag and at checkout before you place the order.",
   },
   {
     q: "How do I pay?",
@@ -37,7 +37,7 @@ const FAQS = [
 
 const TOPICS = [
   { icon: PackageSearch, title: "Track an order", text: "Live status with your order ID + email.", href: "/Order-Tracking/track" },
-  { icon: Truck, title: "Delivery", text: "Free over ₹10,000, flat ₹499 below.", href: "/Bag" },
+  { icon: Truck, title: "Delivery", text: "Free over $120, flat $6 below.", href: "/Bag" },
   { icon: RotateCcw, title: "Returns", text: "30 days, unworn, box kept.", href: "/Help" },
   { icon: MapPin, title: "Find a store", text: "Store locations and opening hours.", href: "/Stores" },
 ];
