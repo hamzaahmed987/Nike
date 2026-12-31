@@ -147,7 +147,7 @@ export default function Help() {
               </p>
             </div>
             <Link
-              href="/SignIn?mode=join"
+              href="/JoinUs"
               className="mt-6 block rounded-full bg-white py-3.5 text-center text-sm font-bold text-[#083f34] transition hover:-translate-y-0.5"
             >
               Become a member

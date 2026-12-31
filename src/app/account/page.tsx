@@ -61,10 +61,10 @@ export default function Account() {
             Sign in as a buyer to see your orders, track deliveries, and check out faster.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link href="/SignIn" className="rounded-full bg-[#0f2422] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#083f34]">
+            <Link href="/JoinUs?mode=signin" className="rounded-full bg-[#0f2422] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#083f34]">
               Buyer sign in
             </Link>
-            <Link href="/SignIn?mode=join" className="rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#0f2422] ring-1 ring-[#0f2422]/10 transition hover:bg-[#eef5f1]">
+            <Link href="/JoinUs" className="rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#0f2422] ring-1 ring-[#0f2422]/10 transition hover:bg-[#eef5f1]">
               Join Us
             </Link>
           </div>

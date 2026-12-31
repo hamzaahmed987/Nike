@@ -50,6 +50,8 @@ export default function CheckOut() {
   const [errors, setErrors] = useState<Partial<Record<keyof FormData, string>>>({});
   const [placing, setPlacing] = useState(false);
   const [orderId, setOrderId] = useState<string | null>(null);
+  const [memberChecked, setMemberChecked] = useState(false);
+  const [isMember, setIsMember] = useState(false);
 
   const subtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
   const delivery = cart.length === 0 || subtotal >= FREE_DELIVERY_MIN ? 0 : DELIVERY_FEE;
@@ -57,6 +59,8 @@ export default function CheckOut() {
 
   useEffect(() => {
     const member = signedInMember();
+    setIsMember(Boolean(member));
+    setMemberChecked(true);
     if (member) {
       setFormData((prev) => ({
         ...prev,
@@ -154,6 +158,42 @@ export default function CheckOut() {
               Continue shopping
             </Link>
           </div>
+        </div>
+      </main>
+    );
+  }
+
+  // Browsing is free, but buying needs an account.
+  if (memberChecked && !isMember) {
+    return (
+      <main className="bg-[#f4f8f7]">
+        <div className="mx-auto max-w-[640px] px-4 py-14 text-center sm:py-20">
+          <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#e6f5f1] text-[#083f34]">
+            <Lock className="h-7 w-7" aria-hidden />
+          </span>
+          <h1 className="display-type mt-4 text-3xl text-[#0f2422]">Join to complete your order</h1>
+          <p className="mx-auto mt-1.5 max-w-[46ch] text-sm text-[#5f716e]">
+            Browsing and prices are free for everyone. To buy, create a free
+            account — it takes a minute, your bag stays saved, and you can
+            track your order from your account.
+          </p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3">
+            <Link
+              href="/JoinUs?next=/CheckOut"
+              className="rounded-full bg-[#0f2422] px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#083f34]"
+            >
+              Join Us — it&apos;s free
+            </Link>
+            <Link
+              href="/JoinUs?mode=signin&next=/CheckOut"
+              className="rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#0f2422] ring-1 ring-[#0f2422]/10 transition hover:bg-[#eef5f1]"
+            >
+              I already have an account
+            </Link>
+          </div>
+          <Link href="/Products" className="mt-5 inline-block text-sm font-bold text-[#0b5a49] hover:underline">
+            Keep browsing instead
+          </Link>
         </div>
       </main>
     );

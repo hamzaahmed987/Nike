@@ -56,8 +56,7 @@ export default function Header() {
       ]
     : [
         ...UTILITY_LINKS,
-        { label: "Join Us", href: "/SignIn?mode=join" },
-        { label: "Sign In", href: "/SignIn" },
+        { label: "Join Us", href: "/JoinUs" },
       ];
   const { cart } = useCart();
   const { wishList } = useWishList();

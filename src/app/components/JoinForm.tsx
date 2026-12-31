@@ -7,7 +7,7 @@ import AuthShell, { authInputClass } from "./AuthShell";
 import { joinMember, type MemberRole } from "@/lib/member";
 import RoleTabs from "./RoleTabs";
 
-export default function JoinForm({ onSwitch }: { onSwitch?: () => void }) {
+export default function JoinForm({ onSwitch, next }: { onSwitch?: () => void; next?: string }) {
   const router = useRouter();
   const [form, setForm] = useState({
     firstName: "",
@@ -58,7 +58,7 @@ export default function JoinForm({ onSwitch }: { onSwitch?: () => void }) {
       return;
     }
     setDone(true);
-    setTimeout(() => router.push(role === "seller" ? "/seller" : "/Products"), 1400);
+    setTimeout(() => router.push(next && next.startsWith("/") ? next : role === "seller" ? "/seller" : "/Products"), 1400);
   }
 
   if (done) {
