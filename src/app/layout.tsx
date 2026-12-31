@@ -1,16 +1,16 @@
 import type { Metadata } from "next";
-import { Anton, Archivo } from "next/font/google";
+import { Archivo } from "next/font/google";
 import "./globals.css";
 import Header from "../app/components/Header";
 import Footer from "../app/components/Footer";
 import { CartProvider } from "../app/components/CartContext";
 import { WishListProvider } from "../app/components/WishList";
 
-// Editorial sportswear pairing: Anton (condensed poster type) for display,
-// Archivo for body. Variable names kept stable across the codebase.
-const bricolage = Anton({
+// Nike.com-inspired: one clean sans (Archivo) for display and body,
+// cream palette on top. Variable names kept stable across the codebase.
+const bricolage = Archivo({
   subsets: ["latin"],
-  weight: "400",
+  weight: ["500", "600", "700", "800"],
   variable: "--font-bricolage",
   display: "swap",
 });

@@ -12,12 +12,12 @@ export default function AuthShell({
   children: ReactNode;
 }) {
   return (
-    <main className="bg-[#f4f1ea]">
+    <main className="bg-[#faf5ec]">
       <div className="mx-auto grid max-w-[1180px] px-4 py-8 sm:px-6 lg:grid-cols-2 lg:py-12">
-        <div className="relative hidden overflow-hidden rounded-l-[2rem] bg-[#171512] p-10 text-white lg:flex lg:flex-col lg:justify-between">
-          <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#d7e94a]/20 blur-[90px]" />
+        <div className="relative hidden overflow-hidden rounded-l-[2rem] bg-[#2e2822] p-10 text-white lg:flex lg:flex-col lg:justify-between">
+          <div aria-hidden className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#e8dcc3]/20 blur-[90px]" />
           <div aria-hidden className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#e8a23a]/20 blur-[90px]" />
-          <p className="relative text-xs font-extrabold uppercase tracking-[0.2em] text-[#d7e94a]">
+          <p className="relative text-xs font-extrabold uppercase tracking-[0.2em] text-[#e8dcc3]">
             Nike Membership
           </p>
           <div className="relative">
@@ -33,10 +33,10 @@ export default function AuthShell({
           </div>
           <p className="relative text-sm text-white/60">Free to join. No card required.</p>
         </div>
-        <div className="rounded-[2rem] bg-white p-6 shadow-[0_12px_32px_-18px_rgba(23,21,18,0.25)] ring-1 ring-[#171512]/5 sm:p-9 lg:rounded-l-none">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#556b2f]">{eyebrow}</p>
-          <h1 className="display-type mt-1 text-3xl text-[#171512]">{title}</h1>
-          <p className="mt-1.5 text-sm text-[#6f6a5e]">{description}</p>
+        <div className="rounded-[2rem] bg-white p-6 shadow-[0_12px_32px_-18px_rgba(46,40,34,0.25)] ring-1 ring-[#2e2822]/5 sm:p-9 lg:rounded-l-none">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#8a7a5c]">{eyebrow}</p>
+          <h1 className="display-type mt-1 text-3xl text-[#2e2822]">{title}</h1>
+          <p className="mt-1.5 text-sm text-[#8a8172]">{description}</p>
           {children}
         </div>
       </div>
@@ -45,4 +45,4 @@ export default function AuthShell({
 }
 
 export const authInputClass =
-  "mt-1.5 w-full rounded-full border-[1.5px] border-[#171512]/15 bg-white px-5 py-3.5 text-[15px] outline-none transition placeholder:font-medium placeholder:text-[#9db8b0] focus:border-[#556b2f] focus:ring-4 focus:ring-[#556b2f]/15";
+  "mt-1.5 w-full rounded-full border-[1.5px] border-[#2e2822]/15 bg-white px-5 py-3.5 text-[15px] outline-none transition placeholder:font-medium placeholder:text-[#9db8b0] focus:border-[#8a7a5c] focus:ring-4 focus:ring-[#8a7a5c]/15";

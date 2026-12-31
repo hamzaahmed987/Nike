@@ -20,7 +20,7 @@ const CATEGORIES = [
 ];
 
 const inputClass =
-  "mt-1.5 w-full rounded-2xl bg-[#f4f1ea] px-4 py-3 text-sm outline-none ring-1 ring-[#171512]/10 transition focus:bg-white focus:ring-2 focus:ring-[#556b2f]/40";
+  "mt-1.5 w-full rounded-2xl bg-[#faf5ec] px-4 py-3 text-sm outline-none ring-1 ring-[#2e2822]/10 transition focus:bg-white focus:ring-2 focus:ring-[#8a7a5c]/40";
 
 const emptyForm = {
   id: "",
@@ -139,7 +139,7 @@ function ProductForm() {
 
   return (
     <>
-      <Link href="/seller/products" className="mb-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#556b2f] underline-offset-4 hover:underline">
+      <Link href="/seller/products" className="mb-4 inline-flex items-center gap-1.5 text-sm font-bold text-[#8a7a5c] underline-offset-4 hover:underline">
         <ArrowLeft className="h-4 w-4" aria-hidden /> My Products
       </Link>
       <PageHeader
@@ -159,9 +159,9 @@ function ProductForm() {
       )}
 
       {!loaded ? (
-        <p className="text-sm text-[#6f6a5e]">Loading product…</p>
+        <p className="text-sm text-[#8a8172]">Loading product…</p>
       ) : (
-        <form onSubmit={saveProduct} className="rounded-[2rem] bg-white p-5 shadow-[0_12px_32px_-18px_rgba(23,21,18,0.25)] ring-1 ring-[#171512]/5 sm:p-7">
+        <form onSubmit={saveProduct} className="rounded-[2rem] bg-white p-5 shadow-[0_12px_32px_-18px_rgba(46,40,34,0.25)] ring-1 ring-[#2e2822]/5 sm:p-7">
           <div className="grid gap-4 sm:grid-cols-2">
             <div className="sm:col-span-2">
               <label htmlFor="seller-name" className="text-sm font-bold">Product name</label>
@@ -195,13 +195,13 @@ function ProductForm() {
               <span className="text-sm font-bold">Product photo</span>
               <label
                 htmlFor="seller-image"
-                className="mt-1.5 flex cursor-pointer items-center gap-3 rounded-2xl border-[1.5px] border-dashed border-[#171512]/25 bg-[#f4f1ea] px-4 py-3 transition hover:border-[#556b2f] hover:bg-[#efe9db]"
+                className="mt-1.5 flex cursor-pointer items-center gap-3 rounded-2xl border-[1.5px] border-dashed border-[#2e2822]/25 bg-[#faf5ec] px-4 py-3 transition hover:border-[#8a7a5c] hover:bg-[#f5eedd]"
               >
                 {form.imageUrl ? (
                   // eslint-disable-next-line @next/next/no-img-element
                   <img src={form.imageUrl} alt="Product preview" className="h-12 w-12 rounded-xl object-cover" />
                 ) : (
-                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#ece7da] text-[#171512]">
+                  <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#f3ecdd] text-[#2e2822]">
                     <ImagePlus className="h-5 w-5" aria-hidden />
                   </span>
                 )}
@@ -209,7 +209,7 @@ function ProductForm() {
                   <span className="block font-bold">
                     {uploading ? "Uploading…" : form.imageUrl ? "Photo added — tap to change" : "Tap to upload a photo"}
                   </span>
-                  <span className="text-xs text-[#6f6a5e]">PNG, JPG or WebP, up to 5 MB</span>
+                  <span className="text-xs text-[#8a8172]">PNG, JPG or WebP, up to 5 MB</span>
                 </span>
               </label>
               <input
@@ -229,7 +229,7 @@ function ProductForm() {
               <textarea id="seller-desc" rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="What makes this pair great?" className={inputClass} />
             </div>
           </div>
-          <button type="submit" disabled={busy || uploading} className="mt-6 rounded-[3px] bg-[#171512] px-8 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#556b2f] disabled:opacity-60">
+          <button type="submit" disabled={busy || uploading} className="mt-6 rounded-full bg-[#2e2822] px-8 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#8a7a5c] disabled:opacity-60">
             {busy ? "Saving…" : uploading ? "Uploading photo…" : form.id ? "Save changes" : "List product"}
           </button>
         </form>
@@ -240,7 +240,7 @@ function ProductForm() {
 
 export default function AddProductPage() {
   return (
-    <Suspense fallback={<p className="text-sm text-[#6f6a5e]">Loading…</p>}>
+    <Suspense fallback={<p className="text-sm text-[#8a8172]">Loading…</p>}>
       <ProductForm />
     </Suspense>
   );

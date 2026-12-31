@@ -113,7 +113,7 @@ export function SellerShell({ children }: { children: ReactNode }) {
 
   if (!checked) {
     return (
-      <div className="fixed inset-0 z-50 grid place-items-center bg-[#f4f1ea] text-sm text-[#6f6a5e]">
+      <div className="fixed inset-0 z-50 grid place-items-center bg-[#faf5ec] text-sm text-[#8a8172]">
         Loading Seller Centre…
       </div>
     );
@@ -121,25 +121,25 @@ export function SellerShell({ children }: { children: ReactNode }) {
 
   if (!member || member.role !== "seller") {
     return (
-      <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f4f1ea] font-[family-name:var(--font-admin-body)] text-[#171512]">
+      <div className="fixed inset-0 z-50 overflow-y-auto bg-[#faf5ec] font-[family-name:var(--font-admin-body)] text-[#2e2822]">
         <main className="mx-auto max-w-[640px] px-4 py-16 text-center">
-          <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#ece7da] text-[#171512]">
+          <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#f3ecdd] text-[#2e2822]">
             <Store className="h-7 w-7" aria-hidden />
           </span>
           <h1 className="mt-4 font-[family-name:var(--font-admin-display)] text-3xl font-bold">Seller Centre</h1>
-          <p className="mx-auto mt-2 max-w-[46ch] text-sm text-[#6f6a5e]">
+          <p className="mx-auto mt-2 max-w-[46ch] text-sm text-[#8a8172]">
             Sell your own products on Nike Store — list products, manage stock,
             and watch your orders and revenue, like a marketplace seller.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <Link href="/JoinUs" className="rounded-[3px] bg-[#171512] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#556b2f]">
+            <Link href="/JoinUs" className="rounded-full bg-[#2e2822] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#8a7a5c]">
               Create seller account
             </Link>
-            <Link href="/JoinUs?mode=signin" className="rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#171512] ring-1 ring-[#171512]/15 transition hover:bg-[#efe9db]">
+            <Link href="/JoinUs?mode=signin" className="rounded-full bg-white px-7 py-3.5 text-sm font-bold text-[#2e2822] ring-1 ring-[#2e2822]/15 transition hover:bg-[#f5eedd]">
               Seller sign in
             </Link>
           </div>
-          <Link href="/" className="mt-6 inline-block text-sm font-semibold text-[#556b2f] underline-offset-4 hover:underline">
+          <Link href="/" className="mt-6 inline-block text-sm font-semibold text-[#8a7a5c] underline-offset-4 hover:underline">
             Back to store
           </Link>
         </main>
@@ -150,14 +150,14 @@ export function SellerShell({ children }: { children: ReactNode }) {
   const shopName = member.shopName || `${member.firstName}'s shop`;
 
   return (
-    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#f4f1ea] font-[family-name:var(--font-admin-body)] text-[#171512]">
+    <div className="fixed inset-0 z-50 overflow-y-auto bg-[#faf5ec] font-[family-name:var(--font-admin-body)] text-[#2e2822]">
       <div className="mx-auto flex min-h-full max-w-[1280px]">
-        <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col bg-[#171512] px-4 py-6 text-white lg:flex">
+        <aside className="sticky top-0 hidden h-screen w-60 shrink-0 flex-col bg-[#2e2822] px-4 py-6 text-white lg:flex">
           <Link href="/seller" className="px-2">
             <span className="block font-[family-name:var(--font-admin-display)] text-xl font-bold tracking-tight">
               {shopName}
             </span>
-            <span className="mt-0.5 block text-xs font-semibold uppercase tracking-[0.18em] text-[#d7e94a]">
+            <span className="mt-0.5 block text-xs font-semibold uppercase tracking-[0.18em] text-[#e8dcc3]">
               Seller Centre
             </span>
           </Link>
@@ -168,7 +168,7 @@ export function SellerShell({ children }: { children: ReactNode }) {
                 href={item.href}
                 className={`flex items-center gap-3 rounded-full px-4 py-2.5 text-sm font-semibold transition ${
                   isActive(item.href)
-                    ? "bg-white text-[#171512]"
+                    ? "bg-white text-[#2e2822]"
                     : "text-white/80 hover:bg-white/10 hover:text-white"
                 }`}
               >
@@ -197,20 +197,20 @@ export function SellerShell({ children }: { children: ReactNode }) {
         </aside>
 
         <div className="min-w-0 flex-1">
-          <header className="sticky top-0 z-10 border-b border-[#171512]/5 bg-[#f4f1ea]/90 backdrop-blur lg:hidden">
+          <header className="sticky top-0 z-10 border-b border-[#2e2822]/5 bg-[#faf5ec]/90 backdrop-blur lg:hidden">
             <div className="flex items-center justify-between px-4 py-3">
               <div>
                 <span className="block font-[family-name:var(--font-admin-display)] text-lg font-bold leading-none">
                   {shopName}
                 </span>
-                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#556b2f]">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.18em] text-[#8a7a5c]">
                   Seller Centre
                 </span>
               </div>
               <button
                 type="button"
                 onClick={signOut}
-                className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-[#171512] shadow-sm ring-1 ring-[#171512]/10"
+                className="inline-flex items-center gap-1.5 rounded-full bg-white px-3.5 py-2 text-xs font-bold text-[#2e2822] shadow-sm ring-1 ring-[#2e2822]/10"
               >
                 <LogOut className="h-3.5 w-3.5" aria-hidden />
                 Sign out
@@ -223,8 +223,8 @@ export function SellerShell({ children }: { children: ReactNode }) {
                   href={item.href}
                   className={`whitespace-nowrap rounded-full px-3.5 py-2 text-[13px] font-semibold transition ${
                     isActive(item.href)
-                      ? "bg-[#171512] text-white"
-                      : "bg-white text-[#4a463c] ring-1 ring-[#171512]/10"
+                      ? "bg-[#2e2822] text-white"
+                      : "bg-white text-[#5c554a] ring-1 ring-[#2e2822]/10"
                   }`}
                 >
                   {item.label}

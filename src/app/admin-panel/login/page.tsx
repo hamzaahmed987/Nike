@@ -31,17 +31,17 @@ export default function AdminLogin() {
   }
 
   return (
-    <div className="fixed inset-0 z-50 grid overflow-y-auto bg-[#f4f1ea] lg:grid-cols-2">
-      <div className="relative hidden overflow-hidden bg-[#171512] p-10 text-white lg:flex lg:flex-col lg:justify-between">
+    <div className="fixed inset-0 z-50 grid overflow-y-auto bg-[#faf5ec] lg:grid-cols-2">
+      <div className="relative hidden overflow-hidden bg-[#2e2822] p-10 text-white lg:flex lg:flex-col lg:justify-between">
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#d7e94a]/20 blur-[90px]"
+          className="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-[#e8dcc3]/20 blur-[90px]"
         />
         <div
           aria-hidden
           className="pointer-events-none absolute -bottom-24 -left-24 h-80 w-80 rounded-full bg-[#e8a23a]/20 blur-[90px]"
         />
-        <p className="relative text-xs font-extrabold uppercase tracking-[0.2em] text-[#d7e94a]">
+        <p className="relative text-xs font-extrabold uppercase tracking-[0.2em] text-[#e8dcc3]">
           Nike Store
         </p>
         <div className="relative">
@@ -60,21 +60,21 @@ export default function AdminLogin() {
 
       <div className="flex items-center justify-center px-4 py-10">
         <form onSubmit={submit} className="w-full max-w-sm">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#556b2f]">
+          <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#8a7a5c]">
             Admin Panel
           </p>
-          <h2 className="mt-1 text-3xl font-extrabold tracking-tight text-[#171512]">
+          <h2 className="mt-1 text-3xl font-extrabold tracking-tight text-[#2e2822]">
             Welcome back
           </h2>
-          <p className="mt-1.5 text-sm text-[#6f6a5e]">
+          <p className="mt-1.5 text-sm text-[#8a8172]">
             Enter the admin password to open the dashboard.
           </p>
 
-          <label className="mt-7 block text-sm font-bold text-[#171512]" htmlFor="admin-password">
+          <label className="mt-7 block text-sm font-bold text-[#2e2822]" htmlFor="admin-password">
             Password
           </label>
-          <div className="mt-2 flex items-center gap-2 rounded-full border-[1.5px] border-[#171512]/15 bg-white py-1.5 pl-4 pr-1.5 shadow-sm transition focus-within:border-[#556b2f] focus-within:ring-4 focus-within:ring-[#556b2f]/15">
-            <Lock className="h-4 w-4 shrink-0 text-[#6f6a5e]" aria-hidden />
+          <div className="mt-2 flex items-center gap-2 rounded-full border-[1.5px] border-[#2e2822]/15 bg-white py-1.5 pl-4 pr-1.5 shadow-sm transition focus-within:border-[#8a7a5c] focus-within:ring-4 focus-within:ring-[#8a7a5c]/15">
+            <Lock className="h-4 w-4 shrink-0 text-[#8a8172]" aria-hidden />
             <input
               id="admin-password"
               type={show ? "text" : "password"}
@@ -83,13 +83,13 @@ export default function AdminLogin() {
               placeholder="Admin password"
               autoComplete="current-password"
               required
-              className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#a39a86]"
+              className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#b3a98f]"
             />
             <button
               type="button"
               onClick={() => setShow(!show)}
               aria-label={show ? "Hide password" : "Show password"}
-              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#ece7da] text-[#171512]"
+              className="grid h-9 w-9 shrink-0 place-items-center rounded-full bg-[#f3ecdd] text-[#2e2822]"
             >
               {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
             </button>
@@ -104,7 +104,7 @@ export default function AdminLogin() {
           <button
             type="submit"
             disabled={busy}
-            className="mt-6 w-full rounded-[3px] bg-[#171512] py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#556b2f] active:scale-[0.98] disabled:opacity-60"
+            className="mt-6 w-full rounded-full bg-[#2e2822] py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#8a7a5c] active:scale-[0.98] disabled:opacity-60"
           >
             {busy ? "Checking…" : "Open dashboard"}
           </button>

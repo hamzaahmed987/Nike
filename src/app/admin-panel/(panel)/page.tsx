@@ -50,44 +50,44 @@ export default async function AdminOverview() {
       </section>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-[1.2fr_0.8fr]">
-        <section className="rounded-3xl bg-white p-5 shadow-[0_12px_32px_-18px_rgba(23,21,18,0.25)] ring-1 ring-[#171512]/5 sm:p-6">
+        <section className="rounded-3xl bg-white p-5 shadow-[0_12px_32px_-18px_rgba(46,40,34,0.25)] ring-1 ring-[#2e2822]/5 sm:p-6">
           <h2 className="font-[family-name:var(--font-admin-display)] text-lg font-bold">
             Sales, last 7 days
           </h2>
           <div className="mt-6 flex h-36 items-end gap-2 sm:gap-3" aria-hidden>
             {last7.map((day) => (
               <div key={day.label} className="flex flex-1 flex-col items-center gap-2">
-                <span className="text-[11px] font-bold text-[#4a463c]">
+                <span className="text-[11px] font-bold text-[#5c554a]">
                   {day.total ? formatPrice(day.total) : ""}
                 </span>
                 <div
-                  className="w-full rounded-t-xl bg-[#556b2f] transition-all"
+                  className="w-full rounded-t-xl bg-[#8a7a5c] transition-all"
                   style={{ height: `${Math.max((day.total / maxDay) * 100, 3)}%` }}
                 />
-                <span className="text-[11px] font-semibold uppercase tracking-wide text-[#6f6a5e]">
+                <span className="text-[11px] font-semibold uppercase tracking-wide text-[#8a8172]">
                   {day.label}
                 </span>
               </div>
             ))}
           </div>
           {stats.orders === 0 && (
-            <p className="mt-4 text-sm text-[#6f6a5e]">
+            <p className="mt-4 text-sm text-[#8a8172]">
               No sales yet. The first checkout will appear here instantly.
             </p>
           )}
         </section>
 
-        <section className="rounded-3xl bg-white p-5 shadow-[0_12px_32px_-18px_rgba(23,21,18,0.25)] ring-1 ring-[#171512]/5 sm:p-6">
+        <section className="rounded-3xl bg-white p-5 shadow-[0_12px_32px_-18px_rgba(46,40,34,0.25)] ring-1 ring-[#2e2822]/5 sm:p-6">
           <div className="flex items-center justify-between">
             <h2 className="font-[family-name:var(--font-admin-display)] text-lg font-bold">
               Stock needing attention
             </h2>
-            <Link href="/admin-panel/products" className="inline-flex items-center gap-1 text-[13px] font-bold text-[#556b2f]">
+            <Link href="/admin-panel/products" className="inline-flex items-center gap-1 text-[13px] font-bold text-[#8a7a5c]">
               All stock <ArrowRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
           </div>
           {attention.length === 0 ? (
-            <p className="mt-4 text-sm text-[#6f6a5e]">
+            <p className="mt-4 text-sm text-[#8a8172]">
               Everything is healthy — no product is low or out of stock.
             </p>
           ) : (
@@ -96,7 +96,7 @@ export default async function AdminOverview() {
                 <li key={p._id} className="flex items-center justify-between gap-3">
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold">{p.productName}</span>
-                    <span className="text-xs text-[#6f6a5e]">{p.category}</span>
+                    <span className="text-xs text-[#8a8172]">{p.category}</span>
                   </span>
                   <span
                     className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-extrabold ${
@@ -115,26 +115,26 @@ export default async function AdminOverview() {
       </div>
 
       <div className="mt-4 grid gap-4 xl:grid-cols-2">
-        <section className="rounded-3xl bg-white p-5 shadow-[0_12px_32px_-18px_rgba(23,21,18,0.25)] ring-1 ring-[#171512]/5 sm:p-6">
+        <section className="rounded-3xl bg-white p-5 shadow-[0_12px_32px_-18px_rgba(46,40,34,0.25)] ring-1 ring-[#2e2822]/5 sm:p-6">
           <div className="flex items-center justify-between">
             <h2 className="font-[family-name:var(--font-admin-display)] text-lg font-bold">
               Recent orders
             </h2>
-            <Link href="/admin-panel/orders" className="inline-flex items-center gap-1 text-[13px] font-bold text-[#556b2f]">
+            <Link href="/admin-panel/orders" className="inline-flex items-center gap-1 text-[13px] font-bold text-[#8a7a5c]">
               All orders <ArrowRight className="h-3.5 w-3.5" aria-hidden />
             </Link>
           </div>
           {orders.length === 0 ? (
-            <p className="mt-4 text-sm text-[#6f6a5e]">No orders yet.</p>
+            <p className="mt-4 text-sm text-[#8a8172]">No orders yet.</p>
           ) : (
-            <ul className="mt-4 divide-y divide-[#171512]/5">
+            <ul className="mt-4 divide-y divide-[#2e2822]/5">
               {orders.slice(0, 5).map((order) => (
                 <li key={order.orderId} className="flex items-center justify-between gap-3 py-3">
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold">
                       {order.customer.firstName} {order.customer.lastName}
                     </span>
-                    <span className="text-xs text-[#6f6a5e]">
+                    <span className="text-xs text-[#8a8172]">
                       {order.orderId} · {formatDate(order.createdAt)} ·{" "}
                       {order.items.reduce((s, i) => s + i.quantity, 0)} items
                     </span>
@@ -146,12 +146,12 @@ export default async function AdminOverview() {
           )}
         </section>
 
-        <section className="rounded-3xl bg-white p-5 shadow-[0_12px_32px_-18px_rgba(23,21,18,0.25)] ring-1 ring-[#171512]/5 sm:p-6">
+        <section className="rounded-3xl bg-white p-5 shadow-[0_12px_32px_-18px_rgba(46,40,34,0.25)] ring-1 ring-[#2e2822]/5 sm:p-6">
           <h2 className="font-[family-name:var(--font-admin-display)] text-lg font-bold">
             Best sellers
           </h2>
           {topProducts.every((p) => p.sold === 0) ? (
-            <p className="mt-4 text-sm text-[#6f6a5e]">
+            <p className="mt-4 text-sm text-[#8a8172]">
               Nothing sold yet — best sellers will rank here by units sold.
             </p>
           ) : (
@@ -161,7 +161,7 @@ export default async function AdminOverview() {
                 .map((p) => (
                   <li key={p._id} className="flex items-center justify-between gap-3">
                     <span className="truncate text-sm font-semibold">{p.productName}</span>
-                    <span className="shrink-0 rounded-full bg-[#ece7da] px-2.5 py-1 text-xs font-extrabold text-[#171512]">
+                    <span className="shrink-0 rounded-full bg-[#f3ecdd] px-2.5 py-1 text-xs font-extrabold text-[#2e2822]">
                       {p.sold} sold
                     </span>
                   </li>

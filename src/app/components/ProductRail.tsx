@@ -91,17 +91,17 @@ export default function ProductRail({
         <div className="mb-5 flex items-end justify-between gap-4 sm:mb-8 sm:gap-6">
           <div>
             {eyebrow && (
-              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#556b2f] sm:mb-2 sm:text-xs">
+              <p className="mb-1.5 text-[11px] font-bold uppercase tracking-[0.18em] text-[#8a7a5c] sm:mb-2 sm:text-xs">
                 {eyebrow}
               </p>
             )}
-            <h2 className="display-type text-[28px] text-[#171512] sm:text-5xl">{title}</h2>
+            <h2 className="display-type text-[28px] text-[#2e2822] sm:text-5xl">{title}</h2>
           </div>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
             <Link
               href={shopHref}
-              className="nav-link hidden text-sm font-semibold text-[#171512] sm:block"
+              className="nav-link hidden text-sm font-semibold text-[#2e2822] sm:block"
             >
               Shop All
             </Link>
@@ -109,7 +109,7 @@ export default function ProductRail({
               type="button"
               onClick={() => scrollRail(-1)}
               disabled={progress <= 0.01}
-              className="grid h-10 w-10 place-items-center rounded-full bg-[#eae3d3] sm:h-11 sm:w-11 text-[#171512] transition hover:bg-[#556b2f] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#eae3d3] disabled:hover:text-[#171512]"
+              className="grid h-10 w-10 place-items-center rounded-full bg-[#f1e9da] sm:h-11 sm:w-11 text-[#2e2822] transition hover:bg-[#8a7a5c] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#f1e9da] disabled:hover:text-[#2e2822]"
               aria-label={`Scroll ${title} backwards`}
             >
               <ArrowLeft className="h-5 w-5" />
@@ -118,7 +118,7 @@ export default function ProductRail({
               type="button"
               onClick={() => scrollRail(1)}
               disabled={progress >= 0.99}
-              className="grid h-10 w-10 place-items-center rounded-full bg-[#eae3d3] sm:h-11 sm:w-11 text-[#171512] transition hover:bg-[#556b2f] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#eae3d3] disabled:hover:text-[#171512]"
+              className="grid h-10 w-10 place-items-center rounded-full bg-[#f1e9da] sm:h-11 sm:w-11 text-[#2e2822] transition hover:bg-[#8a7a5c] hover:text-white active:scale-95 disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-[#f1e9da] disabled:hover:text-[#2e2822]"
               aria-label={`Scroll ${title} forwards`}
             >
               <ArrowRight className="h-5 w-5" />
@@ -131,19 +131,19 @@ export default function ProductRail({
         <div className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4 lg:gap-6" aria-label="Loading products">
           {Array.from({ length: 4 }).map((_, index) => (
             <div key={index}>
-              <div className="skeleton aspect-square rounded-[3px] sm:rounded-[4px]" />
+              <div className="skeleton aspect-square rounded-[2px]" />
               <div className="skeleton mt-4 h-4 w-3/4 rounded-full" />
               <div className="skeleton mt-2 h-4 w-1/3 rounded-full" />
             </div>
           ))}
         </div>
       ) : products.length === 0 ? (
-        <div className="rounded-[4px] bg-[#eae3d3] px-6 py-14 text-center">
-          <p className="text-lg font-medium text-[#171512]">New styles are on the way.</p>
-          <p className="mt-1 text-sm text-[#6f6a5e]">Check back soon for the latest drop.</p>
+        <div className="rounded-[20px] bg-[#f1e9da] px-6 py-14 text-center">
+          <p className="text-lg font-medium text-[#2e2822]">New styles are on the way.</p>
+          <p className="mt-1 text-sm text-[#8a8172]">Check back soon for the latest drop.</p>
           <Link
             href={shopHref}
-            className="btn-shine mt-6 inline-block rounded-[3px] bg-[#556b2f] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#556b2f] active:scale-95"
+            className="btn-shine mt-6 inline-block rounded-full bg-[#8a7a5c] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#8a7a5c] active:scale-95"
           >
             Browse Products
           </Link>
@@ -162,7 +162,7 @@ export default function ProductRail({
                   key={product._id}
                   className="product-card group bg-transparent w-[58vw] max-w-[240px] shrink-0 snap-start sm:w-[300px] sm:max-w-[320px] lg:w-[calc((100%-4.5rem)/4)] lg:max-w-none"
                 >
-                  <div className="product-media relative aspect-square overflow-hidden rounded-[3px] bg-[#efe9db] sm:rounded-[3px]">
+                  <div className="product-media relative aspect-square overflow-hidden rounded-[2px] bg-[#f5eedd] sm:rounded-[2px]">
                     <Link href={`/Products/${product._id}`} aria-label={`View ${product.name}`}>
                       {product.imageUrl ? (
                         <Image
@@ -173,14 +173,14 @@ export default function ProductRail({
                           className="object-contain p-4 sm:p-6"
                         />
                       ) : (
-                        <span className="grid h-full place-items-center text-sm text-[#a39a86]">
+                        <span className="grid h-full place-items-center text-sm text-[#b3a98f]">
                           Image coming soon
                         </span>
                       )}
                     </Link>
 
                     {(index === 0 || product.status) && (
-                      <span className="absolute left-3 top-3 rounded-full bg-[#ece7da] px-2.5 py-1 text-[10px] text-[#171512] sm:left-4 sm:top-4 sm:px-3 sm:text-[11px] font-bold uppercase tracking-wider backdrop-blur">
+                      <span className="absolute left-3 top-3 rounded-full bg-[#f3ecdd] px-2.5 py-1 text-[10px] text-[#2e2822] sm:left-4 sm:top-4 sm:px-3 sm:text-[11px] font-bold uppercase tracking-wider backdrop-blur">
                         {product.status || "Just In"}
                       </span>
                     )}
@@ -192,33 +192,33 @@ export default function ProductRail({
                       aria-pressed={wished}
                       className={`absolute right-3 top-3 z-10 grid h-9 w-9 sm:right-4 sm:top-4 sm:h-10 sm:w-10 place-items-center rounded-full backdrop-blur transition active:scale-90 ${
                         wished
-                          ? "bg-[#556b2f] text-[#d7e94a]"
-                          : "bg-white/90 text-[#171512] hover:bg-[#556b2f] hover:text-white"
+                          ? "bg-[#8a7a5c] text-[#e8dcc3]"
+                          : "bg-white/90 text-[#2e2822] hover:bg-[#8a7a5c] hover:text-white"
                       }`}
                     >
                       <Heart className={`h-5 w-5 ${wished ? "fill-current" : ""}`} />
                     </button>
 
-                    <span className="quick-view pointer-events-none absolute inset-x-3 bottom-3 rounded-[3px] bg-[#556b2f]/90 py-2 text-center text-[13px] sm:inset-x-4 sm:bottom-4 sm:py-2.5 sm:text-sm font-semibold text-white backdrop-blur">
+                    <span className="quick-view pointer-events-none absolute inset-x-3 bottom-3 rounded-full bg-[#8a7a5c]/90 py-2 text-center text-[13px] sm:inset-x-4 sm:bottom-4 sm:py-2.5 sm:text-sm font-semibold text-white backdrop-blur">
                       Quick View
                     </span>
                   </div>
 
                   <div className="px-0.5 pt-3 sm:px-1 sm:pt-4">
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="line-clamp-1 text-sm font-medium leading-snug text-[#171512] sm:line-clamp-none sm:text-base">
+                      <h3 className="line-clamp-1 text-sm font-medium leading-snug text-[#2e2822] sm:line-clamp-none sm:text-base">
                         <Link href={`/Products/${product._id}`} className="hover:underline underline-offset-4">
                           {product.name}
                         </Link>
                       </h3>
                       {typeof product.price === "number" && (
-                        <p className="shrink-0 text-sm font-medium text-[#171512] sm:text-base">
+                        <p className="shrink-0 text-sm font-medium text-[#2e2822] sm:text-base">
                           ₹ {product.price.toLocaleString("en-IN")}
                         </p>
                       )}
                     </div>
                     {product.category && (
-                      <p className="mt-0.5 line-clamp-1 text-xs capitalize text-[#6f6a5e] sm:mt-1 sm:text-sm">{product.category}</p>
+                      <p className="mt-0.5 line-clamp-1 text-xs capitalize text-[#8a8172] sm:mt-1 sm:text-sm">{product.category}</p>
                     )}
                   </div>
                 </article>
@@ -227,9 +227,9 @@ export default function ProductRail({
           </div>
 
           {/* Scroll progress */}
-          <div className="mt-4 h-1 overflow-hidden rounded-full bg-[#556b2f]/10 sm:mt-6" aria-hidden>
+          <div className="mt-4 h-1 overflow-hidden rounded-full bg-[#8a7a5c]/10 sm:mt-6" aria-hidden>
             <div
-              className="h-full rounded-full bg-[#556b2f] transition-[width] duration-200 ease-out"
+              className="h-full rounded-full bg-[#8a7a5c] transition-[width] duration-200 ease-out"
               style={{ width: `${Math.max(12, progress * 100)}%` }}
             />
           </div>

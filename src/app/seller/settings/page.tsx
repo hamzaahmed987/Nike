@@ -51,38 +51,38 @@ export default function SellerSettings() {
       />
 
       {notice && (
-        <p role="status" className="mb-5 rounded-2xl bg-[#ece7da] px-4 py-3 text-sm font-semibold text-[#171512]">
+        <p role="status" className="mb-5 rounded-2xl bg-[#f3ecdd] px-4 py-3 text-sm font-semibold text-[#2e2822]">
           {notice}
         </p>
       )}
 
-      <form onSubmit={save} className="max-w-[560px] rounded-[2rem] bg-white p-5 shadow-[0_12px_32px_-18px_rgba(23,21,18,0.25)] ring-1 ring-[#171512]/5 sm:p-7">
+      <form onSubmit={save} className="max-w-[560px] rounded-[2rem] bg-white p-5 shadow-[0_12px_32px_-18px_rgba(46,40,34,0.25)] ring-1 ring-[#2e2822]/5 sm:p-7">
         <label htmlFor="shop-name" className="text-sm font-bold">Shop name</label>
         <input
           id="shop-name"
           value={shopName}
           onChange={(e) => setShopName(e.target.value)}
           placeholder="Hamza Shop"
-          className="mt-1.5 w-full rounded-2xl bg-[#f4f1ea] px-4 py-3 text-sm outline-none ring-1 ring-[#171512]/10 transition focus:bg-white focus:ring-2 focus:ring-[#556b2f]/40"
+          className="mt-1.5 w-full rounded-2xl bg-[#faf5ec] px-4 py-3 text-sm outline-none ring-1 ring-[#2e2822]/10 transition focus:bg-white focus:ring-2 focus:ring-[#8a7a5c]/40"
         />
-        <p className="mt-1.5 text-xs text-[#6f6a5e]">Shown on your products as “Sold by {shopName.trim() || "your shop"}”.</p>
+        <p className="mt-1.5 text-xs text-[#8a8172]">Shown on your products as “Sold by {shopName.trim() || "your shop"}”.</p>
 
-        <dl className="mt-6 space-y-2 border-t border-[#171512]/5 pt-5 text-sm">
+        <dl className="mt-6 space-y-2 border-t border-[#2e2822]/5 pt-5 text-sm">
           <div className="flex justify-between gap-4">
-            <dt className="font-semibold text-[#6f6a5e]">Account</dt>
+            <dt className="font-semibold text-[#8a8172]">Account</dt>
             <dd className="font-bold">{member ? `${member.firstName} ${member.lastName}`.trim() : "—"}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="font-semibold text-[#6f6a5e]">Email</dt>
+            <dt className="font-semibold text-[#8a8172]">Email</dt>
             <dd className="truncate font-bold">{member?.email ?? "—"}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="font-semibold text-[#6f6a5e]">Account type</dt>
+            <dt className="font-semibold text-[#8a8172]">Account type</dt>
             <dd className="font-bold capitalize">{member?.role ?? "—"}</dd>
           </div>
         </dl>
 
-        <button type="submit" disabled={busy} className="mt-6 rounded-[3px] bg-[#171512] px-8 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#556b2f] disabled:opacity-60">
+        <button type="submit" disabled={busy} className="mt-6 rounded-full bg-[#2e2822] px-8 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#8a7a5c] disabled:opacity-60">
           {busy ? "Saving…" : "Save shop name"}
         </button>
       </form>

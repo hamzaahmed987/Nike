@@ -63,7 +63,7 @@ export default function AccountMenu({
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="flex items-center gap-1 font-semibold transition hover:text-[#6f6a5e]"
+        className="flex items-center gap-1 font-semibold transition hover:text-[#8a8172]"
       >
         Hi, {member.firstName}
         <ChevronDown className={`h-3.5 w-3.5 transition ${open ? "rotate-180" : ""}`} aria-hidden />
@@ -72,16 +72,16 @@ export default function AccountMenu({
       {open && (
         <div
           role="menu"
-          className="absolute right-0 top-full z-50 mt-2.5 w-[300px] overflow-hidden rounded-3xl bg-white text-left shadow-[0_24px_60px_-20px_rgba(23,21,18,0.45)] ring-1 ring-[#171512]/10"
+          className="absolute right-0 top-full z-50 mt-2.5 w-[300px] overflow-hidden rounded-3xl bg-white text-left shadow-[0_24px_60px_-20px_rgba(46,40,34,0.45)] ring-1 ring-[#2e2822]/10"
         >
-          <div className="flex items-center gap-3 bg-[#171512] px-5 py-4 text-white">
-            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#d7e94a] font-[family-name:var(--font-bricolage)] text-lg font-bold text-[#171512]">
+          <div className="flex items-center gap-3 bg-[#2e2822] px-5 py-4 text-white">
+            <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#e8dcc3] font-[family-name:var(--font-bricolage)] text-lg font-bold text-[#2e2822]">
               {initial}
             </span>
             <span className="min-w-0">
               <span className="block truncate text-sm font-bold">{fullName}</span>
               <span className="block truncate text-xs text-white/75">{member.email}</span>
-              <span className="mt-1 inline-block rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#d7e94a]">
+              <span className="mt-1 inline-block rounded-full bg-white/15 px-2 py-0.5 text-[10px] font-extrabold uppercase tracking-wide text-[#e8dcc3]">
                 {member.role === "seller" ? `Seller · ${member.shopName || "My shop"}` : "Buyer"}
               </span>
             </span>
@@ -89,17 +89,17 @@ export default function AccountMenu({
 
           <dl className="space-y-1.5 px-5 py-4 text-[13px]">
             <div className="flex justify-between gap-3">
-              <dt className="text-[#6f6a5e]">Email</dt>
+              <dt className="text-[#8a8172]">Email</dt>
               <dd className="truncate font-semibold">{member.email}</dd>
             </div>
             {member.country && (
               <div className="flex justify-between gap-3">
-                <dt className="text-[#6f6a5e]">Country</dt>
+                <dt className="text-[#8a8172]">Country</dt>
                 <dd className="font-semibold">{member.country}</dd>
               </div>
             )}
             <div className="flex justify-between gap-3">
-              <dt className="text-[#6f6a5e]">Member since</dt>
+              <dt className="text-[#8a8172]">Member since</dt>
               <dd className="font-semibold">
                 {member.joinedAt
                   ? new Date(member.joinedAt).toLocaleDateString("en-IN", { month: "short", year: "numeric" })
@@ -107,12 +107,12 @@ export default function AccountMenu({
               </dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-[#6f6a5e]">Status</dt>
-              <dd className="font-semibold text-[#556b2f]">Signed in</dd>
+              <dt className="text-[#8a8172]">Status</dt>
+              <dd className="font-semibold text-[#8a7a5c]">Signed in</dd>
             </div>
           </dl>
 
-          <nav className="border-t border-[#171512]/5 py-2" aria-label="Account">
+          <nav className="border-t border-[#2e2822]/5 py-2" aria-label="Account">
             {links.map((link) => (
               <Link
                 key={link.label}
@@ -122,9 +122,9 @@ export default function AccountMenu({
                   setOpen(false);
                   onNavigate?.();
                 }}
-                className="flex items-center gap-3 px-5 py-2.5 text-sm font-semibold text-[#171512] transition hover:bg-[#efe9db]"
+                className="flex items-center gap-3 px-5 py-2.5 text-sm font-semibold text-[#2e2822] transition hover:bg-[#f5eedd]"
               >
-                <link.icon className="h-4 w-4 text-[#556b2f]" aria-hidden />
+                <link.icon className="h-4 w-4 text-[#8a7a5c]" aria-hidden />
                 {link.label}
               </Link>
             ))}
@@ -152,14 +152,14 @@ export function AccountSummary({ member }: { member: Member }) {
   const fullName = `${member.firstName} ${member.lastName}`.trim();
   return (
     <div className="flex items-center gap-3">
-      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#171512] text-sm font-bold text-[#d7e94a]">
+      <span className="grid h-10 w-10 shrink-0 place-items-center rounded-full bg-[#2e2822] text-sm font-bold text-[#e8dcc3]">
         {(member.firstName || "?").charAt(0).toUpperCase()}
       </span>
       <span className="min-w-0">
-        <span className="flex items-center gap-1.5 truncate text-sm font-bold text-[#171512]">
-          <User className="h-3.5 w-3.5 text-[#556b2f]" aria-hidden /> {fullName}
+        <span className="flex items-center gap-1.5 truncate text-sm font-bold text-[#2e2822]">
+          <User className="h-3.5 w-3.5 text-[#8a7a5c]" aria-hidden /> {fullName}
         </span>
-        <span className="block truncate text-xs text-[#6f6a5e]">
+        <span className="block truncate text-xs text-[#8a8172]">
           {member.email} · {member.role === "seller" ? `Seller · ${member.shopName || "My shop"}` : "Buyer"}
         </span>
       </span>

@@ -110,22 +110,22 @@ export default function Header() {
 
   const searchBox = (autoFocus = false) => (
     <div ref={searchRef} className="relative w-full">
-      <div className="flex items-center gap-2 rounded-full bg-[#eae3d3] px-4 py-2.5 ring-[#556b2f]/0 transition focus-within:bg-white focus-within:ring-2 focus-within:ring-[#556b2f]/30">
-        <Search className="h-5 w-5 shrink-0 text-[#4a463c]" aria-hidden />
+      <div className="flex items-center gap-2 rounded-full bg-[#f1e9da] px-4 py-2.5 ring-[#8a7a5c]/0 transition focus-within:bg-white focus-within:ring-2 focus-within:ring-[#8a7a5c]/30">
+        <Search className="h-5 w-5 shrink-0 text-[#5c554a]" aria-hidden />
         <input
           type="search"
           autoFocus={autoFocus}
           placeholder="Search shoes…"
           value={searchQuery}
           onChange={(event) => setSearchQuery(event.target.value)}
-          className="w-full bg-transparent text-sm text-[#171512] outline-none placeholder:text-[#6f6a5e]"
+          className="w-full bg-transparent text-sm text-[#2e2822] outline-none placeholder:text-[#8a8172]"
           aria-label="Search products"
         />
         {searchQuery && (
           <button
             type="button"
             onClick={() => setSearchQuery("")}
-            className="rounded-full p-0.5 text-[#6f6a5e] transition hover:bg-[#eae3d3] hover:text-[#171512]"
+            className="rounded-full p-0.5 text-[#8a8172] transition hover:bg-[#f1e9da] hover:text-[#2e2822]"
             aria-label="Clear search"
           >
             <X className="h-4 w-4" />
@@ -134,7 +134,7 @@ export default function Header() {
       </div>
 
       {searchQuery.trim() && (
-        <div className="menu-in absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-[#171512]/10 bg-white shadow-2xl shadow-[#171512]/10">
+        <div className="menu-in absolute left-0 right-0 top-full z-50 mt-2 overflow-hidden rounded-2xl border border-[#2e2822]/10 bg-white shadow-2xl shadow-[#2e2822]/10">
           {results.length > 0 ? (
             <ul className="max-h-80 overflow-y-auto py-2">
               {results.map((product) => (
@@ -142,10 +142,10 @@ export default function Header() {
                   <Link
                     href={`/Products/${product._id}`}
                     onClick={closeAll}
-                    className="flex items-center gap-3 px-4 py-2.5 transition hover:bg-[#eae3d3]"
+                    className="flex items-center gap-3 px-4 py-2.5 transition hover:bg-[#f1e9da]"
                   >
                     {product.imageUrl ? (
-                      <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-[#eae3d3]">
+                      <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-lg bg-[#f1e9da]">
                         <Image
                           src={product.imageUrl}
                           alt=""
@@ -155,20 +155,20 @@ export default function Header() {
                         />
                       </span>
                     ) : (
-                      <span className="h-11 w-11 shrink-0 rounded-lg bg-[#eae3d3]" />
+                      <span className="h-11 w-11 shrink-0 rounded-lg bg-[#f1e9da]" />
                     )}
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-sm font-medium text-[#171512]">
+                      <span className="block truncate text-sm font-medium text-[#2e2822]">
                         {product.name}
                       </span>
                       {product.category && (
-                        <span className="block truncate text-xs capitalize text-[#6f6a5e]">
+                        <span className="block truncate text-xs capitalize text-[#8a8172]">
                           {product.category}
                         </span>
                       )}
                     </span>
                     {typeof product.price === "number" && (
-                      <span className="text-sm font-medium text-[#171512]">
+                      <span className="text-sm font-medium text-[#2e2822]">
                         ₹ {product.price.toLocaleString("en-IN")}
                       </span>
                     )}
@@ -177,7 +177,7 @@ export default function Header() {
               ))}
             </ul>
           ) : (
-            <p className="px-4 py-5 text-sm text-[#6f6a5e]">
+            <p className="px-4 py-5 text-sm text-[#8a8172]">
               No matches for “{searchQuery.trim()}”. Try “Air Max”.
             </p>
           )}
@@ -187,11 +187,11 @@ export default function Header() {
   );
 
   const iconButton =
-    "relative grid h-9 w-9 place-items-center sm:h-10 sm:w-10 rounded-full text-[#171512] transition hover:bg-[#eae3d3] active:scale-95";
+    "relative grid h-9 w-9 place-items-center sm:h-10 sm:w-10 rounded-full text-[#2e2822] transition hover:bg-[#f1e9da] active:scale-95";
 
   const badge = (count: number) =>
     count > 0 ? (
-      <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-[3px] bg-[#171512] px-1 text-[11px] font-bold text-[#d7e94a]">
+      <span className="absolute -right-0.5 -top-0.5 grid h-5 min-w-5 place-items-center rounded-full bg-[#2e2822] px-1 text-[11px] font-bold text-[#e8dcc3]">
         {count}
       </span>
     ) : null;
@@ -199,23 +199,23 @@ export default function Header() {
   return (
     <header className="sticky top-0 z-50">
       {/* Utility bar */}
-      <div className="hidden bg-[#171512] text-[#f4f1ea] sm:block">
+      <div className="hidden bg-[#f3ecdd] text-[#2e2822] sm:block">
         <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-between px-6 lg:px-12">
           <Link href="/" aria-label="Nike home" className="transition hover:opacity-60">
-            <Image src="/assets/Vector.png" alt="" width={20} height={20} className="invert" />
+            <Image src="/assets/Vector.png" alt="" width={20} height={20} />
           </Link>
           <nav className="flex items-center text-xs font-medium" aria-label="Utility">
             {utilityLinks.map((link, index) => (
               <span key={link.href} className="flex items-center">
-                {index > 0 && <span className="mx-3 h-3 w-px bg-[#556b2f]/70" aria-hidden />}
-                <Link href={link.href} className="transition hover:text-[#6f6a5e]">
+                {index > 0 && <span className="mx-3 h-3 w-px bg-[#8a7a5c]/70" aria-hidden />}
+                <Link href={link.href} className="transition hover:text-[#8a8172]">
                   {link.label}
                 </Link>
               </span>
             ))}
             {member && (
               <span className="flex items-center">
-                <span className="mx-3 h-3 w-px bg-[#556b2f]/70" aria-hidden />
+                <span className="mx-3 h-3 w-px bg-[#8a7a5c]/70" aria-hidden />
                 <AccountMenu member={member} />
               </span>
             )}
@@ -225,8 +225,8 @@ export default function Header() {
 
       {/* Main bar */}
       <div
-        className={`border-b bg-[#f4f1ea]/92 backdrop-blur-xl transition-shadow duration-300 ${
-          scrolled ? "border-[#171512]/10 shadow-[0_12px_40px_rgba(0,0,0,0.08)]" : "border-transparent"
+        className={`border-b bg-[#faf5ec]/90 backdrop-blur-xl transition-shadow duration-300 ${
+          scrolled ? "border-[#2e2822]/10 shadow-[0_12px_40px_rgba(0,0,0,0.08)]" : "border-transparent"
         }`}
       >
         <div className="mx-auto flex h-14 max-w-[1440px] items-center gap-3 px-3 sm:h-16 sm:gap-4 sm:px-6 lg:px-12">
@@ -235,7 +235,7 @@ export default function Header() {
           </Link>
 
           <nav
-            className="mx-auto hidden items-center gap-7 text-[15px] font-medium text-[#171512] lg:flex"
+            className="mx-auto hidden items-center gap-7 text-[15px] font-medium text-[#2e2822] lg:flex"
             aria-label="Main"
           >
             {NAV_LINKS.map((link) => (
@@ -286,42 +286,42 @@ export default function Header() {
 
         {/* Mobile search */}
         {isSearchOpen && (
-          <div className="menu-in border-t border-[#171512]/5 px-4 pb-4 pt-3 xl:hidden">
+          <div className="menu-in border-t border-[#2e2822]/5 px-4 pb-4 pt-3 xl:hidden">
             {searchBox(true)}
           </div>
         )}
 
         {/* Mobile menu */}
         {isMenuOpen && (
-          <nav className="menu-in border-t border-[#171512]/5 bg-white px-5 pb-5 pt-1 lg:hidden" aria-label="Mobile">
+          <nav className="menu-in border-t border-[#2e2822]/5 bg-white px-5 pb-5 pt-1 lg:hidden" aria-label="Mobile">
             {NAV_LINKS.map((link, index) => (
               <Link
                 key={link.href}
                 href={link.href}
                 onClick={closeAll}
-                className="rise-in flex items-center justify-between border-b border-[#171512]/5 py-3 text-xl font-medium tracking-tight text-[#171512] last:border-0"
+                className="rise-in flex items-center justify-between border-b border-[#2e2822]/5 py-3 text-xl font-medium tracking-tight text-[#2e2822] last:border-0"
                 style={{ "--rise-delay": `${index * 55}ms` } as React.CSSProperties}
               >
                 {link.label}
-                <span aria-hidden className="text-[#cfc6ae]">→</span>
+                <span aria-hidden className="text-[#ddd2ba]">→</span>
               </Link>
             ))}
             {member && (
-              <div className="mt-5 rounded-3xl bg-[#f4f1ea] p-4">
+              <div className="mt-5 rounded-3xl bg-[#faf5ec] p-4">
                 <AccountSummary member={member} />
                 <div className="mt-4 flex flex-wrap gap-2 text-[13px] font-bold">
-                  <Link href="/account" onClick={closeAll} className="rounded-full bg-white px-4 py-2 ring-1 ring-[#171512]/10">My Orders</Link>
+                  <Link href="/account" onClick={closeAll} className="rounded-full bg-white px-4 py-2 ring-1 ring-[#2e2822]/10">My Orders</Link>
                   {member.role === "seller" && (
-                    <Link href="/seller" onClick={closeAll} className="rounded-full bg-white px-4 py-2 ring-1 ring-[#171512]/10">Seller Centre</Link>
+                    <Link href="/seller" onClick={closeAll} className="rounded-full bg-white px-4 py-2 ring-1 ring-[#2e2822]/10">Seller Centre</Link>
                   )}
-                  <Link href="/account/settings" onClick={closeAll} className="rounded-full bg-white px-4 py-2 ring-1 ring-[#171512]/10">Account Settings</Link>
-                  <Link href="/account/settings#password" onClick={closeAll} className="rounded-full bg-white px-4 py-2 ring-1 ring-[#171512]/10">Change Password</Link>
+                  <Link href="/account/settings" onClick={closeAll} className="rounded-full bg-white px-4 py-2 ring-1 ring-[#2e2822]/10">Account Settings</Link>
+                  <Link href="/account/settings#password" onClick={closeAll} className="rounded-full bg-white px-4 py-2 ring-1 ring-[#2e2822]/10">Change Password</Link>
                 </div>
               </div>
             )}
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#6f6a5e]">
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#8a8172]">
               {utilityLinks.map((link) => (
-                <Link key={link.href} href={link.href} onClick={closeAll} className="hover:text-[#171512]">
+                <Link key={link.href} href={link.href} onClick={closeAll} className="hover:text-[#2e2822]">
                   {link.label}
                 </Link>
               ))}
@@ -329,7 +329,7 @@ export default function Header() {
                 <button
                   type="button"
                   onClick={() => { signOutMember(); closeAll(); }}
-                  className="hover:text-[#171512]"
+                  className="hover:text-[#2e2822]"
                 >
                   Sign Out
                 </button>

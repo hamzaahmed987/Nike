@@ -24,11 +24,11 @@ export default function HomeExtras() {
             <Link
               key={c.href}
               href={c.href}
-              className="group border-t-2 border-[#171512] bg-transparent py-5 transition hover:bg-white/50"
+              className="group border-t-2 border-[#2e2822] bg-transparent py-5 transition hover:bg-white/50"
             >
-              <span className="display-type block text-xl text-[#171512]">{c.label}</span>
-              <span className="mt-1 block text-[13px] text-[#6f6a5e]">{c.hint}</span>
-              <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold text-[#556b2f]">
+              <span className="display-type block text-xl text-[#2e2822]">{c.label}</span>
+              <span className="mt-1 block text-[13px] text-[#8a8172]">{c.hint}</span>
+              <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold text-[#8a7a5c]">
                 Shop now
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden />
               </span>
@@ -37,10 +37,10 @@ export default function HomeExtras() {
         </div>
       </Reveal>
       <Reveal>
-        <div className="mt-4 grid gap-3 rounded-[4px] bg-[#171512] p-6 text-white sm:grid-cols-3 sm:p-8">
+        <div className="mt-4 grid gap-3 rounded-[20px] bg-[#2e2822] p-6 text-white sm:grid-cols-3 sm:p-8">
           {BENEFITS.map((b) => (
             <div key={b.title} className="flex gap-3.5">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-[#f4f1ea]">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-[#faf5ec]">
                 <b.icon className="h-5 w-5" aria-hidden />
               </span>
               <span>

@@ -82,21 +82,21 @@ export default function Stores() {
     nowHour !== null && nowHour >= store.opens && nowHour < store.closes;
 
   return (
-    <main className="bg-[#f4f1ea]">
+    <main className="bg-[#faf5ec]">
       <div className="mx-auto max-w-[1180px] px-4 py-8 sm:px-6 lg:py-10">
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#556b2f]">Stores</p>
-        <h1 className="display-type mt-1 text-3xl text-[#171512] sm:text-4xl">Find a Nike store</h1>
-        <p className="mt-1.5 text-sm text-[#6f6a5e]">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#8a7a5c]">Stores</p>
+        <h1 className="display-type mt-1 text-3xl text-[#2e2822] sm:text-4xl">Find a Nike store</h1>
+        <p className="mt-1.5 text-sm text-[#8a8172]">
           Search by city or store name. Open status uses your local time.
         </p>
 
-        <label className="mt-6 flex max-w-xl items-center gap-2.5 rounded-full border-[1.5px] border-[#171512]/10 bg-white py-3 pl-4.5 pr-4 shadow-sm transition focus-within:border-[#556b2f] focus-within:ring-4 focus-within:ring-[#556b2f]/15">
-          <Search className="h-4.5 w-4.5 shrink-0 text-[#6f6a5e]" aria-hidden />
+        <label className="mt-6 flex max-w-xl items-center gap-2.5 rounded-full border-[1.5px] border-[#2e2822]/10 bg-white py-3 pl-4.5 pr-4 shadow-sm transition focus-within:border-[#8a7a5c] focus-within:ring-4 focus-within:ring-[#8a7a5c]/15">
+          <Search className="h-4.5 w-4.5 shrink-0 text-[#8a8172]" aria-hidden />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search city or store — Karachi, New York…"
-            className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#a39a86]"
+            className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#b3a98f]"
             aria-label="Search stores"
           />
         </label>
@@ -104,12 +104,12 @@ export default function Stores() {
         <div className="mt-6 grid gap-4 lg:grid-cols-[420px_1fr]">
           <section aria-label="Store list" className="space-y-3">
             {visible.length === 0 ? (
-              <div className="rounded-3xl bg-white px-6 py-10 text-center ring-1 ring-[#171512]/5">
-                <p className="font-bold text-[#171512]">No stores match “{query}”</p>
+              <div className="rounded-3xl bg-white px-6 py-10 text-center ring-1 ring-[#2e2822]/5">
+                <p className="font-bold text-[#2e2822]">No stores match “{query}”</p>
                 <button
                   type="button"
                   onClick={() => setQuery("")}
-                  className="mt-3 text-sm font-bold text-[#556b2f] underline underline-offset-4"
+                  className="mt-3 text-sm font-bold text-[#8a7a5c] underline underline-offset-4"
                 >
                   Show all stores
                 </button>
@@ -123,24 +123,24 @@ export default function Stores() {
                     key={store.name}
                     className={`rounded-3xl bg-white p-5 ring-1 transition ${
                       active
-                        ? "shadow-[0_16px_36px_-16px_rgba(23,21,18,0.3)] ring-2 ring-[#556b2f]"
-                        : "shadow-[0_12px_32px_-18px_rgba(23,21,18,0.25)] ring-[#171512]/5"
+                        ? "shadow-[0_16px_36px_-16px_rgba(46,40,34,0.3)] ring-2 ring-[#8a7a5c]"
+                        : "shadow-[0_12px_32px_-18px_rgba(46,40,34,0.25)] ring-[#2e2822]/5"
                     }`}
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <h2 className="font-bold leading-snug text-[#171512]">{store.name}</h2>
+                      <h2 className="font-bold leading-snug text-[#2e2822]">{store.name}</h2>
                       <span
                         className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-extrabold uppercase tracking-wide ${
-                          open ? "bg-[#ece7da] text-[#171512]" : "bg-[#fdecec] text-[#b3261e]"
+                          open ? "bg-[#f3ecdd] text-[#2e2822]" : "bg-[#fdecec] text-[#b3261e]"
                         }`}
                       >
                         {nowHour === null ? "Hours" : open ? "Open now" : "Closed"}
                       </span>
                     </div>
-                    <p className="mt-1.5 flex items-start gap-1.5 text-sm text-[#6f6a5e]">
+                    <p className="mt-1.5 flex items-start gap-1.5 text-sm text-[#8a8172]">
                       <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {store.address}
                     </p>
-                    <p className="mt-1 flex items-center gap-1.5 text-sm text-[#6f6a5e]">
+                    <p className="mt-1 flex items-center gap-1.5 text-sm text-[#8a8172]">
                       <Clock className="h-4 w-4 shrink-0" aria-hidden />
                       {formatHour(store.opens)} – {formatHour(store.closes)} daily
                     </p>
@@ -150,8 +150,8 @@ export default function Stores() {
                         onClick={() => setSelected(store)}
                         className={`flex-1 rounded-full py-2.5 text-[13px] font-bold transition ${
                           active
-                            ? "bg-[#171512] text-white"
-                            : "bg-[#efe9db] text-[#171512] hover:bg-[#ece7da]"
+                            ? "bg-[#2e2822] text-white"
+                            : "bg-[#f5eedd] text-[#2e2822] hover:bg-[#f3ecdd]"
                         }`}
                       >
                         {active ? "Showing on map" : "Show on map"}
@@ -160,7 +160,7 @@ export default function Stores() {
                         href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(store.mapQuery)}`}
                         target="_blank"
                         rel="noreferrer"
-                        className="inline-flex items-center gap-1.5 rounded-[3px] bg-[#171512] px-4 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#556b2f]"
+                        className="inline-flex items-center gap-1.5 rounded-full bg-[#2e2822] px-4 py-2.5 text-[13px] font-bold text-white transition hover:bg-[#8a7a5c]"
                       >
                         <Navigation className="h-3.5 w-3.5" aria-hidden /> Directions
                       </a>
@@ -173,7 +173,7 @@ export default function Stores() {
 
           <section
             aria-label={`Map of ${selected.name}`}
-            className="min-h-[420px] overflow-hidden rounded-[2rem] bg-white shadow-[0_12px_32px_-18px_rgba(23,21,18,0.25)] ring-1 ring-[#171512]/5 lg:sticky lg:top-24 lg:h-[640px]"
+            className="min-h-[420px] overflow-hidden rounded-[2rem] bg-white shadow-[0_12px_32px_-18px_rgba(46,40,34,0.25)] ring-1 ring-[#2e2822]/5 lg:sticky lg:top-24 lg:h-[640px]"
           >
             <iframe
               key={selected.name}
