@@ -115,7 +115,7 @@ export default function Header() {
         <input
           type="search"
           autoFocus={autoFocus}
-          placeholder="Search shoes, collections…"
+          placeholder="Search shoes…"
           value={searchQuery}
           onChange={(event) => setSearchQuery(event.target.value)}
           className="w-full bg-transparent text-sm text-[#171512] outline-none placeholder:text-[#6f6a5e]"
@@ -202,7 +202,7 @@ export default function Header() {
       <div className="hidden bg-[#171512] text-[#f4f1ea] sm:block">
         <div className="mx-auto flex h-9 max-w-[1440px] items-center justify-between px-6 lg:px-12">
           <Link href="/" aria-label="Nike home" className="transition hover:opacity-60">
-            <Image src="/assets/Vector.png" alt="" width={20} height={20} />
+            <Image src="/assets/Vector.png" alt="" width={20} height={20} className="invert" />
           </Link>
           <nav className="flex items-center text-xs font-medium" aria-label="Utility">
             {utilityLinks.map((link, index) => (
@@ -246,7 +246,7 @@ export default function Header() {
           </nav>
 
           <div className="ml-auto flex items-center gap-1 lg:ml-0">
-            <div className="hidden w-44 transition-all duration-300 focus-within:w-64 xl:block">
+            <div className="hidden w-52 transition-all duration-300 focus-within:w-72 xl:block">
               {searchBox()}
             </div>
             <button

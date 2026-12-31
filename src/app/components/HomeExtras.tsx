@@ -17,14 +17,14 @@ const BENEFITS = [
 
 export default function HomeExtras() {
   return (
-    <section className="mx-auto max-w-[1180px] px-4 pb-14 sm:px-6">
+    <section className="mx-auto max-w-[1440px] px-4 pb-14 sm:px-8 lg:px-12">
       <Reveal>
         <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
           {CATEGORIES.map((c) => (
             <Link
               key={c.href}
               href={c.href}
-              className="group rounded-[4px] bg-white p-5  ring-1 ring-[#171512]/5 transition hover:-translate-y-1"
+              className="group border-t-2 border-[#171512] bg-transparent py-5 transition hover:bg-white/50"
             >
               <span className="display-type block text-xl text-[#171512]">{c.label}</span>
               <span className="mt-1 block text-[13px] text-[#6f6a5e]">{c.hint}</span>
@@ -40,7 +40,7 @@ export default function HomeExtras() {
         <div className="mt-4 grid gap-3 rounded-[4px] bg-[#171512] p-6 text-white sm:grid-cols-3 sm:p-8">
           {BENEFITS.map((b) => (
             <div key={b.title} className="flex gap-3.5">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-[#d7e94a]">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-[#f4f1ea]">
                 <b.icon className="h-5 w-5" aria-hidden />
               </span>
               <span>

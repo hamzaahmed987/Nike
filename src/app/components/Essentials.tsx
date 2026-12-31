@@ -82,7 +82,7 @@ export default function Essentials() {
                   <ArrowUpRight className="h-5 w-5" aria-hidden />
                 </span>
                 <div className="absolute inset-x-0 bottom-0 p-4 sm:p-6">
-                  <span className="inline-block rounded-full bg-white px-3 py-1.5 text-[13px] font-semibold text-[#171512] sm:px-4 sm:py-2 sm:text-sm">
+                  <span className="display-type text-2xl text-white sm:text-3xl">
                     {collection.label}
                   </span>
                   <p className="mt-2 line-clamp-1 text-xs font-medium text-white/90 sm:mt-3 sm:text-sm">{collection.caption}</p>

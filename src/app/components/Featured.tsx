@@ -46,7 +46,7 @@ export default function Featured() {
               <p className="mt-2 line-clamp-2 max-w-lg text-sm text-white/85 sm:mt-4 sm:line-clamp-none sm:text-lg">
                 Because everyone should know the feeling of running in that perfect pair.
               </p>
-              <span className="btn-shine mt-4 inline-flex items-center gap-2 rounded-full bg-white px-5 py-2.5 text-[13px] sm:mt-7 sm:px-7 sm:py-3.5 sm:text-sm font-semibold text-[#171512] transition group-hover:bg-[#d7e94a]">
+              <span className="btn-shine mt-4 inline-flex items-center gap-2 rounded-[3px] bg-white px-5 py-2.5 text-[13px] sm:mt-7 sm:px-7 sm:py-3.5 sm:text-sm font-semibold text-[#171512] transition group-hover:bg-[#556b2f] group-hover:text-white">
                 Find Your Shoes
                 <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
               </span>

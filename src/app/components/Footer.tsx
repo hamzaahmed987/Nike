@@ -60,7 +60,7 @@ export default function Footer() {
           </div>
           <Link
             href="/JoinUs"
-            className="btn-shine group inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#171512] sm:px-7 sm:py-3.5 transition hover:bg-[#d7e94a] active:scale-95"
+            className="btn-shine group inline-flex shrink-0 items-center gap-2 rounded-[3px] bg-white px-6 py-3 text-sm font-semibold text-[#171512] sm:px-7 sm:py-3.5 transition hover:bg-[#556b2f] hover:text-white active:scale-95"
           >
             Become a Member
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
@@ -104,7 +104,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={social.label}
-                  className="grid h-11 w-11 place-items-center rounded-full bg-white/10 transition hover:-translate-y-1 hover:bg-[#d7e94a] [&:hover_img]:invert-0"
+                  className="grid h-11 w-11 place-items-center rounded-full bg-white/10 transition hover:-translate-y-1 hover:bg-[#556b2f] hover:text-white [&:hover_img]:invert-0"
                 >
                   <Image
                     src={social.src}

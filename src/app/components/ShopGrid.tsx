@@ -288,7 +288,7 @@ export default function ShopGrid({
                   return (
                     <article
                       key={product._id}
-                      className="group rounded-[4px] bg-white p-3  ring-1 ring-[#171512]/5 transition hover:-translate-y-1"
+                      className="group bg-transparent transition"
                     >
                       <div className="relative overflow-hidden rounded-[3px] bg-[#efe9db]">
                         <Link href={`/Products/${product._id}`} aria-label={product.productName}>
@@ -328,7 +328,7 @@ export default function ShopGrid({
                         </button>
                       </div>
                       <Link href={`/Products/${product._id}`}>
-                        <h3 className="mt-3 line-clamp-2 text-sm font-bold leading-snug text-[#171512]">
+                        <h3 className="mt-3 line-clamp-2 min-h-[2.6em] text-sm font-bold leading-snug text-[#171512]">
                           {product.productName}
                         </h3>
                       </Link>

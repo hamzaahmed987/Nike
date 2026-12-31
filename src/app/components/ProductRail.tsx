@@ -160,7 +160,7 @@ export default function ProductRail({
               return (
                 <article
                   key={product._id}
-                  className="product-card group rounded-[4px] bg-white p-2.5  ring-1 ring-[#171512]/5 sm:rounded-[4px] sm:p-3 w-[58vw] max-w-[240px] shrink-0 snap-start sm:w-[300px] sm:max-w-[320px] lg:w-[calc((100%-4.5rem)/4)] lg:max-w-none"
+                  className="product-card group bg-transparent w-[58vw] max-w-[240px] shrink-0 snap-start sm:w-[300px] sm:max-w-[320px] lg:w-[calc((100%-4.5rem)/4)] lg:max-w-none"
                 >
                   <div className="product-media relative aspect-square overflow-hidden rounded-[3px] bg-[#efe9db] sm:rounded-[3px]">
                     <Link href={`/Products/${product._id}`} aria-label={`View ${product.name}`}>
