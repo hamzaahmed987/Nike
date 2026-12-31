@@ -4,6 +4,7 @@ import Featured from "./components/Featured";
 import Gear from "./components/Gear";
 import HeroSection from "./components/HeroSection";
 import Stan from "./components/Stan";
+import HomeExtras from "./components/HomeExtras";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <Gear />
       <Stan />
       <Essentials />
+      <HomeExtras />
     </main>
   );
 }

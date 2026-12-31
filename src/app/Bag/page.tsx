@@ -1,111 +1,196 @@
-"use client"
-import Recommendation from "../components/Recommendation";
-import Link from "next/link";
-import { useCart } from "../components/CartContext";
+"use client";
+
 import Image from "next/image";
+import Link from "next/link";
+import { Heart, Minus, Plus, ShoppingBag, Trash2, Truck } from "lucide-react";
+import Recommendation from "../components/Recommendation";
+import { useCart } from "../components/CartContext";
+import { useWishList } from "../components/WishList";
+
+const FREE_DELIVERY_MIN = 10000;
+const DELIVERY_FEE = 499;
 
 export default function Bag() {
-  const { cart, removeFromCart, updateCartItemQuantity } = useCart();
+  const { cart, removeFromCart, updateCartItemQuantity, addToCart } = useCart();
+  const { wishList, removeFromWishList } = useWishList();
   const subtotal = cart.reduce((total, item) => total + item.price * item.quantity, 0);
+  const delivery = cart.length === 0 || subtotal >= FREE_DELIVERY_MIN ? 0 : DELIVERY_FEE;
+  const awayFromFree = FREE_DELIVERY_MIN - subtotal;
 
-    return (
-      <div className="min-h-screen bg-[#FFFFFF]">
-        {/* Container */}
-        <div className="max-w-7xl mx-auto px-4 py-8  grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Bag Section */}
-          <div className="lg:col-span-2 bg-[#FFFFFF] p-6">
-            {/* Free Delivery Banner */}
-            <div className="bg-gray-100 p-4 mb-6 rounded-md text-sm">
-              <span>Free Delivery</span> applies to orders of ₹10,000 or more.{" "}
-              <a href="#" className="text-[#111111] underline">
-                View details
-              </a>
-            </div>
-  
-            {/* Bag Items */}
-            <h2 className="text-lg font-bold mb-2">Your Cart</h2>
-            <div className="space-y-8">
-            {cart.length === 0 ? (
-            <div className="flex w-full h-screen  items-center justify-center bg-gray-100 ">
-            <h1 className="text-4xl font-bold text-red-600 bg-white px-8 py-4 rounded-lg shadow-lg">
-      Cart is Empty
-    </h1>
-          </div>
-        ) : (
-          <div className="space-y-8">
-            {cart.map((item) => (
-              <div key={item.id} className="flex gap-4">
-                <img
-                  src={item.imageUrl}
-                  alt={item.name}
-                  className="w-24 h-24 object-cover rounded-md border"
-                />
-                <div className="flex-1">
-                  <h3 className="font-semibold">{item.name}</h3>
-                  <p>Price: ₹{item.price}</p>
-                  <div className="flex items-center space-x-4">
-                        <button
-                          className="px-2 py-1 bg-gray-200 rounded-full text-black font-semibold"
-                          onClick={() => updateCartItemQuantity(item.id, item.quantity - 1)}
-                          disabled={item.quantity <= 1}
-                        >
-                          -
-                        </button>
-                        <p>Quantity: {item.quantity}</p>
-                        <button
-                          className="px-2 py-1 bg-gray-200 rounded-full text-black font-semibold"
-                          onClick={() => updateCartItemQuantity(item.id, item.quantity + 1)}
-                        >
-                          +
-                        </button>
-                      </div>
-                  <button
-                    className="text-red-500 mt-2"
-                    onClick={() => removeFromCart(item.id)}
-                  >
-                    Remove
-                  </button>
-                </div>
-              </div>
-            ))}
-          </div>
-        )}
-</div>
+  return (
+    <main className="bg-[#f4f8f7]">
+      <div className="mx-auto max-w-[1180px] px-4 py-8 sm:px-6 lg:py-10">
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#0b5a49]">Your Bag</p>
+        <h1 className="display-type mt-1 text-3xl text-[#0f2422] sm:text-4xl">
+          {cart.length === 0 ? "Your bag is empty" : "Review your bag"}
+        </h1>
 
-  
-            {/* Favourites Section */}
-            <h3 className="text-lg font-bold mt-12">Favourites</h3>
-            <p className="text-gray-500">There are no items saved to your favourites.</p>
-          </div>
-  
-          {/* Summary Section */}
-          <div className="bg-[#FFFFFF] p-6">
-            <h2 className="text-lg font-bold mb-6">Summary</h2>
-            <div className="space-y-4 text-sm">
-              <div className="flex justify-between">
-                <span>Subtotal:</span>
-                <span>Rs {subtotal.toLocaleString()}</span>
-              </div>
-              <div className="flex justify-between">
-                <span>Estimated Delivery & Handling:</span>
-                <span>Free</span>
-              </div>
-            </div>
-            <hr className="my-4" />
-            <div className="flex justify-between text-lg font-bold">
-              <span>Total:</span>
-              <span>Rs {subtotal.toLocaleString()}</span>
-            </div>
-            <Link href={"/CheckOut"}>
-            <button className="w-full mt-6 bg-black text-white py-3 rounded-3xl font-medium">
-              Member Checkout
-            </button>
+        {cart.length === 0 ? (
+          <div className="mt-8 rounded-[2rem] bg-white px-6 py-14 text-center shadow-[0_12px_32px_-18px_rgba(15,36,34,0.25)] ring-1 ring-[#0f2422]/5">
+            <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#e6f5f1] text-[#083f34]">
+              <ShoppingBag className="h-7 w-7" aria-hidden />
+            </span>
+            <p className="display-type mt-4 text-2xl text-[#0f2422]">Nothing here yet</p>
+            <p className="mx-auto mt-1.5 max-w-[42ch] text-sm text-[#5f716e]">
+              Your bag is saved on this device, so what you add will still be here when you come back.
+            </p>
+            <Link
+              href="/Products"
+              className="mt-6 inline-block rounded-full bg-[#0f2422] px-7 py-3.5 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#083f34]"
+            >
+              Start shopping
             </Link>
           </div>
-        </div>
-  
-        {/* Recommendations */}
-        <Recommendation/>
+        ) : (
+          <div className="mt-8 grid gap-4 lg:grid-cols-[1fr_360px]">
+            <section className="rounded-[2rem] bg-white p-5 shadow-[0_12px_32px_-18px_rgba(15,36,34,0.25)] ring-1 ring-[#0f2422]/5 sm:p-6" aria-label="Bag items">
+              <div className="mb-5 flex items-start gap-3 rounded-2xl bg-[#e6f5f1] px-4 py-3.5 text-sm text-[#083f34]">
+                <Truck className="mt-0.5 h-4.5 w-4.5 shrink-0" aria-hidden />
+                {delivery === 0 ? (
+                  <p><strong>Free delivery unlocked.</strong> Your order ships free.</p>
+                ) : (
+                  <p>
+                    Add <strong>₹ {awayFromFree.toLocaleString("en-IN")}</strong> more for free
+                    delivery (free over ₹ {FREE_DELIVERY_MIN.toLocaleString("en-IN")}).
+                  </p>
+                )}
+              </div>
+              <ul className="divide-y divide-[#0f2422]/5">
+                {cart.map((item) => (
+                  <li key={item.id + item.name} className="flex gap-4 py-4 first:pt-0 last:pb-0">
+                    {item.imageUrl && (
+                      <Image
+                        src={item.imageUrl}
+                        alt={item.name}
+                        width={112}
+                        height={112}
+                        className="h-24 w-24 shrink-0 rounded-2xl bg-[#eef5f1] object-cover sm:h-28 sm:w-28"
+                      />
+                    )}
+                    <div className="min-w-0 flex-1">
+                      <h3 className="font-bold leading-snug text-[#0f2422]">{item.name}</h3>
+                      <p className="mt-0.5 text-sm text-[#5f716e]">
+                        ₹ {item.price.toLocaleString("en-IN")} each
+                      </p>
+                      <div className="mt-3 flex flex-wrap items-center gap-3">
+                        <div className="flex items-center rounded-full ring-1 ring-[#0f2422]/15">
+                          <button
+                            type="button"
+                            aria-label="Decrease quantity"
+                            onClick={() => updateCartItemQuantity(item.id, item.quantity - 1)}
+                            disabled={item.quantity <= 1}
+                            className="grid h-9 w-9 place-items-center rounded-l-full transition hover:bg-[#eef5f1] disabled:opacity-40"
+                          >
+                            <Minus className="h-4 w-4" />
+                          </button>
+                          <span className="w-7 text-center text-sm font-extrabold">{item.quantity}</span>
+                          <button
+                            type="button"
+                            aria-label="Increase quantity"
+                            onClick={() => updateCartItemQuantity(item.id, item.quantity + 1)}
+                            className="grid h-9 w-9 place-items-center rounded-r-full transition hover:bg-[#eef5f1]"
+                          >
+                            <Plus className="h-4 w-4" />
+                          </button>
+                        </div>
+                        <button
+                          type="button"
+                          onClick={() => removeFromCart(item.id)}
+                          className="inline-flex items-center gap-1.5 text-sm font-semibold text-[#b3261e] hover:underline"
+                        >
+                          <Trash2 className="h-4 w-4" aria-hidden /> Remove
+                        </button>
+                      </div>
+                    </div>
+                    <p className="shrink-0 font-extrabold text-[#0f2422]">
+                      ₹ {(item.price * item.quantity).toLocaleString("en-IN")}
+                    </p>
+                  </li>
+                ))}
+              </ul>
+            </section>
+
+            <aside className="h-fit rounded-[2rem] bg-white p-6 shadow-[0_12px_32px_-18px_rgba(15,36,34,0.25)] ring-1 ring-[#0f2422]/5" aria-label="Order summary">
+              <h2 className="display-type text-xl text-[#0f2422]">Summary</h2>
+              <dl className="mt-4 space-y-2.5 text-sm">
+                <div className="flex justify-between">
+                  <dt className="text-[#5f716e]">Subtotal</dt>
+                  <dd className="font-semibold">₹ {subtotal.toLocaleString("en-IN")}</dd>
+                </div>
+                <div className="flex justify-between">
+                  <dt className="text-[#5f716e]">Delivery</dt>
+                  <dd className="font-semibold">{delivery === 0 ? "Free" : `₹ ${delivery.toLocaleString("en-IN")}`}</dd>
+                </div>
+              </dl>
+              <div className="mt-4 flex justify-between border-t border-[#0f2422]/10 pt-4 text-lg font-extrabold text-[#0f2422]">
+                <span>Total</span>
+                <span>₹ {(subtotal + delivery).toLocaleString("en-IN")}</span>
+              </div>
+              <Link
+                href="/CheckOut"
+                className="btn-shine mt-5 block rounded-full bg-[#0f2422] py-3.5 text-center font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#083f34]"
+              >
+                Checkout
+              </Link>
+              <Link href="/Products" className="mt-3 block text-center text-sm font-bold text-[#0b5a49] hover:underline">
+                Continue shopping
+              </Link>
+            </aside>
+          </div>
+        )}
+
+        {wishList.length > 0 && (
+          <section className="mt-10">
+            <h2 className="display-type flex items-center gap-2 text-2xl text-[#0f2422]">
+              <Heart className="h-6 w-6 fill-[#d64545] text-[#d64545]" aria-hidden /> Favourites
+            </h2>
+            <div className="mt-4 grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+              {wishList.map((item) => (
+                <article key={item.id} className="rounded-3xl bg-white p-3 ring-1 ring-[#0f2422]/5">
+                  <Link href={`/Products/${item.id}`}>
+                    {item.imageUrl && (
+                      <Image
+                        src={item.imageUrl}
+                        alt={item.name}
+                        width={400}
+                        height={400}
+                        className="aspect-square w-full rounded-2xl bg-[#eef5f1] object-cover"
+                      />
+                    )}
+                    <h3 className="mt-3 line-clamp-2 text-sm font-bold text-[#0f2422]">{item.name}</h3>
+                  </Link>
+                  <p className="mt-1 text-sm font-extrabold">₹ {item.price.toLocaleString("en-IN")}</p>
+                  <div className="mt-3 flex gap-2">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        addToCart({ ...item, quantity: 1 });
+                        removeFromWishList(item.id);
+                      }}
+                      className="flex-1 rounded-full bg-[#0f2422] py-2.5 text-[13px] font-bold text-white transition hover:bg-[#083f34]"
+                    >
+                      Move to Bag
+                    </button>
+                    <button
+                      type="button"
+                      aria-label={`Remove ${item.name} from favourites`}
+                      onClick={() => removeFromWishList(item.id)}
+                      className="grid w-10 place-items-center rounded-full ring-1 ring-[#0f2422]/15 transition hover:bg-[#fdecec]"
+                    >
+                      <Trash2 className="h-4 w-4 text-[#b3261e]" />
+                    </button>
+                  </div>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
+
+        <section className="mt-12">
+          <h2 className="display-type text-2xl text-[#0f2422]">You may also like</h2>
+          <Recommendation />
+        </section>
       </div>
-    );
-  }
+    </main>
+  );
+}

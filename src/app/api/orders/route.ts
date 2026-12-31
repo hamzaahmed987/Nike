@@ -42,8 +42,13 @@ export async function POST(request: Request) {
       address: String(customer.address ?? "").slice(0, 300),
     },
     items,
-    total: items.reduce((sum, i) => sum + i.price * i.quantity, 0),
+    deliveryFee: 0,
+    total: 0,
   };
+
+  const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
+  order.deliveryFee = subtotal >= 10000 ? 0 : 499;
+  order.total = subtotal + order.deliveryFee;
 
   try {
     const stored = await appendOrder(order);

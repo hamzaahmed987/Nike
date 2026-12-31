@@ -16,7 +16,7 @@ const COLUMNS = [
   {
     title: "GET HELP",
     links: [
-      { label: "Order Status", href: "/Order-Tracking", strong: false },
+      { label: "Order Status", href: "/Order-Tracking/track", strong: false },
       { label: "Delivery", href: "/Help", strong: false },
       { label: "Returns", href: "/Help", strong: false },
       { label: "Payment Options", href: "/Help", strong: false },

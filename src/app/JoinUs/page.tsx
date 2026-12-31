@@ -1,124 +1,188 @@
-import React from 'react'
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useState } from "react";
+import { CheckCircle2, Eye, EyeOff } from "lucide-react";
+import AuthShell, { authInputClass } from "../components/AuthShell";
+import { saveMember } from "@/lib/member";
 
 export default function JoinUs() {
-  return (
-    <div className="flex items-center justify-center min-h-screen bg-[#FFFFFF]">
-    <div className="w-[380px] max-w-lg p-8 bg-[#FFFFFF]">
-      <div className="text-center mb-6">
-        <img
-          src="/assets/Nike.png"
-          alt="Nike Logo"
-          className="mx-auto w-16 h-16"
-        />
-      </div>
-      <h1 className="text-xl font-semibold text-center text-gray-800">
-        BECOME A NIKE MEMBER
-      </h1>
-      <p className="text-sm text-center text-gray-600 mt-2">
-        Create your Nike Member profile and get first access to the very best
-        of Nike products, inspiration, and community.
-      </p>
-      <form className="mt-6">
-        <div className="mb-4">
-          <input
-            type="email"
-            placeholder="Email address"
-            className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800"
-            required
-          />
-        </div>
-        <div className="mb-4">
-          <input
-            type="password"
-            placeholder="Password"
-            className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800"
-            required
-          />
-        </div>
-        <div className="mb-4">
-          <input
-            type="text"
-            placeholder="First Name"
-            className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800"
-            required
-          />
-        </div>
-        <div className="mb-4">
-          <input
-            type="text"
-            placeholder="Last Name"
-            className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800"
-            required
-          />
-        </div>
-        <div className="mb-4">
-          <input
-            type="date"
-            className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800"
-            required
-          />
-          <p className="text-xs text-gray-500 mt-1">
-            Get a Nike Member Reward every year on your Birthday.
+  const router = useRouter();
+  const [form, setForm] = useState({
+    firstName: "",
+    lastName: "",
+    email: "",
+    password: "",
+    country: "Pakistan",
+    gender: "",
+    emails: true,
+  });
+  const [show, setShow] = useState(false);
+  const [error, setError] = useState("");
+  const [done, setDone] = useState(false);
+
+  function submit(event: React.FormEvent) {
+    event.preventDefault();
+    setError("");
+    if (!form.firstName.trim() || !form.lastName.trim()) {
+      setError("Please add your first and last name.");
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email.trim())) {
+      setError("Enter a valid email address.");
+      return;
+    }
+    if (form.password.length < 8) {
+      setError("Password must be at least 8 characters.");
+      return;
+    }
+    saveMember({
+      firstName: form.firstName.trim(),
+      lastName: form.lastName.trim(),
+      email: form.email.trim(),
+      country: form.country,
+      joinedAt: new Date().toISOString(),
+    });
+    setDone(true);
+    setTimeout(() => router.push("/Products"), 1400);
+  }
+
+  if (done) {
+    return (
+      <AuthShell eyebrow="Join Us" title="You're in" description="Your member profile is saved on this device.">
+        <div className="mt-8 text-center">
+          <span className="mx-auto grid h-16 w-16 place-items-center rounded-full bg-[#e6f5f1] text-[#0b5a49]">
+            <CheckCircle2 className="h-8 w-8" aria-hidden />
+          </span>
+          <p className="mt-4 font-bold text-[#0f2422]">
+            Welcome, {form.firstName}. Taking you to the shop…
           </p>
         </div>
-        <div className="mb-4">
-          <select
-            className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800"
+      </AuthShell>
+    );
+  }
+
+  const field = (
+    name: "firstName" | "lastName" | "email",
+    label: string,
+    placeholder: string,
+    type = "text",
+    autoComplete = "off",
+  ) => (
+    <div>
+      <label htmlFor={`join-${name}`} className="text-sm font-bold text-[#0f2422]">{label}</label>
+      <input
+        id={`join-${name}`}
+        type={type}
+        autoComplete={autoComplete}
+        placeholder={placeholder}
+        value={form[name]}
+        onChange={(e) => setForm({ ...form, [name]: e.target.value })}
+        required
+        className={authInputClass}
+      />
+    </div>
+  );
+
+  return (
+    <AuthShell
+      eyebrow="Join Us"
+      title="Become a member"
+      description="First access to drops, faster checkout, and favourites that stay saved."
+    >
+      <form onSubmit={submit} className="mt-7">
+        <div className="grid gap-4 sm:grid-cols-2">
+          {field("firstName", "First name", "Hamza", "text", "given-name")}
+          {field("lastName", "Last name", "Ahmed", "text", "family-name")}
+        </div>
+        <div className="mt-4">{field("email", "Email", "you@example.com", "email", "email")}</div>
+
+        <label htmlFor="join-password" className="mt-4 block text-sm font-bold text-[#0f2422]">
+          Password
+        </label>
+        <div className="relative">
+          <input
+            id="join-password"
+            type={show ? "text" : "password"}
+            autoComplete="new-password"
+            placeholder="At least 8 characters"
+            value={form.password}
+            onChange={(e) => setForm({ ...form, password: e.target.value })}
             required
-          >
-            <option value="" disabled selected>
-              Select Country/Region
-            </option>
-            <option value="India">India</option>
-            <option value="USA">USA</option>
-            <option value="Canada">Canada</option>
-          </select>
-        </div>
-        <div className="flex items-center gap-4 mb-4">
+            className={`${authInputClass} pr-12`}
+          />
           <button
             type="button"
-            className="flex-1 py-2 border rounded-md text-center hover:bg-gray-100"
+            onClick={() => setShow(!show)}
+            aria-label={show ? "Hide password" : "Show password"}
+            className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/3 place-items-center rounded-full bg-[#e6f5f1] text-[#083f34]"
           >
-            Male
-          </button>
-          <button
-            type="button"
-            className="flex-1 py-2 border rounded-md text-center hover:bg-gray-100"
-          >
-            Female
+            {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
         </div>
-        <div className="mb-4">
-          <label className="flex items-center text-gray-600 text-sm">
-            <input type="checkbox" className="mr-2 rounded" />
-            Sign up for emails to get updates from Nike on products, offers,
-            and your Member benefits.
-          </label>
+
+        <label htmlFor="join-country" className="mt-4 block text-sm font-bold text-[#0f2422]">
+          Country / Region
+        </label>
+        <select
+          id="join-country"
+          value={form.country}
+          onChange={(e) => setForm({ ...form, country: e.target.value })}
+          className={authInputClass}
+        >
+          {["Pakistan", "India", "UAE", "USA", "Canada", "UK"].map((c) => (
+            <option key={c} value={c}>{c}</option>
+          ))}
+        </select>
+
+        <div className="mt-4 grid grid-cols-2 gap-2" role="group" aria-label="Gender (optional)">
+          {["Male", "Female"].map((g) => (
+            <button
+              key={g}
+              type="button"
+              aria-pressed={form.gender === g}
+              onClick={() => setForm({ ...form, gender: form.gender === g ? "" : g })}
+              className={`rounded-full py-3 text-sm font-bold transition ${
+                form.gender === g
+                  ? "bg-[#083f34] text-white"
+                  : "bg-white text-[#0f2422] ring-1 ring-[#0f2422]/15 hover:ring-[#0b5a49]"
+              }`}
+            >
+              {g}
+            </button>
+          ))}
         </div>
-        <p className="text-xs text-gray-500 mb-6 text-center">
-          By creating an account, you agree to Nike&apos;s{" "}
-          <a href="#" className="underline">
-            Privacy Policy
-          </a>{" "}
-          and{" "}
-          <a href="#" className="underline">
-            Terms of Use
-          </a>.
-        </p>
+
+        <label className="mt-5 flex cursor-pointer items-start gap-2.5 text-sm text-[#3d5550]">
+          <input
+            type="checkbox"
+            checked={form.emails}
+            onChange={(e) => setForm({ ...form, emails: e.target.checked })}
+            className="mt-0.5 h-4 w-4 accent-[#0b5a49]"
+          />
+          Email me about new drops, offers and member benefits.
+        </label>
+
+        {error && (
+          <p role="alert" className="mt-4 rounded-2xl bg-[#fdecec] px-4 py-3 text-sm font-semibold text-[#b3261e]">
+            {error}
+          </p>
+        )}
+
         <button
           type="submit"
-          className="w-full bg-black text-white py-2 rounded-md hover:bg-gray-800"
+          className="btn-shine mt-6 w-full rounded-full bg-[#0f2422] py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#083f34] active:scale-[0.99]"
         >
           Join Us
         </button>
+        <p className="mt-5 text-center text-sm text-[#5f716e]">
+          Already a member?{" "}
+          <Link href="/SignIn" className="font-bold text-[#0b5a49] hover:underline">
+            Sign In
+          </Link>
+        </p>
       </form>
-      <p className="mt-6 text-center text-sm text-gray-600">
-        Already a Member?{" "}
-        <a href="#" className="text-black font-medium hover:underline">
-          Sign In
-        </a>
-      </p>
-    </div>
-  </div>
-  )
+    </AuthShell>
+  );
 }

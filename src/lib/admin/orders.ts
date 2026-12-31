@@ -25,6 +25,7 @@ export type Order = {
     address: string;
   };
   items: OrderItem[];
+  deliveryFee?: number;
   total: number;
 };
 

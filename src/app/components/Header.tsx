@@ -7,6 +7,7 @@ import { Heart, Menu, Search, ShoppingBag, X } from "lucide-react";
 import { client } from "@/sanity/lib/client";
 import { useCart } from "./CartContext";
 import { useWishList } from "./WishList";
+import { signedInMember, signOutMember, type Member } from "@/lib/member";
 
 type SearchProduct = {
   _id: string;
@@ -28,8 +29,6 @@ const NAV_LINKS = [
 const UTILITY_LINKS = [
   { label: "Find a Store", href: "/Stores" },
   { label: "Help", href: "/Help" },
-  { label: "Join Us", href: "/JoinUs" },
-  { label: "Sign In", href: "/SignIn" },
 ];
 
 export default function Header() {
@@ -40,6 +39,20 @@ export default function Header() {
   const [products, setProducts] = useState<SearchProduct[]>([]);
   const searchRef = useRef<HTMLDivElement>(null);
 
+  const [member, setMember] = useState<Member | null>(null);
+  useEffect(() => {
+    const sync = () => setMember(signedInMember());
+    sync();
+    window.addEventListener("nike-member-change", sync);
+    return () => window.removeEventListener("nike-member-change", sync);
+  }, []);
+  const utilityLinks = member
+    ? [...UTILITY_LINKS, { label: `Hi, ${member.firstName}`, href: "/WishList" }]
+    : [
+        ...UTILITY_LINKS,
+        { label: "Join Us", href: "/JoinUs" },
+        { label: "Sign In", href: "/SignIn" },
+      ];
   const { cart } = useCart();
   const { wishList } = useWishList();
   const cartCount = cart.reduce((total, item) => total + item.quantity, 0);
@@ -195,7 +208,7 @@ export default function Header() {
             <Image src="/assets/Vector.png" alt="" width={20} height={20} />
           </Link>
           <nav className="flex items-center text-xs font-medium text-[#0f2422]" aria-label="Utility">
-            {UTILITY_LINKS.map((link, index) => (
+            {utilityLinks.map((link, index) => (
               <span key={link.href} className="flex items-center">
                 {index > 0 && <span className="mx-3 h-3 w-px bg-[#0b5a49]/70" aria-hidden />}
                 <Link href={link.href} className="transition hover:text-[#5f716e]">
@@ -291,11 +304,20 @@ export default function Header() {
               </Link>
             ))}
             <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#5f716e]">
-              {UTILITY_LINKS.map((link) => (
+              {utilityLinks.map((link) => (
                 <Link key={link.href} href={link.href} onClick={closeAll} className="hover:text-[#0f2422]">
                   {link.label}
                 </Link>
               ))}
+              {member && (
+                <button
+                  type="button"
+                  onClick={() => { signOutMember(); closeAll(); }}
+                  className="hover:text-[#0f2422]"
+                >
+                  Sign Out
+                </button>
+              )}
             </div>
           </nav>
         )}

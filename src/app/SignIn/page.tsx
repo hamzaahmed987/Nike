@@ -1,61 +1,136 @@
-import { Link } from "lucide-react";
-import React from "react";
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
+import { Eye, EyeOff } from "lucide-react";
+import AuthShell, { authInputClass } from "../components/AuthShell";
+import { getMember, signInMember, signedInMember, signOutMember } from "@/lib/member";
 
 export default function SignIn() {
-  return (
-    <div className="flex mt-2 justify-center mb-10 bg-[#FFFFFF]">
-      <div className="w-[90%] max-w-[380px] h-auto bg-[#FFFFFF] px-6">
-        <div className="text-center mb-3">
-          <img
-            src="/assets/Nike.png" 
-            alt="Nike Logo"
-            className="mx-auto w-16 h-16"
-          />
-        </div>
-        <h1 className="text-[18px] font-bold text-center text-[#111111]">
-          YOUR ACCOUNT <br/>FOR EVERYTHING <br/>NIKE
-        </h1>
-        <form className="mt-6">
-          <div className="mb-4">
-            <input
-              type="email"
-              placeholder="Email address"
-              className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800"
-              required
-            />
-          </div>
-          <div className="mb-4">
-            <input
-              type="password"
-              placeholder="Password"
-              className="w-full px-4 py-2 border rounded-md focus:outline-none focus:ring-2 focus:ring-gray-800"
-              required
-            />
-          </div>
-          <div className="flex items-center justify-between mb-4">
-            <label className="flex items-center">
-              <input type="checkbox" className="mr-2 rounded" />
-              <span className="text-gray-600 text-sm">Keep me signed in</span>
-            </label>
-            <a href="#" className="text-sm text-gray-600 hover:underline">
-              Forgotten your password?
-            </a>
-          </div>
-          <p className="text-[#38D8D8D] text-[12px] items-center p-4 text-center">By logging in, you agree to Nike&apos;s Privacy Policy and Terms of Use.</p>
-          <button
-            type="submit"
-            className="w-full bg-black text-white py-2 rounded-md hover:bg-gray-800"
+  const router = useRouter();
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [show, setShow] = useState(false);
+  const [error, setError] = useState("");
+  const [current, setCurrent] = useState<string | null>(null);
+
+  useEffect(() => {
+    const member = signedInMember();
+    if (member) setCurrent(`${member.firstName} ${member.lastName}`);
+  }, []);
+
+  function submit(event: React.FormEvent) {
+    event.preventDefault();
+    setError("");
+    if (!getMember()) {
+      setError("No member account on this device yet. Join Us first — it takes a minute.");
+      return;
+    }
+    const member = signInMember(email);
+    if (!member) {
+      setError("That email does not match the member account on this device.");
+      return;
+    }
+    router.push("/Products");
+  }
+
+  if (current) {
+    return (
+      <AuthShell
+        eyebrow="Sign In"
+        title={`Welcome back, ${current.split(" ")[0]}`}
+        description="You are already signed in on this device."
+      >
+        <div className="mt-7 space-y-3">
+          <Link
+            href="/Products"
+            className="block rounded-full bg-[#0f2422] py-3.5 text-center font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#083f34]"
           >
-            Sign In
+            Continue shopping
+          </Link>
+          <Link
+            href="/WishList"
+            className="block rounded-full bg-white py-3.5 text-center font-bold text-[#0f2422] ring-1 ring-[#0f2422]/15 transition hover:bg-[#eef5f1]"
+          >
+            My favourites
+          </Link>
+          <button
+            type="button"
+            onClick={() => {
+              signOutMember();
+              setCurrent(null);
+            }}
+            className="w-full py-2 text-sm font-bold text-[#b3261e] hover:underline"
+          >
+            Sign out
           </button>
-        </form>
-        <p className="mt-6 text-center text-sm text-gray-600">
-          Not a Member?{" "}
-          <Link href="JoinUs" className="text-black font-medium hover:underline">
+        </div>
+      </AuthShell>
+    );
+  }
+
+  return (
+    <AuthShell
+      eyebrow="Sign In"
+      title="Welcome back"
+      description="Sign in with the email you joined with on this device."
+    >
+      <form onSubmit={submit} className="mt-7">
+        <label htmlFor="signin-email" className="text-sm font-bold text-[#0f2422]">Email</label>
+        <input
+          id="signin-email"
+          type="email"
+          autoComplete="email"
+          placeholder="you@example.com"
+          value={email}
+          onChange={(e) => setEmail(e.target.value)}
+          required
+          className={authInputClass}
+        />
+        <label htmlFor="signin-password" className="mt-4 block text-sm font-bold text-[#0f2422]">
+          Password
+        </label>
+        <div className="relative">
+          <input
+            id="signin-password"
+            type={show ? "text" : "password"}
+            autoComplete="current-password"
+            placeholder="Your password"
+            value={password}
+            onChange={(e) => setPassword(e.target.value)}
+            required
+            className={`${authInputClass} pr-12`}
+          />
+          <button
+            type="button"
+            onClick={() => setShow(!show)}
+            aria-label={show ? "Hide password" : "Show password"}
+            className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/3 place-items-center rounded-full bg-[#e6f5f1] text-[#083f34]"
+          >
+            {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
+          </button>
+        </div>
+
+        {error && (
+          <p role="alert" className="mt-4 rounded-2xl bg-[#fdecec] px-4 py-3 text-sm font-semibold text-[#b3261e]">
+            {error}
+          </p>
+        )}
+
+        <button
+          type="submit"
+          className="btn-shine mt-6 w-full rounded-full bg-[#0f2422] py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#083f34] active:scale-[0.99]"
+        >
+          Sign In
+        </button>
+        <p className="mt-5 text-center text-sm text-[#5f716e]">
+          Not a member?{" "}
+          <Link href="/JoinUs" className="font-bold text-[#0b5a49] hover:underline">
             Join Us
           </Link>
         </p>
-      </div>
-    </div>
+      </form>
+    </AuthShell>
   );
 }

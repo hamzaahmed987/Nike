@@ -1,5 +1,5 @@
 "use client"
-import React, { createContext, useContext, useState, ReactNode } from "react";
+import React, { createContext, useContext, useEffect, useState, ReactNode } from "react";
 
 type WishListItem = {
   id: string;
@@ -19,6 +19,19 @@ const WishListContext = createContext<WishListContextType | undefined>(undefined
 
 export const WishListProvider = ({ children }: { children: ReactNode }) => {
   const [wishList, setWishList] = useState<WishListItem[]>([]);
+  const [hydrated, setHydrated] = useState(false);
+
+  useEffect(() => {
+    try {
+      const raw = localStorage.getItem("nike-wishlist");
+      if (raw) setWishList(JSON.parse(raw));
+    } catch {}
+    setHydrated(true);
+  }, []);
+
+  useEffect(() => {
+    if (hydrated) localStorage.setItem("nike-wishlist", JSON.stringify(wishList));
+  }, [wishList, hydrated]);
 
   const addToWishList = (item: WishListItem) => {
     setWishList((prevList) => {
