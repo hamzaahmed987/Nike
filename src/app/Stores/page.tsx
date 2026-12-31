@@ -86,12 +86,12 @@ export default function Stores() {
       <div className="mx-auto max-w-[1180px] px-4 py-8 sm:px-6 lg:py-10">
         <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#8a7a5c]">Stores</p>
         <h1 className="display-type mt-1 text-3xl text-[#2e2822] sm:text-4xl">Find a Nike store</h1>
-        <p className="mt-1.5 text-sm text-[#8a8172]">
+        <p className="mt-1.5 text-sm text-[#6e6455]">
           Search by city or store name. Open status uses your local time.
         </p>
 
         <label className="mt-6 flex max-w-xl items-center gap-2.5 rounded-full border-[1.5px] border-[#2e2822]/10 bg-white py-3 pl-4.5 pr-4 shadow-sm transition focus-within:border-[#8a7a5c] focus-within:ring-4 focus-within:ring-[#8a7a5c]/15">
-          <Search className="h-4.5 w-4.5 shrink-0 text-[#8a8172]" aria-hidden />
+          <Search className="h-4.5 w-4.5 shrink-0 text-[#6e6455]" aria-hidden />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -137,10 +137,10 @@ export default function Stores() {
                         {nowHour === null ? "Hours" : open ? "Open now" : "Closed"}
                       </span>
                     </div>
-                    <p className="mt-1.5 flex items-start gap-1.5 text-sm text-[#8a8172]">
+                    <p className="mt-1.5 flex items-start gap-1.5 text-sm text-[#6e6455]">
                       <MapPin className="mt-0.5 h-4 w-4 shrink-0" aria-hidden /> {store.address}
                     </p>
-                    <p className="mt-1 flex items-center gap-1.5 text-sm text-[#8a8172]">
+                    <p className="mt-1 flex items-center gap-1.5 text-sm text-[#6e6455]">
                       <Clock className="h-4 w-4 shrink-0" aria-hidden />
                       {formatHour(store.opens)} – {formatHour(store.closes)} daily
                     </p>

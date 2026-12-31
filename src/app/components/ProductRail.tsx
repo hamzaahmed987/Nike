@@ -140,7 +140,7 @@ export default function ProductRail({
       ) : products.length === 0 ? (
         <div className="rounded-[20px] bg-[#f1e9da] px-6 py-14 text-center">
           <p className="text-lg font-medium text-[#2e2822]">New styles are on the way.</p>
-          <p className="mt-1 text-sm text-[#8a8172]">Check back soon for the latest drop.</p>
+          <p className="mt-1 text-sm text-[#6e6455]">Check back soon for the latest drop.</p>
           <Link
             href={shopHref}
             className="btn-shine mt-6 inline-block rounded-full bg-[#8a7a5c] px-6 py-3 text-sm font-semibold text-white transition hover:bg-[#8a7a5c] active:scale-95"
@@ -206,7 +206,7 @@ export default function ProductRail({
 
                   <div className="px-0.5 pt-3 sm:px-1 sm:pt-4">
                     <div className="flex items-start justify-between gap-3">
-                      <h3 className="line-clamp-1 text-sm font-medium leading-snug text-[#2e2822] sm:line-clamp-none sm:text-base">
+                      <h3 className="line-clamp-1 text-sm font-medium leading-snug text-[#2e2822] sm:line-clamp-2 sm:min-h-[2.6em] sm:text-base">
                         <Link href={`/Products/${product._id}`} className="hover:underline underline-offset-4">
                           {product.name}
                         </Link>
@@ -218,7 +218,7 @@ export default function ProductRail({
                       )}
                     </div>
                     {product.category && (
-                      <p className="mt-0.5 line-clamp-1 text-xs capitalize text-[#8a8172] sm:mt-1 sm:text-sm">{product.category}</p>
+                      <p className="mt-0.5 line-clamp-1 text-xs capitalize text-[#6e6455] sm:mt-1 sm:text-sm">{product.category}</p>
                     )}
                   </div>
                 </article>

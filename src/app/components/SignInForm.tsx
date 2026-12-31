@@ -137,7 +137,7 @@ export default function SignInForm({ onSwitch, next }: { onSwitch?: () => void; 
         >
           {role === "seller" ? "Open Seller Centre" : "Sign In"}
         </button>
-        <p className="mt-5 text-center text-sm text-[#8a8172]">
+        <p className="mt-5 text-center text-sm text-[#6e6455]">
           Not a member?{" "}
           <button type="button" onClick={onSwitch} className="font-bold text-[#8a7a5c] hover:underline">
             Create account

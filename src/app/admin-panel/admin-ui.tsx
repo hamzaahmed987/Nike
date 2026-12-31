@@ -143,7 +143,7 @@ export function PageHeader({
       <h1 className="mt-1 font-[family-name:var(--font-admin-display)] text-3xl font-bold tracking-tight sm:text-4xl">
         {title}
       </h1>
-      {description && <p className="mt-1.5 max-w-[62ch] text-sm text-[#8a8172]">{description}</p>}
+      {description && <p className="mt-1.5 max-w-[62ch] text-sm text-[#6e6455]">{description}</p>}
     </div>
   );
 }
@@ -174,7 +174,7 @@ export function StatCard({
       <p className="mt-2 font-[family-name:var(--font-admin-display)] text-[26px] font-bold leading-none tracking-tight sm:text-3xl">
         {value}
       </p>
-      {hint && <p className="mt-1.5 text-xs text-[#8a8172]">{hint}</p>}
+      {hint && <p className="mt-1.5 text-xs text-[#6e6455]">{hint}</p>}
     </div>
   );
 }
@@ -183,7 +183,7 @@ export function EmptyState({ title, description }: { title: string; description:
   return (
     <div className="rounded-3xl bg-white px-6 py-12 text-center shadow-[0_12px_32px_-18px_rgba(46,40,34,0.25)] ring-1 ring-[#2e2822]/5">
       <p className="font-[family-name:var(--font-admin-display)] text-lg font-bold">{title}</p>
-      <p className="mx-auto mt-1.5 max-w-[46ch] text-sm text-[#8a8172]">{description}</p>
+      <p className="mx-auto mt-1.5 max-w-[46ch] text-sm text-[#6e6455]">{description}</p>
     </div>
   );
 }

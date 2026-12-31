@@ -58,7 +58,7 @@ export default async function AdminProducts() {
                     <p className="truncate font-[family-name:var(--font-admin-display)] text-[15px] font-bold">
                       {p.productName}
                     </p>
-                    <p className="text-[13px] text-[#8a8172]">
+                    <p className="text-[13px] text-[#6e6455]">
                       {p.category} · {formatPrice(p.price)} · {p.sold} sold
                     </p>
                     <div className="mt-2 h-1.5 max-w-xs overflow-hidden rounded-full bg-[#f1e9da]" aria-hidden>
@@ -70,7 +70,7 @@ export default async function AdminProducts() {
                   </div>
                   <div className="shrink-0 text-right">
                     {stockBadge(p.remaining)}
-                    <p className="mt-1.5 text-xs text-[#8a8172]">of {p.inventory} stocked</p>
+                    <p className="mt-1.5 text-xs text-[#6e6455]">of {p.inventory} stocked</p>
                   </div>
                 </li>
               );

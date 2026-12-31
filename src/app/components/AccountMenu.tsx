@@ -63,7 +63,7 @@ export default function AccountMenu({
         onClick={() => setOpen((value) => !value)}
         aria-expanded={open}
         aria-haspopup="menu"
-        className="flex items-center gap-1 font-semibold transition hover:text-[#8a8172]"
+        className="flex items-center gap-1 font-semibold transition hover:text-[#6e6455]"
       >
         Hi, {member.firstName}
         <ChevronDown className={`h-3.5 w-3.5 transition ${open ? "rotate-180" : ""}`} aria-hidden />
@@ -89,17 +89,17 @@ export default function AccountMenu({
 
           <dl className="space-y-1.5 px-5 py-4 text-[13px]">
             <div className="flex justify-between gap-3">
-              <dt className="text-[#8a8172]">Email</dt>
+              <dt className="text-[#6e6455]">Email</dt>
               <dd className="truncate font-semibold">{member.email}</dd>
             </div>
             {member.country && (
               <div className="flex justify-between gap-3">
-                <dt className="text-[#8a8172]">Country</dt>
+                <dt className="text-[#6e6455]">Country</dt>
                 <dd className="font-semibold">{member.country}</dd>
               </div>
             )}
             <div className="flex justify-between gap-3">
-              <dt className="text-[#8a8172]">Member since</dt>
+              <dt className="text-[#6e6455]">Member since</dt>
               <dd className="font-semibold">
                 {member.joinedAt
                   ? new Date(member.joinedAt).toLocaleDateString("en-IN", { month: "short", year: "numeric" })
@@ -107,7 +107,7 @@ export default function AccountMenu({
               </dd>
             </div>
             <div className="flex justify-between gap-3">
-              <dt className="text-[#8a8172]">Status</dt>
+              <dt className="text-[#6e6455]">Status</dt>
               <dd className="font-semibold text-[#8a7a5c]">Signed in</dd>
             </div>
           </dl>
@@ -159,7 +159,7 @@ export function AccountSummary({ member }: { member: Member }) {
         <span className="flex items-center gap-1.5 truncate text-sm font-bold text-[#2e2822]">
           <User className="h-3.5 w-3.5 text-[#8a7a5c]" aria-hidden /> {fullName}
         </span>
-        <span className="block truncate text-xs text-[#8a8172]">
+        <span className="block truncate text-xs text-[#6e6455]">
           {member.email} · {member.role === "seller" ? `Seller · ${member.shopName || "My shop"}` : "Buyer"}
         </span>
       </span>

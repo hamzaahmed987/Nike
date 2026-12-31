@@ -59,7 +59,7 @@ export default function Help() {
         <h1 className="display-type mt-1 text-3xl text-[#2e2822] sm:text-4xl">How can we help?</h1>
 
         <label className="mt-6 flex max-w-xl items-center gap-2.5 rounded-full border-[1.5px] border-[#2e2822]/10 bg-white py-3 pl-4.5 pr-4 shadow-sm transition focus-within:border-[#8a7a5c] focus-within:ring-4 focus-within:ring-[#8a7a5c]/15">
-          <Search className="h-4.5 w-4.5 shrink-0 text-[#8a8172]" aria-hidden />
+          <Search className="h-4.5 w-4.5 shrink-0 text-[#6e6455]" aria-hidden />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
@@ -80,7 +80,7 @@ export default function Help() {
                 <topic.icon className="h-5 w-5" aria-hidden />
               </span>
               <span className="mt-3 block font-bold text-[#2e2822]">{topic.title}</span>
-              <span className="mt-0.5 block text-[13px] text-[#8a8172]">{topic.text}</span>
+              <span className="mt-0.5 block text-[13px] text-[#6e6455]">{topic.text}</span>
             </Link>
           ))}
         </div>
@@ -89,7 +89,7 @@ export default function Help() {
           <section className="rounded-[2rem] bg-white p-5 shadow-[0_12px_32px_-18px_rgba(46,40,34,0.25)] ring-1 ring-[#2e2822]/5 sm:p-7" aria-label="Frequently asked questions">
             <h2 className="display-type text-2xl text-[#2e2822]">Frequently asked</h2>
             {visible.length === 0 ? (
-              <p className="mt-4 text-sm text-[#8a8172]">
+              <p className="mt-4 text-sm text-[#6e6455]">
                 Nothing matches “{query}”. Try “delivery” or “returns”, or contact us below.
               </p>
             ) : (

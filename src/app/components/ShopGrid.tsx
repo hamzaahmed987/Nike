@@ -117,12 +117,12 @@ export default function ShopGrid({
       <div className="mx-auto max-w-[1180px] px-4 py-8 sm:px-6 lg:py-10">
         <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#8a7a5c]">{eyebrow}</p>
         <h1 className="display-type mt-1 text-3xl text-[#2e2822] sm:text-4xl">{title}</h1>
-        <p className="mt-1.5 max-w-[62ch] text-sm text-[#8a8172]">{description}</p>
+        <p className="mt-1.5 max-w-[62ch] text-sm text-[#6e6455]">{description}</p>
 
         {/* Toolbar */}
         <div className="mt-6 flex flex-wrap items-center gap-2.5">
           <label className="flex min-w-[200px] flex-1 items-center gap-2.5 rounded-full border-[1.5px] border-[#2e2822]/10 bg-white py-2.5 pl-4 pr-3 shadow-sm transition focus-within:border-[#8a7a5c] focus-within:ring-4 focus-within:ring-[#8a7a5c]/15 sm:max-w-sm">
-            <Search className="h-4 w-4 shrink-0 text-[#8a8172]" aria-hidden />
+            <Search className="h-4 w-4 shrink-0 text-[#6e6455]" aria-hidden />
             <input
               value={query}
               onChange={(e) => setQuery(e.target.value)}
@@ -132,7 +132,7 @@ export default function ShopGrid({
             />
             {query && (
               <button type="button" onClick={() => setQuery("")} aria-label="Clear search">
-                <X className="h-4 w-4 text-[#8a8172]" />
+                <X className="h-4 w-4 text-[#6e6455]" />
               </button>
             )}
           </label>
@@ -232,7 +232,7 @@ export default function ShopGrid({
 
           {/* Grid */}
           <section aria-label="Products">
-            <p className="mb-3 text-sm font-semibold text-[#8a8172]" aria-live="polite">
+            <p className="mb-3 text-sm font-semibold text-[#6e6455]" aria-live="polite">
               {products === null
                 ? "Loading products…"
                 : `${visible.length} ${visible.length === 1 ? "product" : "products"}`}
@@ -241,7 +241,7 @@ export default function ShopGrid({
             {error ? (
               <div className="rounded-[20px] bg-white px-6 py-12 text-center ring-1 ring-[#2e2822]/5">
                 <p className="font-bold">Products could not load</p>
-                <p className="mt-1 text-sm text-[#8a8172]">Check your connection and refresh.</p>
+                <p className="mt-1 text-sm text-[#6e6455]">Check your connection and refresh.</p>
               </div>
             ) : products === null ? (
               <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3">
@@ -258,7 +258,7 @@ export default function ShopGrid({
                 <p className="display-type text-xl text-[#2e2822]">
                   {hasFilters ? "Nothing matches those filters" : emptyTitle ?? "Nothing here yet"}
                 </p>
-                <p className="mx-auto mt-1.5 max-w-[44ch] text-sm text-[#8a8172]">
+                <p className="mx-auto mt-1.5 max-w-[44ch] text-sm text-[#6e6455]">
                   {hasFilters
                     ? "Try a different search or clear the filters."
                     : emptyDescription ?? "New drops land here first — check back soon."}
@@ -332,7 +332,7 @@ export default function ShopGrid({
                           {product.productName}
                         </h3>
                       </Link>
-                      <p className="mt-0.5 line-clamp-1 text-xs text-[#8a8172]">
+                      <p className="mt-0.5 line-clamp-1 text-xs text-[#6e6455]">
                         {product.category}
                         {product.sellerName ? ` · Sold by ${product.sellerName}` : ""}
                       </p>

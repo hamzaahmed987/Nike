@@ -64,14 +64,14 @@ export default async function AdminOverview() {
                   className="w-full rounded-t-xl bg-[#8a7a5c] transition-all"
                   style={{ height: `${Math.max((day.total / maxDay) * 100, 3)}%` }}
                 />
-                <span className="text-[11px] font-semibold uppercase tracking-wide text-[#8a8172]">
+                <span className="text-[11px] font-semibold uppercase tracking-wide text-[#6e6455]">
                   {day.label}
                 </span>
               </div>
             ))}
           </div>
           {stats.orders === 0 && (
-            <p className="mt-4 text-sm text-[#8a8172]">
+            <p className="mt-4 text-sm text-[#6e6455]">
               No sales yet. The first checkout will appear here instantly.
             </p>
           )}
@@ -87,7 +87,7 @@ export default async function AdminOverview() {
             </Link>
           </div>
           {attention.length === 0 ? (
-            <p className="mt-4 text-sm text-[#8a8172]">
+            <p className="mt-4 text-sm text-[#6e6455]">
               Everything is healthy — no product is low or out of stock.
             </p>
           ) : (
@@ -96,7 +96,7 @@ export default async function AdminOverview() {
                 <li key={p._id} className="flex items-center justify-between gap-3">
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-semibold">{p.productName}</span>
-                    <span className="text-xs text-[#8a8172]">{p.category}</span>
+                    <span className="text-xs text-[#6e6455]">{p.category}</span>
                   </span>
                   <span
                     className={`shrink-0 rounded-full px-2.5 py-1 text-xs font-extrabold ${
@@ -125,7 +125,7 @@ export default async function AdminOverview() {
             </Link>
           </div>
           {orders.length === 0 ? (
-            <p className="mt-4 text-sm text-[#8a8172]">No orders yet.</p>
+            <p className="mt-4 text-sm text-[#6e6455]">No orders yet.</p>
           ) : (
             <ul className="mt-4 divide-y divide-[#2e2822]/5">
               {orders.slice(0, 5).map((order) => (
@@ -134,7 +134,7 @@ export default async function AdminOverview() {
                     <span className="block truncate text-sm font-semibold">
                       {order.customer.firstName} {order.customer.lastName}
                     </span>
-                    <span className="text-xs text-[#8a8172]">
+                    <span className="text-xs text-[#6e6455]">
                       {order.orderId} · {formatDate(order.createdAt)} ·{" "}
                       {order.items.reduce((s, i) => s + i.quantity, 0)} items
                     </span>
@@ -151,7 +151,7 @@ export default async function AdminOverview() {
             Best sellers
           </h2>
           {topProducts.every((p) => p.sold === 0) ? (
-            <p className="mt-4 text-sm text-[#8a8172]">
+            <p className="mt-4 text-sm text-[#6e6455]">
               Nothing sold yet — best sellers will rank here by units sold.
             </p>
           ) : (

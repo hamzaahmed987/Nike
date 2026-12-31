@@ -47,7 +47,7 @@ export default function Account() {
     }
   }, []);
 
-  if (!checked) return <main className="bg-[#faf5ec] py-20 text-center text-sm text-[#8a8172]">Loading your account…</main>;
+  if (!checked) return <main className="bg-[#faf5ec] py-20 text-center text-sm text-[#6e6455]">Loading your account…</main>;
 
   if (!member) {
     return (
@@ -57,7 +57,7 @@ export default function Account() {
             <Package className="h-7 w-7" aria-hidden />
           </span>
           <h1 className="display-type mt-4 text-3xl text-[#2e2822]">Your orders</h1>
-          <p className="mx-auto mt-2 max-w-[44ch] text-sm text-[#8a8172]">
+          <p className="mx-auto mt-2 max-w-[44ch] text-sm text-[#6e6455]">
             Sign in as a buyer to see your orders, track deliveries, and check out faster.
           </p>
           <div className="mt-7 flex flex-wrap justify-center gap-3">
@@ -82,7 +82,7 @@ export default function Account() {
         <h1 className="display-type mt-1 text-3xl text-[#2e2822] sm:text-4xl">
           Hi, {member.firstName}
         </h1>
-        <p className="mt-1.5 text-sm text-[#8a8172]">{member.email}</p>
+        <p className="mt-1.5 text-sm text-[#6e6455]">{member.email}</p>
 
         <div className="mt-6 flex flex-wrap gap-2.5">
           <Link href="/Products" className="inline-flex items-center gap-2 rounded-full bg-[#2e2822] px-5 py-3 text-sm font-bold text-white transition hover:bg-[#8a7a5c]">
@@ -103,11 +103,11 @@ export default function Account() {
 
         <h2 className="display-type mt-10 text-2xl text-[#2e2822]">My orders</h2>
         {orders === null ? (
-          <p className="mt-3 text-sm text-[#8a8172]">Loading orders…</p>
+          <p className="mt-3 text-sm text-[#6e6455]">Loading orders…</p>
         ) : orders.length === 0 ? (
           <div className="mt-4 rounded-3xl bg-white px-6 py-12 text-center ring-1 ring-[#2e2822]/5">
             <p className="font-bold text-[#2e2822]">No orders yet</p>
-            <p className="mt-1 text-sm text-[#8a8172]">
+            <p className="mt-1 text-sm text-[#6e6455]">
               Orders you place while signed in (or with this email) will appear here.
             </p>
             <Link href="/Products" className="mt-5 inline-block rounded-full bg-[#2e2822] px-6 py-3 text-sm font-bold text-white transition hover:bg-[#8a7a5c]">
@@ -125,7 +125,7 @@ export default function Account() {
                       {order.status}
                     </span>
                   </p>
-                  <p className="text-sm text-[#8a8172]">
+                  <p className="text-sm text-[#6e6455]">
                     {new Date(order.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
                   </p>
                 </div>
@@ -134,7 +134,7 @@ export default function Account() {
                     <li key={i} className="flex justify-between gap-3">
                       <span>
                         {item.product_name} × {item.quantity}
-                        {item.seller_name ? <span className="text-[#8a8172]"> · Sold by {item.seller_name}</span> : null}
+                        {item.seller_name ? <span className="text-[#6e6455]"> · Sold by {item.seller_name}</span> : null}
                       </span>
                       <span className="font-semibold">₹ {(item.price * item.quantity).toLocaleString("en-IN")}</span>
                     </li>

@@ -123,7 +123,7 @@ export default function JoinForm({ onSwitch, next }: { onSwitch?: () => void; ne
               onChange={(e) => setForm({ ...form, shopName: e.target.value })}
               className={authInputClass}
             />
-            <p className="mt-1.5 text-xs text-[#8a8172]">Shown on every product you list, like a marketplace seller.</p>
+            <p className="mt-1.5 text-xs text-[#6e6455]">Shown on every product you list, like a marketplace seller.</p>
           </div>
         )}
 
@@ -205,7 +205,7 @@ export default function JoinForm({ onSwitch, next }: { onSwitch?: () => void; ne
         >
           {role === "seller" ? "Create seller account" : "Join Us"}
         </button>
-        <p className="mt-5 text-center text-sm text-[#8a8172]">
+        <p className="mt-5 text-center text-sm text-[#6e6455]">
           Already a member?{" "}
           <button type="button" onClick={onSwitch} className="font-bold text-[#8a7a5c] hover:underline">
             Sign In

@@ -15,7 +15,7 @@ export default async function ProductDetail({ params }: ProductDetailProps) {
     return (
       <main className="bg-[#faf5ec] px-4 py-20 text-center">
         <h1 className="display-type text-3xl text-[#2e2822]">Product not found</h1>
-        <p className="mx-auto mt-2 max-w-[42ch] text-sm text-[#8a8172]">
+        <p className="mx-auto mt-2 max-w-[42ch] text-sm text-[#6e6455]">
           This product may have sold out or moved. The full collection is still here.
         </p>
         <Link

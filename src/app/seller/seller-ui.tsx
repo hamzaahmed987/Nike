@@ -113,7 +113,7 @@ export function SellerShell({ children }: { children: ReactNode }) {
 
   if (!checked) {
     return (
-      <div className="fixed inset-0 z-50 grid place-items-center bg-[#faf5ec] text-sm text-[#8a8172]">
+      <div className="fixed inset-0 z-50 grid place-items-center bg-[#faf5ec] text-sm text-[#6e6455]">
         Loading Seller Centre…
       </div>
     );
@@ -127,7 +127,7 @@ export function SellerShell({ children }: { children: ReactNode }) {
             <Store className="h-7 w-7" aria-hidden />
           </span>
           <h1 className="mt-4 font-[family-name:var(--font-admin-display)] text-3xl font-bold">Seller Centre</h1>
-          <p className="mx-auto mt-2 max-w-[46ch] text-sm text-[#8a8172]">
+          <p className="mx-auto mt-2 max-w-[46ch] text-sm text-[#6e6455]">
             Sell your own products on Nike Store — list products, manage stock,
             and watch your orders and revenue, like a marketplace seller.
           </p>

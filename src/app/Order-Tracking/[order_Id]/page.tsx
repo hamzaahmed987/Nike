@@ -63,7 +63,7 @@ export default function OrderTracking({ params }: { params: Promise<{ order_Id: 
         <h1 className="display-type mt-1 text-center text-3xl text-[#2e2822] sm:text-4xl">
           Where is my order?
         </h1>
-        <p className="mx-auto mt-2 max-w-[44ch] text-center text-sm text-[#8a8172]">
+        <p className="mx-auto mt-2 max-w-[44ch] text-center text-sm text-[#6e6455]">
           Enter the order ID from your confirmation and the email you checked out with.
         </p>
 
@@ -109,7 +109,7 @@ export default function OrderTracking({ params }: { params: Promise<{ order_Id: 
           <section className="mt-4 rounded-[2rem] bg-white p-5 shadow-[0_12px_32px_-18px_rgba(46,40,34,0.25)] ring-1 ring-[#2e2822]/5 sm:p-7" aria-live="polite">
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="display-type text-xl text-[#2e2822]">{order.orderId}</h2>
-              <p className="text-sm text-[#8a8172]">
+              <p className="text-sm text-[#6e6455]">
                 Placed {new Date(order.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
               </p>
             </div>
@@ -144,7 +144,7 @@ export default function OrderTracking({ params }: { params: Promise<{ order_Id: 
               {order.items.map((item, i) => (
                 <li key={i} className="flex justify-between gap-3 py-3 text-sm">
                   <span className="font-semibold text-[#2e2822]">
-                    {item.name} <span className="font-normal text-[#8a8172]">× {item.quantity}</span>
+                    {item.name} <span className="font-normal text-[#6e6455]">× {item.quantity}</span>
                   </span>
                   <span className="font-extrabold">₹ {(item.price * item.quantity).toLocaleString("en-IN")}</span>
                 </li>
@@ -157,7 +157,7 @@ export default function OrderTracking({ params }: { params: Promise<{ order_Id: 
           </section>
         )}
 
-        <p className="mt-6 text-center text-sm text-[#8a8172]">
+        <p className="mt-6 text-center text-sm text-[#6e6455]">
           Need a hand? <Link href="/Help" className="font-bold text-[#8a7a5c] hover:underline">Visit Help</Link>
         </p>
       </div>

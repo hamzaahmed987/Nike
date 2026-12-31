@@ -53,19 +53,19 @@ export default async function AdminCustomers() {
           description="Customers appear here automatically after their first checkout."
         />
       ) : (
-        <section className="overflow-hidden rounded-3xl bg-white shadow-[0_12px_32px_-18px_rgba(15,36,34,0.25)] ring-1 ring-[#0f2422]/5">
-          <ul className="divide-y divide-[#0f2422]/5">
+        <section className="overflow-hidden rounded-3xl bg-white shadow-[0_12px_32px_-18px_rgba(46,40,34,0.25)] ring-1 ring-[#2e2822]/5">
+          <ul className="divide-y divide-[#2e2822]/5">
             {customers.map((c) => (
               <li key={c.email} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4 sm:px-6">
                 <div className="flex min-w-0 items-center gap-3.5">
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#e6f5f1] font-[family-name:var(--font-admin-display)] text-sm font-bold text-[#083f34]">
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#f3ecdd] font-[family-name:var(--font-admin-display)] text-sm font-bold text-[#2e2822]">
                     {c.name.split(" ").map((w) => w[0]).slice(0, 2).join("").toUpperCase() || "?"}
                   </span>
                   <span className="min-w-0">
                     <span className="block truncate font-[family-name:var(--font-admin-display)] text-[15px] font-bold">
                       {c.name}
                     </span>
-                    <span className="block truncate text-[13px] text-[#5f716e]">
+                    <span className="block truncate text-[13px] text-[#6e6455]">
                       {c.email}
                       {c.phone ? ` · ${c.phone}` : ""}
                     </span>
@@ -75,7 +75,7 @@ export default async function AdminCustomers() {
                   <p className="font-[family-name:var(--font-admin-display)] text-[15px] font-bold">
                     {formatPrice(c.spent)}
                   </p>
-                  <p className="text-xs text-[#5f716e]">
+                  <p className="text-xs text-[#6e6455]">
                     {c.orders} {c.orders === 1 ? "order" : "orders"} · last {formatDate(c.lastOrder)}
                   </p>
                 </div>

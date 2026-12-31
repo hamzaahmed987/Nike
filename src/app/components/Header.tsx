@@ -118,14 +118,14 @@ export default function Header() {
           placeholder="Search shoes…"
           value={searchQuery}
           onChange={(event) => setSearchQuery(event.target.value)}
-          className="w-full bg-transparent text-sm text-[#2e2822] outline-none placeholder:text-[#8a8172]"
+          className="w-full bg-transparent text-sm text-[#2e2822] outline-none placeholder:text-[#6e6455]"
           aria-label="Search products"
         />
         {searchQuery && (
           <button
             type="button"
             onClick={() => setSearchQuery("")}
-            className="rounded-full p-0.5 text-[#8a8172] transition hover:bg-[#f1e9da] hover:text-[#2e2822]"
+            className="rounded-full p-0.5 text-[#6e6455] transition hover:bg-[#f1e9da] hover:text-[#2e2822]"
             aria-label="Clear search"
           >
             <X className="h-4 w-4" />
@@ -162,7 +162,7 @@ export default function Header() {
                         {product.name}
                       </span>
                       {product.category && (
-                        <span className="block truncate text-xs capitalize text-[#8a8172]">
+                        <span className="block truncate text-xs capitalize text-[#6e6455]">
                           {product.category}
                         </span>
                       )}
@@ -177,7 +177,7 @@ export default function Header() {
               ))}
             </ul>
           ) : (
-            <p className="px-4 py-5 text-sm text-[#8a8172]">
+            <p className="px-4 py-5 text-sm text-[#6e6455]">
               No matches for “{searchQuery.trim()}”. Try “Air Max”.
             </p>
           )}
@@ -208,7 +208,7 @@ export default function Header() {
             {utilityLinks.map((link, index) => (
               <span key={link.href} className="flex items-center">
                 {index > 0 && <span className="mx-3 h-3 w-px bg-[#8a7a5c]/70" aria-hidden />}
-                <Link href={link.href} className="transition hover:text-[#8a8172]">
+                <Link href={link.href} className="transition hover:text-[#6e6455]">
                   {link.label}
                 </Link>
               </span>
@@ -319,7 +319,7 @@ export default function Header() {
                 </div>
               </div>
             )}
-            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#8a8172]">
+            <div className="mt-4 flex flex-wrap gap-x-5 gap-y-2 text-sm text-[#6e6455]">
               {utilityLinks.map((link) => (
                 <Link key={link.href} href={link.href} onClick={closeAll} className="hover:text-[#2e2822]">
                   {link.label}

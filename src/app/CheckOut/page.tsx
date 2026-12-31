@@ -138,7 +138,7 @@ export default function CheckOut() {
             <CheckCircle2 className="h-10 w-10" aria-hidden />
           </span>
           <h1 className="display-type mt-5 text-3xl text-[#2e2822] sm:text-4xl">Order placed</h1>
-          <p className="mx-auto mt-2 max-w-[46ch] text-sm leading-relaxed text-[#8a8172]">
+          <p className="mx-auto mt-2 max-w-[46ch] text-sm leading-relaxed text-[#6e6455]">
             Thank you, {formData.firstName}. Your order{" "}
             <strong className="text-[#2e2822]">{orderId}</strong> is confirmed. We will contact
             you at {formData.email} with delivery details.
@@ -172,7 +172,7 @@ export default function CheckOut() {
             <Lock className="h-7 w-7" aria-hidden />
           </span>
           <h1 className="display-type mt-4 text-3xl text-[#2e2822]">Join to complete your order</h1>
-          <p className="mx-auto mt-1.5 max-w-[46ch] text-sm text-[#8a8172]">
+          <p className="mx-auto mt-1.5 max-w-[46ch] text-sm text-[#6e6455]">
             Browsing and prices are free for everyone. To buy, create a free
             account — it takes a minute, your bag stays saved, and you can
             track your order from your account.
@@ -207,7 +207,7 @@ export default function CheckOut() {
             <ShoppingBag className="h-7 w-7" aria-hidden />
           </span>
           <h1 className="display-type mt-4 text-3xl text-[#2e2822]">Nothing to check out</h1>
-          <p className="mx-auto mt-1.5 max-w-[42ch] text-sm text-[#8a8172]">
+          <p className="mx-auto mt-1.5 max-w-[42ch] text-sm text-[#6e6455]">
             Your bag is empty. Add something you love first.
           </p>
           <Link
@@ -226,7 +226,7 @@ export default function CheckOut() {
       <div className="mx-auto max-w-[1180px] px-4 py-8 sm:px-6 lg:py-10">
         <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#8a7a5c]">Checkout</p>
         <h1 className="display-type mt-1 text-3xl text-[#2e2822] sm:text-4xl">Where should it go?</h1>
-        <p className="mt-1.5 text-sm text-[#8a8172]">
+        <p className="mt-1.5 text-sm text-[#6e6455]">
           Delivery details only — pay when your order arrives.
         </p>
 
@@ -277,7 +277,7 @@ export default function CheckOut() {
               <Lock className="h-4.5 w-4.5" aria-hidden />
               {placing ? "Placing your order…" : `Place order · ₹ ${total.toLocaleString("en-IN")}`}
             </button>
-            <p className="mt-3 text-center text-xs text-[#8a8172]">
+            <p className="mt-3 text-center text-xs text-[#6e6455]">
               Cash on delivery. Free returns within 30 days.
             </p>
           </form>
@@ -298,7 +298,7 @@ export default function CheckOut() {
                   )}
                   <span className="min-w-0 flex-1">
                     <span className="block truncate text-sm font-bold text-[#2e2822]">{item.name}</span>
-                    <span className="text-xs text-[#8a8172]">Qty {item.quantity}</span>
+                    <span className="text-xs text-[#6e6455]">Qty {item.quantity}</span>
                   </span>
                   <span className="shrink-0 text-sm font-extrabold">
                     ₹ {(item.price * item.quantity).toLocaleString("en-IN")}
@@ -308,11 +308,11 @@ export default function CheckOut() {
             </ul>
             <dl className="mt-5 space-y-2 border-t border-[#2e2822]/10 pt-4 text-sm">
               <div className="flex justify-between">
-                <dt className="text-[#8a8172]">Subtotal</dt>
+                <dt className="text-[#6e6455]">Subtotal</dt>
                 <dd className="font-semibold">₹ {subtotal.toLocaleString("en-IN")}</dd>
               </div>
               <div className="flex justify-between">
-                <dt className="text-[#8a8172]">Delivery</dt>
+                <dt className="text-[#6e6455]">Delivery</dt>
                 <dd className="font-semibold">
                   {delivery === 0 ? "Free" : `₹ ${delivery.toLocaleString("en-IN")}`}
                 </dd>

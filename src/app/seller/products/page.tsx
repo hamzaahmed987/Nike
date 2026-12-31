@@ -46,12 +46,12 @@ export default function SellerProducts() {
 
       <div className="mb-6 flex flex-wrap items-center gap-3">
         <label className="flex min-w-[220px] flex-1 items-center gap-2 rounded-full bg-white px-4 py-3 ring-1 ring-[#2e2822]/10 focus-within:ring-2 focus-within:ring-[#8a7a5c]/40">
-          <Search className="h-4 w-4 shrink-0 text-[#8a8172]" aria-hidden />
+          <Search className="h-4 w-4 shrink-0 text-[#6e6455]" aria-hidden />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search your products…"
-            className="w-full bg-transparent text-sm outline-none placeholder:text-[#8a8172]"
+            className="w-full bg-transparent text-sm outline-none placeholder:text-[#6e6455]"
             aria-label="Search your products"
           />
         </label>
@@ -61,7 +61,7 @@ export default function SellerProducts() {
       </div>
 
       {loading ? (
-        <p className="text-sm text-[#8a8172]">Loading…</p>
+        <p className="text-sm text-[#6e6455]">Loading…</p>
       ) : products.length === 0 ? (
         <EmptyState
           title="No products listed yet"
@@ -81,7 +81,7 @@ export default function SellerProducts() {
                 </div>
               )}
               <h3 className="mt-3 line-clamp-2 text-sm font-bold">{p.name}</h3>
-              <p className="mt-0.5 text-xs text-[#8a8172]">{p.category} · {p.inventory} left</p>
+              <p className="mt-0.5 text-xs text-[#6e6455]">{p.category} · {p.inventory} left</p>
               <p className="mt-1 text-sm font-extrabold">₹ {p.price.toLocaleString("en-IN")}</p>
               <div className="mt-3 flex gap-2">
                 <Link

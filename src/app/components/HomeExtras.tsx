@@ -27,7 +27,7 @@ export default function HomeExtras() {
               className="group border-t-2 border-[#2e2822] bg-transparent py-5 transition hover:bg-white/50"
             >
               <span className="display-type block text-xl text-[#2e2822]">{c.label}</span>
-              <span className="mt-1 block text-[13px] text-[#8a8172]">{c.hint}</span>
+              <span className="mt-1 block text-[13px] text-[#6e6455]">{c.hint}</span>
               <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold text-[#8a7a5c]">
                 Shop now
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden />
@@ -37,15 +37,15 @@ export default function HomeExtras() {
         </div>
       </Reveal>
       <Reveal>
-        <div className="mt-4 grid gap-3 rounded-[20px] bg-[#2e2822] p-6 text-white sm:grid-cols-3 sm:p-8">
+        <div className="mt-4 grid gap-3 rounded-[2px] bg-[#f1e9da] p-6 text-[#2e2822] sm:grid-cols-3 sm:p-8">
           {BENEFITS.map((b) => (
             <div key={b.title} className="flex gap-3.5">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-[#faf5ec]">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#faf5ec] text-[#8a7a5c]">
                 <b.icon className="h-5 w-5" aria-hidden />
               </span>
               <span>
                 <span className="block font-bold">{b.title}</span>
-                <span className="mt-0.5 block text-sm text-white/70">{b.text}</span>
+                <span className="mt-0.5 block text-sm text-[#6e6455]">{b.text}</span>
               </span>
             </div>
           ))}

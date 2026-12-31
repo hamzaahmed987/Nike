@@ -21,26 +21,26 @@ export default function SellerOrders() {
       </section>
 
       {loading ? (
-        <p className="text-sm text-[#5f716e]">Loading…</p>
+        <p className="text-sm text-[#6e6455]">Loading…</p>
       ) : items.length === 0 ? (
         <EmptyState
           title="No sales yet"
           description="List a product and share your shop — your first sale will show up here with the buyer and order number."
         />
       ) : (
-        <div className="overflow-hidden rounded-3xl bg-white ring-1 ring-[#0f2422]/5">
-          <ul className="divide-y divide-[#0f2422]/5">
+        <div className="overflow-hidden rounded-3xl bg-white ring-1 ring-[#2e2822]/5">
+          <ul className="divide-y divide-[#2e2822]/5">
             {items.map((item) => (
               <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                 <span className="min-w-0">
                   <span className="block truncate text-sm font-bold">{item.product_name} × {item.quantity}</span>
-                  <span className="text-xs text-[#5f716e]">
+                  <span className="text-xs text-[#6e6455]">
                     {item.orders?.order_number} · {item.orders?.customer_first_name} {item.orders?.customer_last_name} · {item.orders?.customer_email}
                     {item.orders?.created_at ? ` · ${new Date(item.orders.created_at).toLocaleDateString("en-IN")}` : ""}
                   </span>
                 </span>
                 <span className="flex items-center gap-3">
-                  <span className="rounded-full bg-[#e6f5f1] px-3 py-1 text-xs font-bold capitalize text-[#083f34]">
+                  <span className="rounded-full bg-[#f3ecdd] px-3 py-1 text-xs font-bold capitalize text-[#2e2822]">
                     {item.orders?.status}
                   </span>
                   <span className="font-extrabold">₹ {(item.price * item.quantity).toLocaleString("en-IN")}</span>

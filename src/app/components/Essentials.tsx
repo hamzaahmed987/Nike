@@ -66,7 +66,7 @@ export default function Essentials() {
           <Reveal key={collection.label} delay={index * 120} className={index === 2 ? "col-span-2 sm:col-span-1" : ""}>
             <Link
               href={collection.href}
-              className="zoom-card group relative block overflow-hidden rounded-[2px] sm:rounded-[2px] bg-[#f1e9da] focus:outline-none focus-visible:ring-4 focus-visible:ring-[#8a7a5c]/40"
+              className="zoom-card group relative block overflow-hidden rounded-[2px] sm:rounded-[2px] bg-transparent focus:outline-none focus-visible:ring-4 focus-visible:ring-[#8a7a5c]/40"
             >
               <div className={`relative w-full ${index === 2 ? "aspect-[16/9] sm:aspect-[4/5]" : "aspect-[3/4] sm:aspect-[4/5]"}`}>
                 <Image
@@ -81,7 +81,7 @@ export default function Essentials() {
                 <span className="text-[15px] font-semibold text-[#2e2822] sm:text-base">
                   {collection.label}
                 </span>
-                <p className="mt-0.5 line-clamp-1 text-[13px] text-[#8a8172] sm:text-sm">{collection.caption}</p>
+                <p className="mt-0.5 line-clamp-1 text-[13px] text-[#6e6455] sm:text-sm">{collection.caption}</p>
               </div>
             </Link>
           </Reveal>
@@ -98,7 +98,7 @@ export default function Essentials() {
                   <li key={link}>
                     <Link
                       href={group.href}
-                      className="text-sm text-[#8a8172] sm:text-[15px] transition hover:translate-x-0.5 hover:text-[#2e2822]"
+                      className="text-sm text-[#6e6455] sm:text-[15px] transition hover:translate-x-0.5 hover:text-[#2e2822]"
                     >
                       {link}
                     </Link>

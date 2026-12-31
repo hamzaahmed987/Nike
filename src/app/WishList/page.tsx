@@ -26,7 +26,7 @@ export default function WishListPage() {
             </button>
           )}
         </div>
-        <p className="mt-1.5 text-sm text-[#8a8172]">
+        <p className="mt-1.5 text-sm text-[#6e6455]">
           Saved on this device — your favourites stay here between visits.
         </p>
 
@@ -36,7 +36,7 @@ export default function WishListPage() {
               <Heart className="h-7 w-7" aria-hidden />
             </span>
             <p className="display-type mt-4 text-2xl text-[#2e2822]">No favourites yet</p>
-            <p className="mx-auto mt-1.5 max-w-[42ch] text-sm text-[#8a8172]">
+            <p className="mx-auto mt-1.5 max-w-[42ch] text-sm text-[#6e6455]">
               Tap the heart on any product and it will wait for you here.
             </p>
             <Link

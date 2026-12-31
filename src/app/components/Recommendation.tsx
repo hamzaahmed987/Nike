@@ -36,7 +36,7 @@ export default function Recommendation() {
             />
           )}
           <h3 className="mt-3 line-clamp-2 text-sm font-bold text-[#2e2822]">{product.productName}</h3>
-          <p className="mt-0.5 text-xs text-[#8a8172]">
+          <p className="mt-0.5 text-xs text-[#6e6455]">
             {product.category}
             {product.sellerName ? ` · Sold by ${product.sellerName}` : ""}
           </p>

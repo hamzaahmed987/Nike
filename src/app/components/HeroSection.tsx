@@ -9,7 +9,7 @@ export default function HeroSection() {
     <section aria-label="Featured release" className="bg-[#faf5ec] text-[#2e2822]">
       <div className="px-3 pt-3 sm:px-6 sm:pt-4 lg:px-12">
         <div className="zoom-card relative overflow-hidden">
-          <div className="relative aspect-[4/3] w-full sm:aspect-[16/8] lg:aspect-[16/7]">
+          <div className="relative aspect-[16/10] w-full sm:aspect-[16/9] lg:aspect-[1344/700]">
             <Image
               src="/hero.png"
               alt="Nike Air Max Pulse in white with an exposed Air unit"
@@ -24,7 +24,7 @@ export default function HeroSection() {
 
       <div className="mx-auto max-w-3xl px-4 pb-14 pt-10 text-center sm:pb-20 sm:pt-14">
         <p
-          className="rise-in text-sm font-medium text-[#8a8172]"
+          className="rise-in text-sm font-medium text-[#6e6455]"
           style={{ "--rise-delay": "80ms" } as CSSProperties}
         >
           First Look

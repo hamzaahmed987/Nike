@@ -66,7 +66,7 @@ export default function AdminLogin() {
           <h2 className="mt-1 text-3xl font-extrabold tracking-tight text-[#2e2822]">
             Welcome back
           </h2>
-          <p className="mt-1.5 text-sm text-[#8a8172]">
+          <p className="mt-1.5 text-sm text-[#6e6455]">
             Enter the admin password to open the dashboard.
           </p>
 
@@ -74,7 +74,7 @@ export default function AdminLogin() {
             Password
           </label>
           <div className="mt-2 flex items-center gap-2 rounded-full border-[1.5px] border-[#2e2822]/15 bg-white py-1.5 pl-4 pr-1.5 shadow-sm transition focus-within:border-[#8a7a5c] focus-within:ring-4 focus-within:ring-[#8a7a5c]/15">
-            <Lock className="h-4 w-4 shrink-0 text-[#8a8172]" aria-hidden />
+            <Lock className="h-4 w-4 shrink-0 text-[#6e6455]" aria-hidden />
             <input
               id="admin-password"
               type={show ? "text" : "password"}

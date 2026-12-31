@@ -36,7 +36,7 @@ export default function AuthShell({
         <div className="rounded-[2rem] bg-white p-6 shadow-[0_12px_32px_-18px_rgba(46,40,34,0.25)] ring-1 ring-[#2e2822]/5 sm:p-9 lg:rounded-l-none">
           <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#8a7a5c]">{eyebrow}</p>
           <h1 className="display-type mt-1 text-3xl text-[#2e2822]">{title}</h1>
-          <p className="mt-1.5 text-sm text-[#8a8172]">{description}</p>
+          <p className="mt-1.5 text-sm text-[#6e6455]">{description}</p>
           {children}
         </div>
       </div>

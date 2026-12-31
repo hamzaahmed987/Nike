@@ -45,7 +45,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="overflow-hidden bg-[#fffdf8] text-[#8a8172]">
+    <footer className="overflow-hidden bg-[#fffdf8] text-[#6e6455]">
       {/* Member CTA */}
       <div className="border-b border-[#2e2822]/10">
         <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-5 px-4 py-10 sm:gap-6 sm:px-8 sm:py-12 lg:flex-row lg:items-center lg:px-12">

@@ -44,7 +44,7 @@ export default function SellerOverview() {
           </Link>
         </div>
         {loading ? (
-          <p className="text-sm text-[#8a8172]">Loading…</p>
+          <p className="text-sm text-[#6e6455]">Loading…</p>
         ) : recent.length === 0 ? (
           <EmptyState
             title="No sales yet"
@@ -57,7 +57,7 @@ export default function SellerOverview() {
                 <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-bold">{item.product_name} × {item.quantity}</span>
-                    <span className="text-xs text-[#8a8172]">
+                    <span className="text-xs text-[#6e6455]">
                       {item.orders?.order_number} · {item.orders?.customer_first_name} {item.orders?.customer_last_name} · {item.orders?.status}
                     </span>
                   </span>

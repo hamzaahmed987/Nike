@@ -66,7 +66,7 @@ export default function ProductDetailClient({ product }: { product: DetailProduc
   return (
     <main className="bg-[#faf5ec]">
       <div className="mx-auto max-w-[1180px] px-4 py-6 sm:px-6 lg:py-10">
-        <nav className="mb-5 text-[13px] font-semibold text-[#8a8172]" aria-label="Breadcrumb">
+        <nav className="mb-5 text-[13px] font-semibold text-[#6e6455]" aria-label="Breadcrumb">
           <Link href="/" className="hover:text-[#8a7a5c]">Home</Link>
           <span className="mx-2" aria-hidden>/</span>
           <Link href="/Products" className="hover:text-[#8a7a5c]">Shop</Link>
@@ -105,13 +105,13 @@ export default function ProductDetailClient({ product }: { product: DetailProduc
               {product.productName}
             </h1>
             {product.sellerName && (
-              <p className="mt-1.5 text-sm font-semibold text-[#8a8172]">
+              <p className="mt-1.5 text-sm font-semibold text-[#6e6455]">
                 Sold by <span className="font-bold text-[#8a7a5c]">{product.sellerName}</span>
               </p>
             )}
             <p className="mt-3 text-2xl font-extrabold text-[#2e2822]">
               ₹ {product.price.toLocaleString("en-IN")}
-              <span className="ml-2 align-middle text-sm font-semibold text-[#8a8172]">incl. taxes</span>
+              <span className="ml-2 align-middle text-sm font-semibold text-[#6e6455]">incl. taxes</span>
             </p>
             <p className={`mt-2 text-sm font-bold ${out ? "text-[#b3261e]" : stock <= 10 ? "text-[#7a5410]" : "text-[#8a7a5c]"}`}>
               {out ? "Out of stock" : stock <= 10 ? `Only ${stock} left — order soon` : `${stock} in stock, ready to ship`}
@@ -124,7 +124,7 @@ export default function ProductDetailClient({ product }: { product: DetailProduc
             {product.colors && product.colors.length > 0 && (
               <div className="mt-6">
                 <h2 className="text-sm font-bold text-[#2e2822]">
-                  Colour: <span className="font-semibold text-[#8a8172]">{product.colors.join(", ")}</span>
+                  Colour: <span className="font-semibold text-[#6e6455]">{product.colors.join(", ")}</span>
                 </h2>
                 <div className="mt-2.5 flex gap-2.5">
                   {product.colors.map((color) => (
@@ -260,7 +260,7 @@ export default function ProductDetailClient({ product }: { product: DetailProduc
                     />
                   )}
                   <h3 className="mt-3 line-clamp-2 text-sm font-bold text-[#2e2822]">{p.productName}</h3>
-                  <p className="mt-0.5 text-xs text-[#8a8172]">{p.category}</p>
+                  <p className="mt-0.5 text-xs text-[#6e6455]">{p.category}</p>
                   <p className="mt-1 text-sm font-extrabold text-[#2e2822]">
                     ₹ {p.price.toLocaleString("en-IN")}
                   </p>

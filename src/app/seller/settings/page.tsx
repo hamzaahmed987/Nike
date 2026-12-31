@@ -65,19 +65,19 @@ export default function SellerSettings() {
           placeholder="Hamza Shop"
           className="mt-1.5 w-full rounded-2xl bg-[#faf5ec] px-4 py-3 text-sm outline-none ring-1 ring-[#2e2822]/10 transition focus:bg-white focus:ring-2 focus:ring-[#8a7a5c]/40"
         />
-        <p className="mt-1.5 text-xs text-[#8a8172]">Shown on your products as “Sold by {shopName.trim() || "your shop"}”.</p>
+        <p className="mt-1.5 text-xs text-[#6e6455]">Shown on your products as “Sold by {shopName.trim() || "your shop"}”.</p>
 
         <dl className="mt-6 space-y-2 border-t border-[#2e2822]/5 pt-5 text-sm">
           <div className="flex justify-between gap-4">
-            <dt className="font-semibold text-[#8a8172]">Account</dt>
+            <dt className="font-semibold text-[#6e6455]">Account</dt>
             <dd className="font-bold">{member ? `${member.firstName} ${member.lastName}`.trim() : "—"}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="font-semibold text-[#8a8172]">Email</dt>
+            <dt className="font-semibold text-[#6e6455]">Email</dt>
             <dd className="truncate font-bold">{member?.email ?? "—"}</dd>
           </div>
           <div className="flex justify-between gap-4">
-            <dt className="font-semibold text-[#8a8172]">Account type</dt>
+            <dt className="font-semibold text-[#6e6455]">Account type</dt>
             <dd className="font-bold capitalize">{member?.role ?? "—"}</dd>
           </div>
         </dl>

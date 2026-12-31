@@ -159,7 +159,7 @@ function ProductForm() {
       )}
 
       {!loaded ? (
-        <p className="text-sm text-[#8a8172]">Loading product…</p>
+        <p className="text-sm text-[#6e6455]">Loading product…</p>
       ) : (
         <form onSubmit={saveProduct} className="rounded-[2rem] bg-white p-5 shadow-[0_12px_32px_-18px_rgba(46,40,34,0.25)] ring-1 ring-[#2e2822]/5 sm:p-7">
           <div className="grid gap-4 sm:grid-cols-2">
@@ -209,7 +209,7 @@ function ProductForm() {
                   <span className="block font-bold">
                     {uploading ? "Uploading…" : form.imageUrl ? "Photo added — tap to change" : "Tap to upload a photo"}
                   </span>
-                  <span className="text-xs text-[#8a8172]">PNG, JPG or WebP, up to 5 MB</span>
+                  <span className="text-xs text-[#6e6455]">PNG, JPG or WebP, up to 5 MB</span>
                 </span>
               </label>
               <input
@@ -240,7 +240,7 @@ function ProductForm() {
 
 export default function AddProductPage() {
   return (
-    <Suspense fallback={<p className="text-sm text-[#8a8172]">Loading…</p>}>
+    <Suspense fallback={<p className="text-sm text-[#6e6455]">Loading…</p>}>
       <ProductForm />
     </Suspense>
   );

@@ -31,7 +31,7 @@ export default function Bag() {
               <ShoppingBag className="h-7 w-7" aria-hidden />
             </span>
             <p className="display-type mt-4 text-2xl text-[#2e2822]">Nothing here yet</p>
-            <p className="mx-auto mt-1.5 max-w-[42ch] text-sm text-[#8a8172]">
+            <p className="mx-auto mt-1.5 max-w-[42ch] text-sm text-[#6e6455]">
               Your bag is saved on this device, so what you add will still be here when you come back.
             </p>
             <Link
@@ -69,7 +69,7 @@ export default function Bag() {
                     )}
                     <div className="min-w-0 flex-1">
                       <h3 className="font-bold leading-snug text-[#2e2822]">{item.name}</h3>
-                      <p className="mt-0.5 text-sm text-[#8a8172]">
+                      <p className="mt-0.5 text-sm text-[#6e6455]">
                         ₹ {item.price.toLocaleString("en-IN")} each
                       </p>
                       <div className="mt-3 flex flex-wrap items-center gap-3">
@@ -114,11 +114,11 @@ export default function Bag() {
               <h2 className="display-type text-xl text-[#2e2822]">Summary</h2>
               <dl className="mt-4 space-y-2.5 text-sm">
                 <div className="flex justify-between">
-                  <dt className="text-[#8a8172]">Subtotal</dt>
+                  <dt className="text-[#6e6455]">Subtotal</dt>
                   <dd className="font-semibold">₹ {subtotal.toLocaleString("en-IN")}</dd>
                 </div>
                 <div className="flex justify-between">
-                  <dt className="text-[#8a8172]">Delivery</dt>
+                  <dt className="text-[#6e6455]">Delivery</dt>
                   <dd className="font-semibold">{delivery === 0 ? "Free" : `₹ ${delivery.toLocaleString("en-IN")}`}</dd>
                 </div>
               </dl>

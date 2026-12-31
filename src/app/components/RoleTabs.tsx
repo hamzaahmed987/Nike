@@ -25,13 +25,13 @@ export default function RoleTabs({
           onClick={() => onChange(option.value)}
           className={`rounded-3xl px-4 py-3.5 text-left transition ${
             role === option.value
-              ? "bg-[#083f34] text-white shadow-[0_14px_30px_-14px_rgba(8,63,52,0.7)]"
-              : "bg-[#eef5f1] text-[#0f2422] ring-1 ring-[#0f2422]/10 hover:bg-[#e6f5f1]"
+              ? "bg-[#2e2822] text-white shadow-[0_14px_30px_-14px_rgba(8,63,52,0.7)]"
+              : "bg-[#f5eedd] text-[#2e2822] ring-1 ring-[#2e2822]/10 hover:bg-[#f3ecdd]"
           }`}
         >
           <option.icon className="h-5 w-5" aria-hidden />
           <span className="mt-1.5 block text-sm font-extrabold">{option.label}</span>
-          <span className={`block text-xs ${role === option.value ? "text-white/70" : "text-[#5f716e]"}`}>
+          <span className={`block text-xs ${role === option.value ? "text-white/70" : "text-[#6e6455]"}`}>
             {option.hint}
           </span>
         </button>

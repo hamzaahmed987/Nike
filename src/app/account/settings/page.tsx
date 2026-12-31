@@ -86,7 +86,7 @@ export default function AccountSettings() {
   }
 
   if (!checked) {
-    return <main className="bg-[#faf5ec] py-20 text-center text-sm text-[#8a8172]">Loading account settings…</main>;
+    return <main className="bg-[#faf5ec] py-20 text-center text-sm text-[#6e6455]">Loading account settings…</main>;
   }
 
   if (!member) {
@@ -97,7 +97,7 @@ export default function AccountSettings() {
             <User className="h-7 w-7" aria-hidden />
           </span>
           <h1 className="display-type mt-4 text-3xl text-[#2e2822]">Account settings</h1>
-          <p className="mx-auto mt-2 max-w-[44ch] text-sm text-[#8a8172]">
+          <p className="mx-auto mt-2 max-w-[44ch] text-sm text-[#6e6455]">
             Sign in to see your personal details and change your password.
           </p>
           <Link href="/JoinUs?mode=signin" className="mt-7 inline-block rounded-full bg-[#2e2822] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#8a7a5c]">
@@ -127,8 +127,8 @@ export default function AccountSettings() {
           </span>
           <div className="min-w-0">
             <p className="truncate text-lg font-extrabold text-[#2e2822]">{fullName}</p>
-            <p className="truncate text-sm text-[#8a8172]">{member.email}</p>
-            <p className="mt-1 text-xs font-semibold text-[#8a8172]">
+            <p className="truncate text-sm text-[#6e6455]">{member.email}</p>
+            <p className="mt-1 text-xs font-semibold text-[#6e6455]">
               {member.role === "seller" ? `Seller · ${member.shopName || "My shop"}` : "Buyer"}
               {member.country ? ` · ${member.country}` : ""}
               {member.joinedAt
@@ -158,7 +158,7 @@ export default function AccountSettings() {
             <div>
               <label htmlFor="email" className="text-sm font-bold">Email</label>
               <input id="email" value={member.email} disabled className={`${inputClass} cursor-not-allowed opacity-60`} />
-              <p className="mt-1.5 text-xs text-[#8a8172]">Your sign-in email cannot be changed here.</p>
+              <p className="mt-1.5 text-xs text-[#6e6455]">Your sign-in email cannot be changed here.</p>
             </div>
             <div>
               <label htmlFor="country" className="text-sm font-bold">Country</label>
@@ -200,7 +200,7 @@ export default function AccountSettings() {
                     type="button"
                     onClick={() => setShowPasswords((value) => !value)}
                     aria-label={showPasswords ? "Hide passwords" : "Show passwords"}
-                    className="absolute right-3 top-1/2 mt-0.5 -translate-y-1/2 rounded-full p-1 text-[#8a8172] transition hover:text-[#2e2822]"
+                    className="absolute right-3 top-1/2 mt-0.5 -translate-y-1/2 rounded-full p-1 text-[#6e6455] transition hover:text-[#2e2822]"
                   >
                     {showPasswords ? <EyeOff className="h-4.5 w-4.5" /> : <Eye className="h-4.5 w-4.5" />}
                   </button>
@@ -216,7 +216,7 @@ export default function AccountSettings() {
         <section className={`${cardClass} mt-5 flex flex-wrap items-center justify-between gap-4`}>
           <div>
             <h2 className="display-type text-2xl text-[#2e2822]">Sign out</h2>
-            <p className="mt-1 text-sm text-[#8a8172]">You are signed in as {member.email} on this device.</p>
+            <p className="mt-1 text-sm text-[#6e6455]">You are signed in as {member.email} on this device.</p>
           </div>
           <button
             type="button"
