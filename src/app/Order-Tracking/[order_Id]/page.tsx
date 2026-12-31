@@ -110,7 +110,7 @@ export default function OrderTracking({ params }: { params: Promise<{ order_Id: 
             <div className="flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="display-type text-xl text-[#2e2822]">{order.orderId}</h2>
               <p className="text-sm text-[#6e6455]">
-                Placed {new Date(order.createdAt).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                Placed {new Date(order.createdAt).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" })}
               </p>
             </div>
 
@@ -146,13 +146,13 @@ export default function OrderTracking({ params }: { params: Promise<{ order_Id: 
                   <span className="font-semibold text-[#2e2822]">
                     {item.name} <span className="font-normal text-[#6e6455]">× {item.quantity}</span>
                   </span>
-                  <span className="font-extrabold">₹ {(item.price * item.quantity).toLocaleString("en-IN")}</span>
+                  <span className="font-extrabold">${(item.price * item.quantity).toLocaleString("en-US")}</span>
                 </li>
               ))}
             </ul>
             <div className="flex justify-between border-t border-[#2e2822]/10 pt-4 text-lg font-extrabold text-[#2e2822]">
               <span>Total</span>
-              <span>₹ {order.total.toLocaleString("en-IN")}</span>
+              <span>${order.total.toLocaleString("en-US")}</span>
             </div>
           </section>
         )}

@@ -85,7 +85,11 @@ async function fetchSanityProducts(): Promise<StoreProduct[]> {
     );
     if (!response.ok) return [];
     const data = await response.json();
-    return (data.result ?? []) as StoreProduct[];
+    // Sanity catalogue prices are in rupees; storefront sells in USD.
+    return ((data.result ?? []) as StoreProduct[]).map((p) => ({
+      ...p,
+      price: Math.round((p.price ?? 0) / 83),
+    }));
   } catch {
     return [];
   }

@@ -48,7 +48,7 @@ export async function POST(request: Request) {
   };
 
   const subtotal = items.reduce((sum, i) => sum + i.price * i.quantity, 0);
-  order.deliveryFee = subtotal >= 10000 ? 0 : 499;
+  order.deliveryFee = subtotal >= 120 ? 0 : 6;
   order.total = subtotal + order.deliveryFee;
 
   try {

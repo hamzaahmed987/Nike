@@ -67,7 +67,7 @@ export default function Products() {
       {/* Map through the products array */}
       {products.map((product: Product) => (
         <Link href={`/Products/${product._id}`} key={product._id}>
-        <div className="group rounded-2xl bg-white p-3 shadow-[0_12px_32px_-18px_rgba(15,36,34,0.25)] ring-1 ring-[#0f2422]/5 transition hover:-translate-y-1 sm:rounded-3xl sm:p-4">
+        <div className="group rounded-2xl bg-white p-3 shadow-[0_12px_32px_-18px_rgba(46,40,34,0.25)] ring-1 ring-[#2e2822]/5 transition hover:-translate-y-1 sm:rounded-3xl sm:p-4">
           <img
             src={product.imageUrl}
             alt={product.productName}
@@ -75,7 +75,7 @@ export default function Products() {
           />
           <h3 className="line-clamp-2 text-sm font-medium leading-snug sm:text-lg">{product.productName}</h3>
           <p className="mt-0.5 line-clamp-1 text-xs text-gray-500 sm:text-sm">{product.colors}</p>
-          <p className="mt-1 text-sm font-medium text-gray-900 sm:text-base">MRP: ₹ {product.price?.toLocaleString("en-IN")}</p>
+          <p className="mt-1 text-sm font-medium text-gray-900 sm:text-base">MRP: ${product.price?.toLocaleString("en-US")}</p>
         </div>
         </Link>
       ))}

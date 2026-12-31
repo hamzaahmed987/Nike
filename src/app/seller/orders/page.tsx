@@ -16,7 +16,7 @@ export default function SellerOrders() {
       />
 
       <section className="mb-8 grid grid-cols-2 gap-3 sm:gap-4" aria-label="Sales numbers">
-        <StatCard label="Revenue" value={`₹ ${revenue.toLocaleString("en-IN")}`} hint="Excluding cancelled orders" />
+        <StatCard label="Revenue" value={`$${revenue.toLocaleString("en-US")}`} hint="Excluding cancelled orders" />
         <StatCard label="Units sold" value={String(unitsSold)} tone="amber" />
       </section>
 
@@ -36,14 +36,14 @@ export default function SellerOrders() {
                   <span className="block truncate text-sm font-bold">{item.product_name} × {item.quantity}</span>
                   <span className="text-xs text-[#6e6455]">
                     {item.orders?.order_number} · {item.orders?.customer_first_name} {item.orders?.customer_last_name} · {item.orders?.customer_email}
-                    {item.orders?.created_at ? ` · ${new Date(item.orders.created_at).toLocaleDateString("en-IN")}` : ""}
+                    {item.orders?.created_at ? ` · ${new Date(item.orders.created_at).toLocaleDateString("en-US")}` : ""}
                   </span>
                 </span>
                 <span className="flex items-center gap-3">
                   <span className="rounded-full bg-[#f3ecdd] px-3 py-1 text-xs font-bold capitalize text-[#2e2822]">
                     {item.orders?.status}
                   </span>
-                  <span className="font-extrabold">₹ {(item.price * item.quantity).toLocaleString("en-IN")}</span>
+                  <span className="font-extrabold">${(item.price * item.quantity).toLocaleString("en-US")}</span>
                 </span>
               </li>
             ))}

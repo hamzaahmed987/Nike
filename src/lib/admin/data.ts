@@ -76,11 +76,11 @@ export async function getAdminData() {
 }
 
 export function formatPrice(value: number) {
-  return `₹ ${value.toLocaleString("en-IN")}`;
+  return `$${value.toLocaleString("en-US")}`;
 }
 
 export function formatDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-IN", {
+  return new Date(iso).toLocaleDateString("en-US", {
     day: "numeric",
     month: "short",
     year: "numeric",

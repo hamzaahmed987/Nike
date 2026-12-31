@@ -66,7 +66,7 @@ export default function WishListPage() {
                   <h3 className="mt-3 line-clamp-2 text-sm font-bold text-[#2e2822]">{item.name}</h3>
                 </Link>
                 <p className="mt-1 text-sm font-extrabold text-[#2e2822]">
-                  ₹ {item.price.toLocaleString("en-IN")}
+                  ${item.price.toLocaleString("en-US")}
                 </p>
                 <div className="mt-3 flex gap-2">
                   <button

@@ -102,7 +102,7 @@ export default function AccountMenu({
               <dt className="text-[#6e6455]">Member since</dt>
               <dd className="font-semibold">
                 {member.joinedAt
-                  ? new Date(member.joinedAt).toLocaleDateString("en-IN", { month: "short", year: "numeric" })
+                  ? new Date(member.joinedAt).toLocaleDateString("en-US", { month: "short", year: "numeric" })
                   : "—"}
               </dd>
             </div>

@@ -110,7 +110,7 @@ export default function ProductDetailClient({ product }: { product: DetailProduc
               </p>
             )}
             <p className="mt-3 text-2xl font-extrabold text-[#2e2822]">
-              ₹ {product.price.toLocaleString("en-IN")}
+              ${product.price.toLocaleString("en-US")}
               <span className="ml-2 align-middle text-sm font-semibold text-[#6e6455]">incl. taxes</span>
             </p>
             <p className={`mt-2 text-sm font-bold ${out ? "text-[#b3261e]" : stock <= 10 ? "text-[#7a5410]" : "text-[#8a7a5c]"}`}>
@@ -230,7 +230,7 @@ export default function ProductDetailClient({ product }: { product: DetailProduc
             <div className="mt-7 space-y-2.5 rounded-3xl bg-white p-5 text-sm ring-1 ring-[#2e2822]/5">
               <p className="flex items-center gap-2.5 text-[#5c554a]">
                 <Truck className="h-4.5 w-4.5 shrink-0 text-[#8a7a5c]" aria-hidden />
-                Free delivery on orders ₹10,000+. Flat ₹499 below that.
+                Free delivery on orders $120+. Flat $6 below that.
               </p>
               <p className="flex items-center gap-2.5 text-[#5c554a]">
                 <RotateCcw className="h-4.5 w-4.5 shrink-0 text-[#8a7a5c]" aria-hidden />
@@ -262,7 +262,7 @@ export default function ProductDetailClient({ product }: { product: DetailProduc
                   <h3 className="mt-3 line-clamp-2 text-sm font-bold text-[#2e2822]">{p.productName}</h3>
                   <p className="mt-0.5 text-xs text-[#6e6455]">{p.category}</p>
                   <p className="mt-1 text-sm font-extrabold text-[#2e2822]">
-                    ₹ {p.price.toLocaleString("en-IN")}
+                    ${p.price.toLocaleString("en-US")}
                   </p>
                 </Link>
               ))}

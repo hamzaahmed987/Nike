@@ -169,7 +169,7 @@ export default function Header() {
                     </span>
                     {typeof product.price === "number" && (
                       <span className="text-sm font-medium text-[#2e2822]">
-                        ₹ {product.price.toLocaleString("en-IN")}
+                        ${product.price.toLocaleString("en-US")}
                       </span>
                     )}
                   </Link>

@@ -41,7 +41,7 @@ export default function Recommendation() {
             {product.sellerName ? ` · Sold by ${product.sellerName}` : ""}
           </p>
           <p className="mt-1 text-sm font-extrabold text-[#2e2822]">
-            ₹ {product.price.toLocaleString("en-IN")}
+            ${product.price.toLocaleString("en-US")}
           </p>
         </Link>
       ))}

@@ -16,7 +16,7 @@ export default async function AdminOverview() {
     const total = orders
       .filter((o) => o.status !== "cancelled" && o.createdAt.slice(0, 10) === key)
       .reduce((sum, o) => sum + o.total, 0);
-    return { label: day.toLocaleDateString("en-IN", { weekday: "short" }), total };
+    return { label: day.toLocaleDateString("en-US", { weekday: "short" }), total };
   });
   const maxDay = Math.max(...last7.map((d) => d.total), 1);
   const topProducts = [...products].sort((a, b) => b.sold - a.sold).slice(0, 5);

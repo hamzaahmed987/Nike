@@ -189,9 +189,9 @@ export default function ShopGrid({
               <div className="mt-3 space-y-1.5">
                 {[
                   { label: "All prices", value: null },
-                  { label: "Under ₹ 7,500", value: 7500 },
-                  { label: "Under ₹ 10,000", value: 10000 },
-                  { label: "Under ₹ 15,000", value: 15000 },
+                  { label: "Under $7,500", value: 7500 },
+                  { label: "Under $120", value: 10000 },
+                  { label: "Under $15,000", value: 15000 },
                 ].map((option) => (
                   <button
                     key={option.label}
@@ -338,7 +338,7 @@ export default function ShopGrid({
                       </p>
                       <div className="mt-2 flex items-center justify-between gap-2">
                         <p className="text-sm font-extrabold text-[#2e2822]">
-                          ₹ {product.price.toLocaleString("en-IN")}
+                          ${product.price.toLocaleString("en-US")}
                         </p>
                         <p className={`text-[11px] font-bold ${out ? "text-[#b3261e]" : (product.inventory ?? 0) <= 10 ? "text-[#7a5410]" : "text-[#8a7a5c]"}`}>
                           {out ? "Out of stock" : `${product.inventory} left`}

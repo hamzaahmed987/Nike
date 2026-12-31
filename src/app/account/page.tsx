@@ -126,7 +126,7 @@ export default function Account() {
                     </span>
                   </p>
                   <p className="text-sm text-[#6e6455]">
-                    {new Date(order.created_at).toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" })}
+                    {new Date(order.created_at).toLocaleDateString("en-US", { day: "numeric", month: "short", year: "numeric" })}
                   </p>
                 </div>
                 <ul className="mt-3 space-y-1.5 text-sm text-[#5c554a]">
@@ -136,12 +136,12 @@ export default function Account() {
                         {item.product_name} × {item.quantity}
                         {item.seller_name ? <span className="text-[#6e6455]"> · Sold by {item.seller_name}</span> : null}
                       </span>
-                      <span className="font-semibold">₹ {(item.price * item.quantity).toLocaleString("en-IN")}</span>
+                      <span className="font-semibold">${(item.price * item.quantity).toLocaleString("en-US")}</span>
                     </li>
                   ))}
                 </ul>
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-[#2e2822]/10 pt-4">
-                  <p className="font-extrabold text-[#2e2822]">Total ₹ {order.total.toLocaleString("en-IN")}</p>
+                  <p className="font-extrabold text-[#2e2822]">Total ${order.total.toLocaleString("en-US")}</p>
                   <Link href={`/Order-Tracking/${order.order_number}`} className="text-sm font-bold text-[#8a7a5c] hover:underline">
                     Track delivery
                   </Link>

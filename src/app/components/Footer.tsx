@@ -122,7 +122,7 @@ export default function Footer() {
         <div className="mt-10 flex flex-col gap-4 border-t border-[#2e2822]/10 pt-6 text-[13px] sm:mt-14 sm:gap-5 sm:pt-8 sm:text-sm sm:flex-row sm:items-center sm:justify-between">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-2">
             <span className="flex items-center gap-2 text-[#2e2822]">
-              <span aria-hidden>🌍</span> India
+              <span aria-hidden>🌍</span> United States
             </span>
             <span>© {year} Nike, Inc. All Rights Reserved</span>
           </div>

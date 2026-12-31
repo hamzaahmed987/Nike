@@ -21,7 +21,7 @@ export default function SellerOverview() {
       />
 
       <section className="grid grid-cols-2 gap-3 sm:gap-4 xl:grid-cols-4" aria-label="Shop numbers">
-        <StatCard label="Revenue" value={`₹ ${revenue.toLocaleString("en-IN")}`} hint="From your product sales" />
+        <StatCard label="Revenue" value={`$${revenue.toLocaleString("en-US")}`} hint="From your product sales" />
         <StatCard label="Units sold" value={String(unitsSold)} tone="amber" />
         <StatCard label="Products listed" value={String(products.length)} tone="blue" />
         <StatCard label="Stock left" value={String(stock)} hint={lowStock.length ? `${lowStock.length} low on stock` : "Healthy"} tone={lowStock.length ? "red" : "teal"} />
@@ -61,7 +61,7 @@ export default function SellerOverview() {
                       {item.orders?.order_number} · {item.orders?.customer_first_name} {item.orders?.customer_last_name} · {item.orders?.status}
                     </span>
                   </span>
-                  <span className="font-extrabold">₹ {(item.price * item.quantity).toLocaleString("en-IN")}</span>
+                  <span className="font-extrabold">${(item.price * item.quantity).toLocaleString("en-US")}</span>
                 </li>
               ))}
             </ul>

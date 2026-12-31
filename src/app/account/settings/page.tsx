@@ -132,7 +132,7 @@ export default function AccountSettings() {
               {member.role === "seller" ? `Seller · ${member.shopName || "My shop"}` : "Buyer"}
               {member.country ? ` · ${member.country}` : ""}
               {member.joinedAt
-                ? ` · Member since ${new Date(member.joinedAt).toLocaleDateString("en-IN", { month: "short", year: "numeric" })}`
+                ? ` · Member since ${new Date(member.joinedAt).toLocaleDateString("en-US", { month: "short", year: "numeric" })}`
                 : ""}
               {" · Signed in"}
             </p>

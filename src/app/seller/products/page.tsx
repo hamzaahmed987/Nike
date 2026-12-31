@@ -82,7 +82,7 @@ export default function SellerProducts() {
               )}
               <h3 className="mt-3 line-clamp-2 text-sm font-bold">{p.name}</h3>
               <p className="mt-0.5 text-xs text-[#6e6455]">{p.category} · {p.inventory} left</p>
-              <p className="mt-1 text-sm font-extrabold">₹ {p.price.toLocaleString("en-IN")}</p>
+              <p className="mt-1 text-sm font-extrabold">${p.price.toLocaleString("en-US")}</p>
               <div className="mt-3 flex gap-2">
                 <Link
                   href={`/seller/products/new?edit=${p.id}`}

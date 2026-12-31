@@ -160,7 +160,7 @@ export default function JoinForm({ onSwitch, next }: { onSwitch?: () => void; ne
           onChange={(e) => setForm({ ...form, country: e.target.value })}
           className={authInputClass}
         >
-          {["Pakistan", "India", "UAE", "USA", "Canada", "UK"].map((c) => (
+          {["United States", "Pakistan", "UAE", "Canada", "UK"].map((c) => (
             <option key={c} value={c}>{c}</option>
           ))}
         </select>

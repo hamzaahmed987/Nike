@@ -213,7 +213,7 @@ export default function ProductRail({
                       </h3>
                       {typeof product.price === "number" && (
                         <p className="shrink-0 text-sm font-medium text-[#2e2822] sm:text-base">
-                          ₹ {product.price.toLocaleString("en-IN")}
+                          ${product.price.toLocaleString("en-US")}
                         </p>
                       )}
                     </div>

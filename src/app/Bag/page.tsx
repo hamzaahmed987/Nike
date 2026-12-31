@@ -7,8 +7,8 @@ import Recommendation from "../components/Recommendation";
 import { useCart } from "../components/CartContext";
 import { useWishList } from "../components/WishList";
 
-const FREE_DELIVERY_MIN = 10000;
-const DELIVERY_FEE = 499;
+const FREE_DELIVERY_MIN = 120;
+const DELIVERY_FEE = 6;
 
 export default function Bag() {
   const { cart, removeFromCart, updateCartItemQuantity, addToCart } = useCart();
@@ -50,8 +50,8 @@ export default function Bag() {
                   <p><strong>Free delivery unlocked.</strong> Your order ships free.</p>
                 ) : (
                   <p>
-                    Add <strong>₹ {awayFromFree.toLocaleString("en-IN")}</strong> more for free
-                    delivery (free over ₹ {FREE_DELIVERY_MIN.toLocaleString("en-IN")}).
+                    Add <strong>${awayFromFree.toLocaleString("en-US")}</strong> more for free
+                    delivery (free over ${FREE_DELIVERY_MIN.toLocaleString("en-US")}).
                   </p>
                 )}
               </div>
@@ -70,7 +70,7 @@ export default function Bag() {
                     <div className="min-w-0 flex-1">
                       <h3 className="font-bold leading-snug text-[#2e2822]">{item.name}</h3>
                       <p className="mt-0.5 text-sm text-[#6e6455]">
-                        ₹ {item.price.toLocaleString("en-IN")} each
+                        ${item.price.toLocaleString("en-US")} each
                       </p>
                       <div className="mt-3 flex flex-wrap items-center gap-3">
                         <div className="flex items-center rounded-full ring-1 ring-[#2e2822]/15">
@@ -103,7 +103,7 @@ export default function Bag() {
                       </div>
                     </div>
                     <p className="shrink-0 font-extrabold text-[#2e2822]">
-                      ₹ {(item.price * item.quantity).toLocaleString("en-IN")}
+                      ${(item.price * item.quantity).toLocaleString("en-US")}
                     </p>
                   </li>
                 ))}
@@ -115,16 +115,16 @@ export default function Bag() {
               <dl className="mt-4 space-y-2.5 text-sm">
                 <div className="flex justify-between">
                   <dt className="text-[#6e6455]">Subtotal</dt>
-                  <dd className="font-semibold">₹ {subtotal.toLocaleString("en-IN")}</dd>
+                  <dd className="font-semibold">${subtotal.toLocaleString("en-US")}</dd>
                 </div>
                 <div className="flex justify-between">
                   <dt className="text-[#6e6455]">Delivery</dt>
-                  <dd className="font-semibold">{delivery === 0 ? "Free" : `₹ ${delivery.toLocaleString("en-IN")}`}</dd>
+                  <dd className="font-semibold">{delivery === 0 ? "Free" : `$${delivery.toLocaleString("en-US")}`}</dd>
                 </div>
               </dl>
               <div className="mt-4 flex justify-between border-t border-[#2e2822]/10 pt-4 text-lg font-extrabold text-[#2e2822]">
                 <span>Total</span>
-                <span>₹ {(subtotal + delivery).toLocaleString("en-IN")}</span>
+                <span>${(subtotal + delivery).toLocaleString("en-US")}</span>
               </div>
               <Link
                 href="/CheckOut"
@@ -159,7 +159,7 @@ export default function Bag() {
                     )}
                     <h3 className="mt-3 line-clamp-2 text-sm font-bold text-[#2e2822]">{item.name}</h3>
                   </Link>
-                  <p className="mt-1 text-sm font-extrabold">₹ {item.price.toLocaleString("en-IN")}</p>
+                  <p className="mt-1 text-sm font-extrabold">${item.price.toLocaleString("en-US")}</p>
                   <div className="mt-3 flex gap-2">
                     <button
                       type="button"

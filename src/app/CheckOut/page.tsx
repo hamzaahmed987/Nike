@@ -8,8 +8,8 @@ import { CheckCircle2, Lock, ShoppingBag } from "lucide-react";
 import { useCart } from "../components/CartContext";
 import { memberAccessToken, signedInMember } from "@/lib/member";
 
-const FREE_DELIVERY_MIN = 10000;
-const DELIVERY_FEE = 499;
+const FREE_DELIVERY_MIN = 120;
+const DELIVERY_FEE = 6;
 
 type FormData = {
   firstName: string;
@@ -275,7 +275,7 @@ export default function CheckOut() {
               className="btn-shine mt-7 flex w-full items-center justify-center gap-2 rounded-full bg-[#2e2822] py-4 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#8a7a5c] active:scale-[0.99] disabled:opacity-60"
             >
               <Lock className="h-4.5 w-4.5" aria-hidden />
-              {placing ? "Placing your order…" : `Place order · ₹ ${total.toLocaleString("en-IN")}`}
+              {placing ? "Placing your order…" : `Place order · $${total.toLocaleString("en-US")}`}
             </button>
             <p className="mt-3 text-center text-xs text-[#6e6455]">
               Cash on delivery. Free returns within 30 days.
@@ -301,7 +301,7 @@ export default function CheckOut() {
                     <span className="text-xs text-[#6e6455]">Qty {item.quantity}</span>
                   </span>
                   <span className="shrink-0 text-sm font-extrabold">
-                    ₹ {(item.price * item.quantity).toLocaleString("en-IN")}
+                    ${(item.price * item.quantity).toLocaleString("en-US")}
                   </span>
                 </li>
               ))}
@@ -309,22 +309,22 @@ export default function CheckOut() {
             <dl className="mt-5 space-y-2 border-t border-[#2e2822]/10 pt-4 text-sm">
               <div className="flex justify-between">
                 <dt className="text-[#6e6455]">Subtotal</dt>
-                <dd className="font-semibold">₹ {subtotal.toLocaleString("en-IN")}</dd>
+                <dd className="font-semibold">${subtotal.toLocaleString("en-US")}</dd>
               </div>
               <div className="flex justify-between">
                 <dt className="text-[#6e6455]">Delivery</dt>
                 <dd className="font-semibold">
-                  {delivery === 0 ? "Free" : `₹ ${delivery.toLocaleString("en-IN")}`}
+                  {delivery === 0 ? "Free" : `$${delivery.toLocaleString("en-US")}`}
                 </dd>
               </div>
               <div className="flex justify-between pt-1 text-lg font-extrabold text-[#2e2822]">
                 <dt>Total</dt>
-                <dd>₹ {total.toLocaleString("en-IN")}</dd>
+                <dd>${total.toLocaleString("en-US")}</dd>
               </div>
             </dl>
             {delivery > 0 && (
               <p className="mt-3 rounded-2xl bg-[#f3ecdd] px-3.5 py-2.5 text-[13px] font-semibold text-[#2e2822]">
-                Add ₹ {(FREE_DELIVERY_MIN - subtotal).toLocaleString("en-IN")} more for free delivery.
+                Add ${(FREE_DELIVERY_MIN - subtotal).toLocaleString("en-US")} more for free delivery.
               </p>
             )}
           </aside>
