@@ -45,22 +45,22 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="overflow-hidden bg-[#083f34] text-[#8aa39c]">
+    <footer className="overflow-hidden bg-[#171512] text-[#a39a86]">
       {/* Member CTA */}
       <div className="border-b border-white/10">
         <div className="mx-auto flex max-w-[1440px] flex-col items-start justify-between gap-5 px-4 py-10 sm:gap-6 sm:px-8 sm:py-12 lg:flex-row lg:items-center lg:px-12">
           <div>
             <p className="display-type text-3xl text-white sm:text-5xl">
-              Just do it<span className="text-[#6ee6a3]">.</span>
+              Just do it<span className="text-[#d7e94a]">.</span>
             </p>
-            <p className="mt-2 max-w-md text-[13px] leading-relaxed sm:mt-3 sm:text-sm text-[#8aa39c]">
+            <p className="mt-2 max-w-md text-[13px] leading-relaxed sm:mt-3 sm:text-sm text-[#a39a86]">
               Join Nike Membership for early access to drops, member-only
               products and free delivery on every order.
             </p>
           </div>
           <Link
             href="/JoinUs"
-            className="btn-shine group inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#0f2422] sm:px-7 sm:py-3.5 transition hover:bg-[#6ee6a3] active:scale-95"
+            className="btn-shine group inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-semibold text-[#171512] sm:px-7 sm:py-3.5 transition hover:bg-[#d7e94a] active:scale-95"
           >
             Become a Member
             <ArrowRight className="h-4 w-4 transition-transform group-hover:translate-x-1" aria-hidden />
@@ -104,7 +104,7 @@ export default function Footer() {
                   target="_blank"
                   rel="noreferrer"
                   aria-label={social.label}
-                  className="grid h-11 w-11 place-items-center rounded-full bg-white/10 transition hover:-translate-y-1 hover:bg-[#6ee6a3] [&:hover_img]:invert-0"
+                  className="grid h-11 w-11 place-items-center rounded-full bg-white/10 transition hover:-translate-y-1 hover:bg-[#d7e94a] [&:hover_img]:invert-0"
                 >
                   <Image
                     src={social.src}

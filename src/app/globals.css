@@ -3,11 +3,11 @@
 @tailwind utilities;
 
 :root {
-  --background: #f4f8f7;
-  --foreground: #0f2422;
-  --volt: #6ee6a3;
-  --teal: #0b5a49;
-  --teal-dark: #083f34;
+  --background: #f4f1ea;
+  --foreground: #171512;
+  --volt: #d7e94a;
+  --teal: #556b2f;
+  --teal-dark: #171512;
   --amber: #e8a23a;
 }
 
@@ -42,9 +42,10 @@ body {
 
 .display-type {
   font-family: var(--font-bricolage), var(--font-figtree), sans-serif;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  line-height: 1.02;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  line-height: 0.98;
+  text-transform: uppercase;
 }
 
 /* Animated underline used by the main navigation */
@@ -159,7 +160,7 @@ body {
 }
 
 .product-card:hover .product-media img {
-  transform: scale(1.08) rotate(-2deg);
+  transform: scale(1.05);
 }
 
 .product-card .quick-view {
@@ -198,12 +199,8 @@ body {
   color: #111111;
 }
 
-/* Buttons with a light sweep on hover */
-.btn-shine {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-}
+/* Buttons: flat, no shine sweep */
+.btn-shine { position: relative; }
 
 .btn-shine::after {
   content: "";
@@ -235,7 +232,7 @@ body {
 }
 
 .skeleton {
-  background: linear-gradient(100deg, #e3ede8 40%, #f2f7f4 50%, #e3ede8 60%);
+  background: linear-gradient(100deg, #e7e0cf 40%, #f1ebdc 50%, #e7e0cf 60%);
   background-size: 200% 100%;
   animation: shimmer 1.4s linear infinite;
 }

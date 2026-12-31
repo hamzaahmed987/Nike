@@ -1,20 +1,21 @@
 import type { Metadata } from "next";
-import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import { Anton, Archivo } from "next/font/google";
 import "./globals.css";
 import Header from "../app/components/Header";
 import Footer from "../app/components/Footer";
 import { CartProvider } from "../app/components/CartContext";
 import { WishListProvider } from "../app/components/WishList";
 
-// Same type pairing as vizara.najam.pk: Bricolage Grotesque for display
-// headings, Figtree for body text.
-const bricolage = Bricolage_Grotesque({
+// Editorial sportswear pairing: Anton (condensed poster type) for display,
+// Archivo for body. Variable names kept stable across the codebase.
+const bricolage = Anton({
   subsets: ["latin"],
+  weight: "400",
   variable: "--font-bricolage",
   display: "swap",
 });
 
-const figtree = Figtree({
+const figtree = Archivo({
   subsets: ["latin"],
   variable: "--font-figtree",
   display: "swap",

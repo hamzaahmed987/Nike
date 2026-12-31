@@ -13,14 +13,14 @@ export default async function ProductDetail({ params }: ProductDetailProps) {
 
   if (!product) {
     return (
-      <main className="bg-[#f4f8f7] px-4 py-20 text-center">
-        <h1 className="display-type text-3xl text-[#0f2422]">Product not found</h1>
-        <p className="mx-auto mt-2 max-w-[42ch] text-sm text-[#5f716e]">
+      <main className="bg-[#f4f1ea] px-4 py-20 text-center">
+        <h1 className="display-type text-3xl text-[#171512]">Product not found</h1>
+        <p className="mx-auto mt-2 max-w-[42ch] text-sm text-[#6f6a5e]">
           This product may have sold out or moved. The full collection is still here.
         </p>
         <Link
           href="/Products"
-          className="mt-6 inline-block rounded-full bg-[#0f2422] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#083f34]"
+          className="mt-6 inline-block rounded-[3px] bg-[#171512] px-7 py-3.5 text-sm font-bold text-white transition hover:bg-[#556b2f]"
         >
           Shop everything
         </Link>

@@ -8,9 +8,9 @@ const STATUSES = ["new", "confirmed", "shipped", "delivered", "cancelled"] as co
 
 const STATUS_STYLE: Record<string, string> = {
   new: "bg-[#e7ebff] text-[#3b4a9e]",
-  confirmed: "bg-[#e6f5f1] text-[#083f34]",
+  confirmed: "bg-[#ece7da] text-[#171512]",
   shipped: "bg-[#fdf3e0] text-[#7a5410]",
-  delivered: "bg-[#e6f5f1] text-[#0b5a49]",
+  delivered: "bg-[#ece7da] text-[#556b2f]",
   cancelled: "bg-[#fdecec] text-[#b3261e]",
 };
 
@@ -90,13 +90,13 @@ export default function OrdersClient({ initialOrders }: { initialOrders: Order[]
   return (
     <>
       <div className="mb-4 flex flex-wrap items-center gap-2.5">
-        <label className="flex min-w-[200px] flex-1 items-center gap-2.5 rounded-full border-[1.5px] border-[#0f2422]/10 bg-white py-2.5 pl-4 pr-3 shadow-sm transition focus-within:border-[#0b5a49] focus-within:ring-4 focus-within:ring-[#0b5a49]/15 sm:max-w-sm">
-          <Search className="h-4 w-4 shrink-0 text-[#5f716e]" aria-hidden />
+        <label className="flex min-w-[200px] flex-1 items-center gap-2.5 rounded-full border-[1.5px] border-[#171512]/10 bg-white py-2.5 pl-4 pr-3 shadow-sm transition focus-within:border-[#556b2f] focus-within:ring-4 focus-within:ring-[#556b2f]/15 sm:max-w-sm">
+          <Search className="h-4 w-4 shrink-0 text-[#6f6a5e]" aria-hidden />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search order, customer, product…"
-            className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[#8aa39c]"
+            className="min-w-0 flex-1 bg-transparent text-sm outline-none placeholder:text-[#a39a86]"
             aria-label="Search orders"
           />
         </label>
@@ -108,8 +108,8 @@ export default function OrdersClient({ initialOrders }: { initialOrders: Order[]
               onClick={() => setStatusFilter(s)}
               className={`rounded-full px-3.5 py-2 text-[13px] font-bold capitalize transition ${
                 statusFilter === s
-                  ? "bg-[#083f34] text-white"
-                  : "bg-white text-[#3d5550] ring-1 ring-[#0f2422]/10 hover:bg-[#eef5f1]"
+                  ? "bg-[#171512] text-white"
+                  : "bg-white text-[#4a463c] ring-1 ring-[#171512]/10 hover:bg-[#efe9db]"
               }`}
             >
               {s}
@@ -120,26 +120,26 @@ export default function OrdersClient({ initialOrders }: { initialOrders: Order[]
           type="button"
           onClick={exportCsv}
           disabled={visible.length === 0}
-          className="ml-auto inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-[#0f2422] shadow-sm ring-1 ring-[#0f2422]/10 transition hover:bg-[#eef5f1] disabled:opacity-50"
+          className="ml-auto inline-flex items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-bold text-[#171512] shadow-sm ring-1 ring-[#171512]/10 transition hover:bg-[#efe9db] disabled:opacity-50"
         >
           <Download className="h-4 w-4" aria-hidden /> Export CSV
         </button>
       </div>
 
       {notice && (
-        <p role="status" className="mb-4 rounded-2xl bg-[#e6f5f1] px-4 py-3 text-sm font-semibold text-[#083f34]">
+        <p role="status" className="mb-4 rounded-2xl bg-[#ece7da] px-4 py-3 text-sm font-semibold text-[#171512]">
           {notice}
         </p>
       )}
 
       {visible.length === 0 ? (
-        <div className="rounded-3xl bg-white px-6 py-12 text-center ring-1 ring-[#0f2422]/5">
-          <p className="font-bold text-[#0f2422]">No orders match</p>
-          <p className="mt-1 text-sm text-[#5f716e]">Try a different search or status.</p>
+        <div className="rounded-3xl bg-white px-6 py-12 text-center ring-1 ring-[#171512]/5">
+          <p className="font-bold text-[#171512]">No orders match</p>
+          <p className="mt-1 text-sm text-[#6f6a5e]">Try a different search or status.</p>
         </div>
       ) : (
-        <section className="overflow-hidden rounded-3xl bg-white shadow-[0_12px_32px_-18px_rgba(15,36,34,0.25)] ring-1 ring-[#0f2422]/5">
-          <ul className="divide-y divide-[#0f2422]/5">
+        <section className="overflow-hidden rounded-3xl bg-white shadow-[0_12px_32px_-18px_rgba(23,21,18,0.25)] ring-1 ring-[#171512]/5">
+          <ul className="divide-y divide-[#171512]/5">
             {visible.map((order) => (
               <li key={order.orderId} className="px-5 py-4 sm:px-6">
                 <div className="flex flex-wrap items-start justify-between gap-3">
@@ -152,15 +152,15 @@ export default function OrdersClient({ initialOrders }: { initialOrders: Order[]
                         {order.status}
                       </span>
                     </p>
-                    <p className="mt-0.5 text-[13px] text-[#5f716e]">
+                    <p className="mt-0.5 text-[13px] text-[#6f6a5e]">
                       {order.orderId} · {formatDate(order.createdAt)} · {order.customer.email}
                       {order.customer.phone ? ` · ${order.customer.phone}` : ""}
                     </p>
-                    <p className="mt-1.5 text-sm text-[#3d5550]">
+                    <p className="mt-1.5 text-sm text-[#4a463c]">
                       {order.items.map((i) => `${i.name} × ${i.quantity}`).join(", ")}
                     </p>
                     {order.customer.address && (
-                      <p className="mt-0.5 text-[13px] text-[#5f716e]">{order.customer.address}</p>
+                      <p className="mt-0.5 text-[13px] text-[#6f6a5e]">{order.customer.address}</p>
                     )}
                   </div>
                   <div className="shrink-0 text-right">
@@ -173,7 +173,7 @@ export default function OrdersClient({ initialOrders }: { initialOrders: Order[]
                         value={order.status}
                         disabled={savingId === order.orderId}
                         onChange={(e) => changeStatus(order.orderId, e.target.value as Order["status"])}
-                        className="rounded-full border-[1.5px] border-[#0f2422]/15 bg-white px-3 py-2 text-[13px] font-bold capitalize outline-none transition focus:border-[#0b5a49] disabled:opacity-60"
+                        className="rounded-full border-[1.5px] border-[#171512]/15 bg-white px-3 py-2 text-[13px] font-bold capitalize outline-none transition focus:border-[#556b2f] disabled:opacity-60"
                       >
                         {STATUSES.map((s) => (
                           <option key={s} value={s}>

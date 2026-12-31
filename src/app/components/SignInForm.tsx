@@ -51,13 +51,13 @@ export default function SignInForm({ onSwitch, next }: { onSwitch?: () => void; 
         <div className="mt-7 space-y-3">
           <Link
             href="/Products"
-            className="block rounded-full bg-[#0f2422] py-3.5 text-center font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#083f34]"
+            className="block rounded-[3px] bg-[#171512] py-3.5 text-center font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#556b2f]"
           >
             Continue shopping
           </Link>
           <Link
             href="/WishList"
-            className="block rounded-full bg-white py-3.5 text-center font-bold text-[#0f2422] ring-1 ring-[#0f2422]/15 transition hover:bg-[#eef5f1]"
+            className="block rounded-full bg-white py-3.5 text-center font-bold text-[#171512] ring-1 ring-[#171512]/15 transition hover:bg-[#efe9db]"
           >
             My favourites
           </Link>
@@ -86,9 +86,9 @@ export default function SignInForm({ onSwitch, next }: { onSwitch?: () => void; 
         <RoleTabs role={role} onChange={setRole} />
       </div>
       <form onSubmit={submit} className="mt-5">
-        <label htmlFor="signin-email" className="text-sm font-bold text-[#0f2422]">Email</label>
+        <label htmlFor="signin-email" className="text-sm font-bold text-[#171512]">Email</label>
         <div className="relative">
-          <Mail className="pointer-events-none absolute left-5 top-1/2 h-[18px] w-[18px] -translate-y-1/3 text-[#0b5a49]" aria-hidden />
+          <Mail className="pointer-events-none absolute left-5 top-1/2 h-[18px] w-[18px] -translate-y-1/3 text-[#556b2f]" aria-hidden />
           <input
             id="signin-email"
             type="email"
@@ -100,11 +100,11 @@ export default function SignInForm({ onSwitch, next }: { onSwitch?: () => void; 
             className={`${authInputClass} pl-12`}
           />
         </div>
-        <label htmlFor="signin-password" className="mt-4 block text-sm font-bold text-[#0f2422]">
+        <label htmlFor="signin-password" className="mt-4 block text-sm font-bold text-[#171512]">
           Password
         </label>
         <div className="relative">
-          <Lock className="pointer-events-none absolute left-5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/3 text-[#0b5a49]" aria-hidden />
+          <Lock className="pointer-events-none absolute left-5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/3 text-[#556b2f]" aria-hidden />
           <input
             id="signin-password"
             type={show ? "text" : "password"}
@@ -119,7 +119,7 @@ export default function SignInForm({ onSwitch, next }: { onSwitch?: () => void; 
             type="button"
             onClick={() => setShow(!show)}
             aria-label={show ? "Hide password" : "Show password"}
-            className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/3 place-items-center rounded-full bg-[#e6f5f1] text-[#083f34]"
+            className="absolute right-2 top-1/2 grid h-9 w-9 -translate-y-1/3 place-items-center rounded-full bg-[#ece7da] text-[#171512]"
           >
             {show ? <EyeOff className="h-4 w-4" /> : <Eye className="h-4 w-4" />}
           </button>
@@ -133,13 +133,13 @@ export default function SignInForm({ onSwitch, next }: { onSwitch?: () => void; 
 
         <button
           type="submit"
-          className="btn-shine mt-6 w-full rounded-full bg-[#0f2422] py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#083f34] active:scale-[0.99]"
+          className="btn-shine mt-6 w-full rounded-[3px] bg-[#171512] py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#556b2f] active:scale-[0.99]"
         >
           {role === "seller" ? "Open Seller Centre" : "Sign In"}
         </button>
-        <p className="mt-5 text-center text-sm text-[#5f716e]">
+        <p className="mt-5 text-center text-sm text-[#6f6a5e]">
           Not a member?{" "}
-          <button type="button" onClick={onSwitch} className="font-bold text-[#0b5a49] hover:underline">
+          <button type="button" onClick={onSwitch} className="font-bold text-[#556b2f] hover:underline">
             Create account
           </button>
         </p>

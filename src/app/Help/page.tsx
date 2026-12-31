@@ -53,18 +53,18 @@ export default function Help() {
   }, [query]);
 
   return (
-    <main className="bg-[#f4f8f7]">
+    <main className="bg-[#f4f1ea]">
       <div className="mx-auto max-w-[1180px] px-4 py-8 sm:px-6 lg:py-10">
-        <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#0b5a49]">Help</p>
-        <h1 className="display-type mt-1 text-3xl text-[#0f2422] sm:text-4xl">How can we help?</h1>
+        <p className="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#556b2f]">Help</p>
+        <h1 className="display-type mt-1 text-3xl text-[#171512] sm:text-4xl">How can we help?</h1>
 
-        <label className="mt-6 flex max-w-xl items-center gap-2.5 rounded-full border-[1.5px] border-[#0f2422]/10 bg-white py-3 pl-4.5 pr-4 shadow-sm transition focus-within:border-[#0b5a49] focus-within:ring-4 focus-within:ring-[#0b5a49]/15">
-          <Search className="h-4.5 w-4.5 shrink-0 text-[#5f716e]" aria-hidden />
+        <label className="mt-6 flex max-w-xl items-center gap-2.5 rounded-full border-[1.5px] border-[#171512]/10 bg-white py-3 pl-4.5 pr-4 shadow-sm transition focus-within:border-[#556b2f] focus-within:ring-4 focus-within:ring-[#556b2f]/15">
+          <Search className="h-4.5 w-4.5 shrink-0 text-[#6f6a5e]" aria-hidden />
           <input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder="Search help — delivery, returns, sizes…"
-            className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#8aa39c]"
+            className="min-w-0 flex-1 bg-transparent text-[15px] outline-none placeholder:text-[#a39a86]"
             aria-label="Search help articles"
           />
         </label>
@@ -74,26 +74,26 @@ export default function Help() {
             <Link
               key={topic.title}
               href={topic.href}
-              className="rounded-3xl bg-white p-5 shadow-[0_12px_32px_-18px_rgba(15,36,34,0.25)] ring-1 ring-[#0f2422]/5 transition hover:-translate-y-1"
+              className="rounded-3xl bg-white p-5 shadow-[0_12px_32px_-18px_rgba(23,21,18,0.25)] ring-1 ring-[#171512]/5 transition hover:-translate-y-1"
             >
-              <span className="grid h-11 w-11 place-items-center rounded-full bg-[#e6f5f1] text-[#083f34]">
+              <span className="grid h-11 w-11 place-items-center rounded-full bg-[#ece7da] text-[#171512]">
                 <topic.icon className="h-5 w-5" aria-hidden />
               </span>
-              <span className="mt-3 block font-bold text-[#0f2422]">{topic.title}</span>
-              <span className="mt-0.5 block text-[13px] text-[#5f716e]">{topic.text}</span>
+              <span className="mt-3 block font-bold text-[#171512]">{topic.title}</span>
+              <span className="mt-0.5 block text-[13px] text-[#6f6a5e]">{topic.text}</span>
             </Link>
           ))}
         </div>
 
         <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_340px]">
-          <section className="rounded-[2rem] bg-white p-5 shadow-[0_12px_32px_-18px_rgba(15,36,34,0.25)] ring-1 ring-[#0f2422]/5 sm:p-7" aria-label="Frequently asked questions">
-            <h2 className="display-type text-2xl text-[#0f2422]">Frequently asked</h2>
+          <section className="rounded-[2rem] bg-white p-5 shadow-[0_12px_32px_-18px_rgba(23,21,18,0.25)] ring-1 ring-[#171512]/5 sm:p-7" aria-label="Frequently asked questions">
+            <h2 className="display-type text-2xl text-[#171512]">Frequently asked</h2>
             {visible.length === 0 ? (
-              <p className="mt-4 text-sm text-[#5f716e]">
+              <p className="mt-4 text-sm text-[#6f6a5e]">
                 Nothing matches “{query}”. Try “delivery” or “returns”, or contact us below.
               </p>
             ) : (
-              <ul className="mt-4 divide-y divide-[#0f2422]/5">
+              <ul className="mt-4 divide-y divide-[#171512]/5">
                 {visible.map((faq, i) => {
                   const isOpen = open === i;
                   return (
@@ -102,15 +102,15 @@ export default function Help() {
                         type="button"
                         onClick={() => setOpen(isOpen ? null : i)}
                         aria-expanded={isOpen}
-                        className="flex w-full items-center justify-between gap-3 py-4 text-left font-bold text-[#0f2422]"
+                        className="flex w-full items-center justify-between gap-3 py-4 text-left font-bold text-[#171512]"
                       >
                         {faq.q}
                         <ChevronDown
-                          className={`h-5 w-5 shrink-0 text-[#0b5a49] transition-transform ${isOpen ? "rotate-180" : ""}`}
+                          className={`h-5 w-5 shrink-0 text-[#556b2f] transition-transform ${isOpen ? "rotate-180" : ""}`}
                           aria-hidden
                         />
                       </button>
-                      {isOpen && <p className="pb-4 text-sm leading-relaxed text-[#3d5550]">{faq.a}</p>}
+                      {isOpen && <p className="pb-4 text-sm leading-relaxed text-[#4a463c]">{faq.a}</p>}
                     </li>
                   );
                 })}
@@ -118,29 +118,29 @@ export default function Help() {
             )}
           </section>
 
-          <aside className="h-fit rounded-[2rem] bg-[#083f34] p-6 text-white sm:p-7" aria-label="Contact us">
+          <aside className="h-fit rounded-[2rem] bg-[#171512] p-6 text-white sm:p-7" aria-label="Contact us">
             <h2 className="display-type text-2xl">Still stuck?</h2>
             <p className="mt-1.5 text-sm text-white/70">Real humans, seven days a week.</p>
             <div className="mt-5 space-y-4 text-sm">
               <p className="flex items-start gap-3">
-                <Phone className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#6ee6a3]" aria-hidden />
+                <Phone className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#d7e94a]" aria-hidden />
                 <span>
                   <strong className="block">000 800 919 0566</strong>
                   <span className="text-white/70">Products &amp; orders, 24/7</span>
                 </span>
               </p>
               <p className="flex items-start gap-3">
-                <Mail className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#6ee6a3]" aria-hidden />
+                <Mail className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#d7e94a]" aria-hidden />
                 <span>
                   <strong className="block">Message us</strong>
                   <span className="text-white/70">We reply within five business days</span>
                 </span>
               </p>
               <p className="flex items-start gap-3">
-                <MapPin className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#6ee6a3]" aria-hidden />
+                <MapPin className="mt-0.5 h-4.5 w-4.5 shrink-0 text-[#d7e94a]" aria-hidden />
                 <span>
                   <strong className="block">Visit a store</strong>
-                  <Link href="/Stores" className="text-[#6ee6a3] underline underline-offset-4">
+                  <Link href="/Stores" className="text-[#d7e94a] underline underline-offset-4">
                     Find one near you
                   </Link>
                 </span>
@@ -148,7 +148,7 @@ export default function Help() {
             </div>
             <Link
               href="/JoinUs"
-              className="mt-6 block rounded-full bg-white py-3.5 text-center text-sm font-bold text-[#083f34] transition hover:-translate-y-0.5"
+              className="mt-6 block rounded-full bg-white py-3.5 text-center text-sm font-bold text-[#171512] transition hover:-translate-y-0.5"
             >
               Become a member
             </Link>

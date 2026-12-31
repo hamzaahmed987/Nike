@@ -24,11 +24,11 @@ export default function HomeExtras() {
             <Link
               key={c.href}
               href={c.href}
-              className="group rounded-3xl bg-white p-5 shadow-[0_12px_32px_-18px_rgba(15,36,34,0.25)] ring-1 ring-[#0f2422]/5 transition hover:-translate-y-1"
+              className="group rounded-[4px] bg-white p-5  ring-1 ring-[#171512]/5 transition hover:-translate-y-1"
             >
-              <span className="display-type block text-xl text-[#0f2422]">{c.label}</span>
-              <span className="mt-1 block text-[13px] text-[#5f716e]">{c.hint}</span>
-              <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold text-[#0b5a49]">
+              <span className="display-type block text-xl text-[#171512]">{c.label}</span>
+              <span className="mt-1 block text-[13px] text-[#6f6a5e]">{c.hint}</span>
+              <span className="mt-3 inline-flex items-center gap-1 text-[13px] font-bold text-[#556b2f]">
                 Shop now
                 <ArrowRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-1" aria-hidden />
               </span>
@@ -37,10 +37,10 @@ export default function HomeExtras() {
         </div>
       </Reveal>
       <Reveal>
-        <div className="mt-4 grid gap-3 rounded-[2rem] bg-[#083f34] p-6 text-white sm:grid-cols-3 sm:p-8">
+        <div className="mt-4 grid gap-3 rounded-[4px] bg-[#171512] p-6 text-white sm:grid-cols-3 sm:p-8">
           {BENEFITS.map((b) => (
             <div key={b.title} className="flex gap-3.5">
-              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-[#6ee6a3]">
+              <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-white/10 text-[#d7e94a]">
                 <b.icon className="h-5 w-5" aria-hidden />
               </span>
               <span>

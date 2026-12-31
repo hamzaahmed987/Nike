@@ -8,7 +8,7 @@ import HomeExtras from "./components/HomeExtras";
 
 export default function Home() {
   return (
-    <main className="bg-[#f4f8f7]">
+    <main className="bg-[#f4f1ea]">
       <HeroSection />
       <Card />
       <Featured />

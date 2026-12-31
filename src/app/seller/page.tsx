@@ -28,10 +28,10 @@ export default function SellerOverview() {
       </section>
 
       <div className="mt-6 flex flex-wrap gap-3">
-        <Link href="/seller/products/new" className="inline-flex items-center gap-2 rounded-full bg-[#0f2422] px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#083f34]">
+        <Link href="/seller/products/new" className="inline-flex items-center gap-2 rounded-[3px] bg-[#171512] px-6 py-3 text-sm font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#556b2f]">
           <PackagePlus className="h-4 w-4" aria-hidden /> Add product
         </Link>
-        <Link href="/seller/products" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#0f2422] ring-1 ring-[#0f2422]/10 transition hover:bg-[#eef5f1]">
+        <Link href="/seller/products" className="inline-flex items-center gap-2 rounded-full bg-white px-6 py-3 text-sm font-bold text-[#171512] ring-1 ring-[#171512]/10 transition hover:bg-[#efe9db]">
           Manage products <ArrowRight className="h-4 w-4" aria-hidden />
         </Link>
       </div>
@@ -39,25 +39,25 @@ export default function SellerOverview() {
       <section className="mt-10">
         <div className="mb-4 flex items-end justify-between gap-3">
           <h2 className="font-[family-name:var(--font-admin-display)] text-2xl font-bold">Recent sales</h2>
-          <Link href="/seller/orders" className="text-sm font-bold text-[#0b5a49] underline-offset-4 hover:underline">
+          <Link href="/seller/orders" className="text-sm font-bold text-[#556b2f] underline-offset-4 hover:underline">
             All orders
           </Link>
         </div>
         {loading ? (
-          <p className="text-sm text-[#5f716e]">Loading…</p>
+          <p className="text-sm text-[#6f6a5e]">Loading…</p>
         ) : recent.length === 0 ? (
           <EmptyState
             title="No sales yet"
             description="When a buyer orders one of your products, the sale appears here and in Orders & Sales."
           />
         ) : (
-          <div className="overflow-hidden rounded-3xl bg-white ring-1 ring-[#0f2422]/5">
-            <ul className="divide-y divide-[#0f2422]/5">
+          <div className="overflow-hidden rounded-3xl bg-white ring-1 ring-[#171512]/5">
+            <ul className="divide-y divide-[#171512]/5">
               {recent.map((item) => (
                 <li key={item.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                   <span className="min-w-0">
                     <span className="block truncate text-sm font-bold">{item.product_name} × {item.quantity}</span>
-                    <span className="text-xs text-[#5f716e]">
+                    <span className="text-xs text-[#6f6a5e]">
                       {item.orders?.order_number} · {item.orders?.customer_first_name} {item.orders?.customer_last_name} · {item.orders?.status}
                     </span>
                   </span>
@@ -72,8 +72,8 @@ export default function SellerOverview() {
       {lowStock.length > 0 && (
         <section className="mt-10">
           <h2 className="mb-4 font-[family-name:var(--font-admin-display)] text-2xl font-bold">Needs attention</h2>
-          <div className="overflow-hidden rounded-3xl bg-white ring-1 ring-[#0f2422]/5">
-            <ul className="divide-y divide-[#0f2422]/5">
+          <div className="overflow-hidden rounded-3xl bg-white ring-1 ring-[#171512]/5">
+            <ul className="divide-y divide-[#171512]/5">
               {lowStock.map((p) => (
                 <li key={p.id} className="flex flex-wrap items-center justify-between gap-3 px-5 py-4">
                   <span className="text-sm font-bold">{p.name}</span>
