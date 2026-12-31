@@ -189,9 +189,9 @@ export default function ShopGrid({
               <div className="mt-3 space-y-1.5">
                 {[
                   { label: "All prices", value: null },
-                  { label: "Under $7,500", value: 7500 },
+                  { label: "Under $90", value: 90 },
                   { label: "Under $120", value: 10000 },
-                  { label: "Under $15,000", value: 15000 },
+                  { label: "Under $180", value: 180 },
                 ].map((option) => (
                   <button
                     key={option.label}

@@ -46,8 +46,8 @@ export default function Filter(){
           <div>
             <h3 className="font-semibold mb-2">Shop By Price</h3>
             <ul className="space-y-2">
-              <li><label><input type="radio" name="price" className="mr-2 accent-black" />Under $7,500</label></li>
-              <li><label><input type="radio" name="price" className="mr-2 accent-black" />$7,500 - $15,000</label></li>
+              <li><label><input type="radio" name="price" className="mr-2 accent-black" />Under $90</label></li>
+              <li><label><input type="radio" name="price" className="mr-2 accent-black" />$90 - $180</label></li>
             </ul>
           </div>
         </aside>
