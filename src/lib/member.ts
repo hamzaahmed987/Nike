@@ -53,3 +53,144 @@ export function signOutMember() {
   localStorage.removeItem(SESSION_KEY);
   window.dispatchEvent(new Event("nike-member-change"));
 }
+
+// --- Supabase Auth (real member accounts) ---------------------------------
+// When NEXT_PUBLIC_SUPABASE_* env vars exist, Join Us / Sign In use Supabase
+// Auth and the profiles table. The signed-in profile is cached locally so
+// the header and checkout can read it synchronously. Without the env vars
+// the device-local profile above is the fallback.
+
+export function supabaseAuthConfigured() {
+  return Boolean(
+    process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY,
+  );
+}
+
+async function authFetch(path: string, body: unknown, accessToken?: string) {
+  const url = process.env.NEXT_PUBLIC_SUPABASE_URL!.replace(/\/$/, "");
+  const anonKey = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!;
+  const response = await fetch(`${url}${path}`, {
+    method: "POST",
+    headers: {
+      apikey: anonKey,
+      Authorization: `Bearer ${accessToken ?? anonKey}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(body),
+  });
+  const data = await response.json().catch(() => ({}));
+  if (!response.ok) {
+    throw new Error(
+      data.msg || data.message || data.error_description || "Authentication failed.",
+    );
+  }
+  return data;
+}
+
+export async function joinMember(input: {
+  firstName: string;
+  lastName: string;
+  email: string;
+  password: string;
+  country?: string;
+}): Promise<Member> {
+  if (!supabaseAuthConfigured()) {
+    const member: Member = {
+      firstName: input.firstName,
+      lastName: input.lastName,
+      email: input.email,
+      country: input.country,
+      joinedAt: new Date().toISOString(),
+    };
+    saveMember(member);
+    return member;
+  }
+  const data = await authFetch("/auth/v1/signup", {
+    email: input.email,
+    password: input.password,
+    data: { first_name: input.firstName, last_name: input.lastName },
+  });
+  const userId = data.user?.id ?? data.id;
+  const accessToken = data.access_token as string | undefined;
+  if (userId && accessToken) {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL!.replace(/\/$/, "");
+    await fetch(`${url}/rest/v1/profiles`, {
+      method: "POST",
+      headers: {
+        apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+        Authorization: `Bearer ${accessToken}`,
+        "Content-Type": "application/json",
+        Prefer: "resolution=merge-duplicates",
+      },
+      body: JSON.stringify({
+        id: userId,
+        first_name: input.firstName,
+        last_name: input.lastName,
+        email: input.email,
+        country: input.country ?? null,
+      }),
+    }).catch(() => {});
+  }
+  const member: Member = {
+    firstName: input.firstName,
+    lastName: input.lastName,
+    email: input.email,
+    country: input.country,
+    joinedAt: new Date().toISOString(),
+  };
+  saveMember(member);
+  return member;
+}
+
+export async function signInMemberAsync(
+  email: string,
+  password: string,
+): Promise<Member> {
+  if (!supabaseAuthConfigured()) {
+    const member = signInMember(email);
+    if (!member) {
+      throw new Error(
+        getMember()
+          ? "That email does not match the member account on this device."
+          : "No member account on this device yet. Join Us first — it takes a minute.",
+      );
+    }
+    return member;
+  }
+  const data = await authFetch("/auth/v1/token?grant_type=password", {
+    email,
+    password,
+  });
+  const meta = data.user?.user_metadata ?? {};
+  let member: Member = {
+    firstName: meta.first_name ?? email.split("@")[0],
+    lastName: meta.last_name ?? "",
+    email,
+    joinedAt: data.user?.created_at ?? new Date().toISOString(),
+  };
+  // Prefer the profiles table row when it exists.
+  try {
+    const url = process.env.NEXT_PUBLIC_SUPABASE_URL!.replace(/\/$/, "");
+    const response = await fetch(
+      `${url}/rest/v1/profiles?id=eq.${data.user.id}&select=*`,
+      {
+        headers: {
+          apikey: process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!,
+          Authorization: `Bearer ${data.access_token}`,
+        },
+      },
+    );
+    const [profile] = await response.json();
+    if (profile) {
+      member = {
+        firstName: profile.first_name || member.firstName,
+        lastName: profile.last_name || member.lastName,
+        email: profile.email || email,
+        country: profile.country ?? undefined,
+        joinedAt: profile.created_at ?? member.joinedAt,
+      };
+    }
+  } catch {}
+  saveMember(member);
+  return member;
+}

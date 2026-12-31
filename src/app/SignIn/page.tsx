@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 import { Eye, EyeOff } from "lucide-react";
 import AuthShell, { authInputClass } from "../components/AuthShell";
-import { getMember, signInMember, signedInMember, signOutMember } from "@/lib/member";
+import { signInMemberAsync, signedInMember, signOutMember } from "@/lib/member";
 
 export default function SignIn() {
   const router = useRouter();
@@ -20,19 +20,15 @@ export default function SignIn() {
     if (member) setCurrent(`${member.firstName} ${member.lastName}`);
   }, []);
 
-  function submit(event: React.FormEvent) {
+  async function submit(event: React.FormEvent) {
     event.preventDefault();
     setError("");
-    if (!getMember()) {
-      setError("No member account on this device yet. Join Us first — it takes a minute.");
-      return;
+    try {
+      await signInMemberAsync(email, password);
+      router.push("/Products");
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Sign in failed. Try again.");
     }
-    const member = signInMember(email);
-    if (!member) {
-      setError("That email does not match the member account on this device.");
-      return;
-    }
-    router.push("/Products");
   }
 
   if (current) {

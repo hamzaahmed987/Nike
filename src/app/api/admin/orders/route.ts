@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server";
-import { put } from "@vercel/blob";
 import { isAdmin } from "../../../../lib/admin/auth";
-import { readOrders, type Order } from "../../../../lib/admin/orders";
+import { updateOrderStatus, type Order } from "../../../../lib/admin/orders";
 
 const STATUSES = ["new", "confirmed", "shipped", "delivered", "cancelled"] as const;
 
@@ -17,19 +16,9 @@ export async function PATCH(request: Request) {
   if (!orderId || !STATUSES.includes(status)) {
     return NextResponse.json({ ok: false, error: "Invalid order or status." }, { status: 400 });
   }
-  if (!process.env.BLOB_READ_WRITE_TOKEN) {
-    return NextResponse.json({ ok: false, error: "Order storage not connected." }, { status: 503 });
-  }
-  const orders = await readOrders();
-  const order = orders.find((o) => o.orderId === orderId);
-  if (!order) {
+  const updated = await updateOrderStatus(orderId, status).catch(() => false);
+  if (!updated) {
     return NextResponse.json({ ok: false, error: "Order not found." }, { status: 404 });
   }
-  order.status = status;
-  await put("orders/orders.json", JSON.stringify(orders), {
-    access: "private",
-    contentType: "application/json",
-    allowOverwrite: true,
-  });
   return NextResponse.json({ ok: true, orderId, status });
 }

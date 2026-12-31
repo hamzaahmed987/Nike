@@ -5,7 +5,7 @@ import { useRouter } from "next/navigation";
 import { useState } from "react";
 import { CheckCircle2, Eye, EyeOff } from "lucide-react";
 import AuthShell, { authInputClass } from "../components/AuthShell";
-import { saveMember } from "@/lib/member";
+import { joinMember } from "@/lib/member";
 
 export default function JoinUs() {
   const router = useRouter();
@@ -22,7 +22,7 @@ export default function JoinUs() {
   const [error, setError] = useState("");
   const [done, setDone] = useState(false);
 
-  function submit(event: React.FormEvent) {
+  async function submit(event: React.FormEvent) {
     event.preventDefault();
     setError("");
     if (!form.firstName.trim() || !form.lastName.trim()) {
@@ -37,13 +37,18 @@ export default function JoinUs() {
       setError("Password must be at least 8 characters.");
       return;
     }
-    saveMember({
-      firstName: form.firstName.trim(),
-      lastName: form.lastName.trim(),
-      email: form.email.trim(),
-      country: form.country,
-      joinedAt: new Date().toISOString(),
-    });
+    try {
+      await joinMember({
+        firstName: form.firstName.trim(),
+        lastName: form.lastName.trim(),
+        email: form.email.trim(),
+        password: form.password,
+        country: form.country,
+      });
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Could not create your account.");
+      return;
+    }
     setDone(true);
     setTimeout(() => router.push("/Products"), 1400);
   }
