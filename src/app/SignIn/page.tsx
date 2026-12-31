@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
-import { Eye, EyeOff } from "lucide-react";
+import { Eye, EyeOff, Lock, Mail } from "lucide-react";
 import AuthShell, { authInputClass } from "../components/AuthShell";
 import { signInMemberAsync, signedInMember, signOutMember, type MemberRole } from "@/lib/member";
 import RoleTabs from "../components/RoleTabs";
@@ -87,29 +87,33 @@ export default function SignIn() {
       </div>
       <form onSubmit={submit} className="mt-5">
         <label htmlFor="signin-email" className="text-sm font-bold text-[#0f2422]">Email</label>
-        <input
-          id="signin-email"
-          type="email"
-          autoComplete="email"
-          placeholder="you@example.com"
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          required
-          className={authInputClass}
-        />
+        <div className="relative">
+          <Mail className="pointer-events-none absolute left-5 top-1/2 h-[18px] w-[18px] -translate-y-1/3 text-[#0b5a49]" aria-hidden />
+          <input
+            id="signin-email"
+            type="email"
+            autoComplete="email"
+            placeholder="Enter your email address"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
+            required
+            className={`${authInputClass} pl-12`}
+          />
+        </div>
         <label htmlFor="signin-password" className="mt-4 block text-sm font-bold text-[#0f2422]">
           Password
         </label>
         <div className="relative">
+          <Lock className="pointer-events-none absolute left-5 top-1/2 z-10 h-[18px] w-[18px] -translate-y-1/3 text-[#0b5a49]" aria-hidden />
           <input
             id="signin-password"
             type={show ? "text" : "password"}
             autoComplete="current-password"
-            placeholder="Your password"
+            placeholder="Enter your password"
             value={password}
             onChange={(e) => setPassword(e.target.value)}
             required
-            className={`${authInputClass} pr-12`}
+            className={`${authInputClass} pl-12 pr-12`}
           />
           <button
             type="button"

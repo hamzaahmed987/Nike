@@ -45,4 +45,4 @@ export default function AuthShell({
 }
 
 export const authInputClass =
-  "mt-1.5 w-full rounded-full border-[1.5px] border-[#0f2422]/15 bg-white px-4.5 py-3 text-[15px] outline-none transition placeholder:text-[#8aa39c] focus:border-[#0b5a49] focus:ring-4 focus:ring-[#0b5a49]/15";
+  "mt-1.5 w-full rounded-full border-[1.5px] border-[#0f2422]/15 bg-white px-5 py-3.5 text-[15px] outline-none transition placeholder:font-medium placeholder:text-[#9db8b0] focus:border-[#0b5a49] focus:ring-4 focus:ring-[#0b5a49]/15";

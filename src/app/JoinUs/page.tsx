@@ -113,7 +113,7 @@ export default function JoinUs() {
           {field("firstName", "First name", "Hamza", "text", "given-name")}
           {field("lastName", "Last name", "Ahmed", "text", "family-name")}
         </div>
-        <div className="mt-4">{field("email", "Email", "you@example.com", "email", "email")}</div>
+        <div className="mt-4">{field("email", "Email", "Enter your email address", "email", "email")}</div>
         {role === "seller" && (
           <div className="mt-4">
             <label htmlFor="join-shop" className="text-sm font-bold text-[#0f2422]">Shop name</label>
@@ -136,7 +136,7 @@ export default function JoinUs() {
             id="join-password"
             type={show ? "text" : "password"}
             autoComplete="new-password"
-            placeholder="At least 8 characters"
+            placeholder="Create a password (8+ characters)"
             value={form.password}
             onChange={(e) => setForm({ ...form, password: e.target.value })}
             required
