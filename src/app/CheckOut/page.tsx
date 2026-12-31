@@ -50,36 +50,30 @@ export default function CheckOut() {
             JSON.stringify({ formData, cart, orderId: generatedOrderId })
         );
 
-        const emailContent = {
-            firstName: formData.firstName || "N/A",
-            lastName: formData.lastName || "N/A",
-            email: formData.email || "N/A",
-            phone: formData.phone || "N/A",
-            pan: formData.pan || "N/A",
-            address: formData.address || "N/A",
-            orderId: generatedOrderId || "N/A",
-            cart: cart.map(item => `${item.name} (Qty: ${item.quantity})`).join(", ") || "No items in cart",
-        };
-
-        console.log("Email Content:", emailContent);
-
+        // Save the order so it appears in the admin panel (sales + stock).
         try {
-            const response = await fetch("/api/send-email", {
+            await fetch("/api/orders", {
                 method: "POST",
-                headers: {
-                    "Content-Type": "application/json",
-                },
-                body: JSON.stringify(emailContent),
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    orderId: generatedOrderId,
+                    customer: {
+                        firstName: formData.firstName,
+                        lastName: formData.lastName,
+                        email: formData.email,
+                        phone: formData.phone,
+                        address: formData.address,
+                    },
+                    items: cart.map(item => ({
+                        id: item.id,
+                        name: item.name,
+                        price: item.price,
+                        quantity: item.quantity,
+                    })),
+                }),
             });
-
-            if (response.ok) {
-                showAlert("Order confirmation sent to your email!");
-            } else {
-                showAlert("Failed to send confirmation email.");
-            }
         } catch (error) {
-            console.error("Error sending email:", error);
-            showAlert("Failed to send confirmation email.");
+            console.error("Error saving order:", error);
         }
     };
 
@@ -126,7 +120,7 @@ export default function CheckOut() {
                 <div className="fixed inset-0 flex items-center justify-center bg-black bg-opacity-50">
                     <div className="bg-white p-6 rounded-md w-[400px]">
                         <h2 className="text-lg font-medium mb-4">Your Order ID: {orderId}</h2>
-                        <p className="mb-4">We have received your order! A confirmation email has been sent to {formData.email}.</p>
+                        <p className="mb-4">We have received your order! We will contact you at {formData.email} with delivery details.</p>
                         <button onClick={handleTrackOrder} className="w-full p-4 bg-[#111111] text-white rounded-3xl">Track Order</button>
                     </div>
                 </div>
