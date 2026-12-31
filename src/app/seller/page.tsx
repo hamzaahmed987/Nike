@@ -121,6 +121,25 @@ export default function SellerCentre() {
 
   async function saveProduct(event: React.FormEvent) {
     event.preventDefault();
+    if (uploading) {
+      setNotice("Wait for the photo to finish uploading, then tap List product.");
+      return;
+    }
+    if (!form.name.trim()) {
+      setNotice("Product name is missing — fill it in, then tap List product.");
+      document.getElementById("seller-name")?.focus();
+      return;
+    }
+    if (!Number(form.price) || Number(form.price) <= 0) {
+      setNotice("Price is missing — enter a price above zero (numbers only, no commas), then tap List product.");
+      document.getElementById("seller-price")?.focus();
+      return;
+    }
+    if (form.inventory === "" || Number(form.inventory) < 0) {
+      setNotice("Stock is missing — enter how many you have, then tap List product.");
+      document.getElementById("seller-stock")?.focus();
+      return;
+    }
     setBusy(true);
     setNotice("");
     const body = {
@@ -244,7 +263,7 @@ export default function SellerCentre() {
             <div className="mt-5 grid gap-4 sm:grid-cols-2">
               <div className="sm:col-span-2">
                 <label htmlFor="seller-name" className="text-sm font-bold">Product name</label>
-                <input id="seller-name" required value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Nike Air Zoom Example" className={inputClass} />
+                <input id="seller-name" value={form.name} onChange={(e) => setForm({ ...form, name: e.target.value })} placeholder="Nike Air Zoom Example" className={inputClass} />
               </div>
               <div>
                 <label htmlFor="seller-category" className="text-sm font-bold">Category</label>
@@ -260,11 +279,11 @@ export default function SellerCentre() {
               </div>
               <div>
                 <label htmlFor="seller-price" className="text-sm font-bold">Price (₹)</label>
-                <input id="seller-price" required type="number" min="1" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} placeholder="9995" className={inputClass} />
+                <input id="seller-price" type="number" min="1" value={form.price} onChange={(e) => setForm({ ...form, price: e.target.value })} placeholder="9995" className={inputClass} />
               </div>
               <div>
                 <label htmlFor="seller-stock" className="text-sm font-bold">Stock</label>
-                <input id="seller-stock" required type="number" min="0" value={form.inventory} onChange={(e) => setForm({ ...form, inventory: e.target.value })} placeholder="25" className={inputClass} />
+                <input id="seller-stock" type="number" min="0" value={form.inventory} onChange={(e) => setForm({ ...form, inventory: e.target.value })} placeholder="25" className={inputClass} />
               </div>
               <div>
                 <label htmlFor="seller-colors" className="text-sm font-bold">Colours (comma separated)</label>
@@ -308,8 +327,8 @@ export default function SellerCentre() {
                 <textarea id="seller-desc" rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} placeholder="What makes this pair great?" className={inputClass} />
               </div>
             </div>
-            <button type="submit" disabled={busy} className="mt-6 rounded-full bg-[#0f2422] px-8 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#083f34] disabled:opacity-60">
-              {busy ? "Saving…" : form.id ? "Save changes" : "List product"}
+            <button type="submit" disabled={busy || uploading} className="mt-6 rounded-full bg-[#0f2422] px-8 py-3.5 font-bold text-white transition hover:-translate-y-0.5 hover:bg-[#083f34] disabled:opacity-60">
+              {busy ? "Saving…" : uploading ? "Uploading photo…" : form.id ? "Save changes" : "List product"}
             </button>
           </form>
         )}
