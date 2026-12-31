@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
-import { Boxes, IndianRupee, PackagePlus, Pencil, ShoppingBag, Store, Trash2, X } from "lucide-react";
+import { Boxes, ImagePlus, IndianRupee, PackagePlus, Pencil, ShoppingBag, Store, Trash2, X } from "lucide-react";
 import { memberAccessToken, signedInMember, type Member } from "@/lib/member";
 
 type SellerProduct = {
@@ -67,6 +67,7 @@ export default function SellerCentre() {
   const [formOpen, setFormOpen] = useState(false);
   const [notice, setNotice] = useState("");
   const [busy, setBusy] = useState(false);
+  const [uploading, setUploading] = useState(false);
 
   const headers = useCallback(
     () => ({
@@ -98,6 +99,25 @@ export default function SellerCentre() {
   useEffect(() => {
     if (member?.role === "seller") load();
   }, [member, load]);
+
+  async function uploadImage(file: File) {
+    setUploading(true);
+    setNotice("");
+    const body = new FormData();
+    body.append("file", file);
+    const response = await fetch("/api/seller/upload", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${memberAccessToken() ?? ""}` },
+      body,
+    });
+    const data = await response.json().catch(() => ({}));
+    setUploading(false);
+    if (response.ok && data.url) {
+      setForm((prev) => ({ ...prev, imageUrl: data.url }));
+    } else {
+      setNotice(data.error ?? "Image upload failed. Try again.");
+    }
+  }
 
   async function saveProduct(event: React.FormEvent) {
     event.preventDefault();
@@ -251,8 +271,37 @@ export default function SellerCentre() {
                 <input id="seller-colors" value={form.colors} onChange={(e) => setForm({ ...form, colors: e.target.value })} placeholder="Black, White" className={inputClass} />
               </div>
               <div>
-                <label htmlFor="seller-image" className="text-sm font-bold">Image URL</label>
-                <input id="seller-image" type="url" value={form.imageUrl} onChange={(e) => setForm({ ...form, imageUrl: e.target.value })} placeholder="https://…" className={inputClass} />
+                <span className="text-sm font-bold">Product photo</span>
+                <label
+                  htmlFor="seller-image"
+                  className="mt-1.5 flex cursor-pointer items-center gap-3 rounded-2xl border-[1.5px] border-dashed border-[#0f2422]/25 bg-[#f4f8f7] px-4 py-3 transition hover:border-[#0b5a49] hover:bg-[#eef5f1]"
+                >
+                  {form.imageUrl ? (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img src={form.imageUrl} alt="Product preview" className="h-12 w-12 rounded-xl object-cover" />
+                  ) : (
+                    <span className="grid h-12 w-12 shrink-0 place-items-center rounded-xl bg-[#e6f5f1] text-[#083f34]">
+                      <ImagePlus className="h-5 w-5" aria-hidden />
+                    </span>
+                  )}
+                  <span className="text-sm">
+                    <span className="block font-bold text-[#0f2422]">
+                      {uploading ? "Uploading…" : form.imageUrl ? "Photo added — tap to change" : "Tap to upload a photo"}
+                    </span>
+                    <span className="text-xs text-[#5f716e]">PNG, JPG or WebP, up to 5 MB</span>
+                  </span>
+                </label>
+                <input
+                  id="seller-image"
+                  type="file"
+                  accept="image/png,image/jpeg,image/webp,image/gif"
+                  className="sr-only"
+                  onChange={(e) => {
+                    const file = e.target.files?.[0];
+                    if (file) uploadImage(file);
+                    e.target.value = "";
+                  }}
+                />
               </div>
               <div className="sm:col-span-2">
                 <label htmlFor="seller-desc" className="text-sm font-bold">Description</label>
